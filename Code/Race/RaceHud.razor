@@ -1,0 +1,235 @@
+@using Sandbox;
+@using Sandbox.UI;
+@using BashBlvd.Bike;
+@namespace BashBlvd.Race
+@inherits PanelComponent
+
+<root>
+	@if ( Race is not null )
+	{
+		<div class="top">
+			<div class="time">@RaceManager.FormatTime( Race.RaceTime )</div>
+			@if ( Race.BestTime is float best )
+			{
+				<div class="best">BEST @RaceManager.FormatTime( best )</div>
+			}
+			<div class="progress">
+				<div class="fill" style="width: @(Race.PlayerProgress * 100f)%"></div>
+			</div>
+		</div>
+
+		@if ( Race.PlayerEntry is { } me && Race.RiderCount > 1 )
+		{
+			<div class="place">
+				<div class="pos">@RaceManager.Ordinal( me.Place )</div>
+				<div class="of">/ @Race.RiderCount</div>
+			</div>
+			<div class="standings">
+				@foreach ( var e in Race.Standings )
+				{
+					<div class="row @(e.IsPlayer ? "me" : "") @(e.FinishTime is not null ? "done" : "")">
+						<div class="num">@e.Place</div>
+						<div class="name">@e.Name</div>
+						@if ( e.Bike.RecentHits > 0 && e.FinishTime is null )
+						{
+							<div class="minipips">
+								@for ( int i = 0; i < e.Bike.HitsToWipeout; i++ )
+								{
+									<div class="minipip @(i < e.Bike.RecentHits ? "on" : "")"></div>
+								}
+							</div>
+						}
+						@if ( e.FinishTime is float ft )
+						{
+							<div class="ftime">@RaceManager.FormatTime( ft )</div>
+						}
+					</div>
+				}
+			</div>
+		}
+
+		@if ( Race.State == RaceState.Countdown )
+		{
+			<div class="center big">@(Math.Ceiling( Race.CountdownLeft ))</div>
+		}
+		else if ( Race.State == RaceState.Racing && Race.TimeInState < 0.8f )
+		{
+			<div class="center big go">GO!</div>
+		}
+		else if ( Race.LocalFinished )
+		{
+			<div class="center finish">
+				<div class="title">FINISH!</div>
+				@if ( Race.PlayerEntry is { } fin && Race.RiderCount > 1 )
+				{
+					<div class="finplace">@RaceManager.Ordinal( fin.Place ) PLACE</div>
+				}
+				<div class="final">@RaceManager.FormatTime( Race.RaceTime )</div>
+				@if ( Score is not null )
+				{
+					<div class="finscore">SCORE @Score.Points.ToString( "N0" )</div>
+				}
+				@if ( Race.LastWasBest )
+				{
+					<div class="newbest">NEW BEST!</div>
+				}
+				<div class="hint">A / Space to race again</div>
+			</div>
+		}
+
+		@if ( Bike is not null )
+		{
+			<div class="pedal @PedalState"></div>
+			<div class="gauge">
+				@for ( int v = 0; v <= GaugeMax; v += 20 )
+				{
+					var (tx, ty) = GaugePoint( v, 72f );
+					bool major = v % 40 == 0;
+					<div class="tick @(major ? "major" : "")" style="left: @(tx - (major ? 2f : 1f))px; top: @(ty - (major ? 7f : 5f))px; transform: rotate(@(GaugeAngle( v ) + 90f)deg);"></div>
+					@if ( major )
+					{
+						var (lx, ly) = GaugePoint( v, 52f );
+						<div class="num" style="left: @(lx - 15f)px; top: @(ly - 9f)px;">@v</div>
+					}
+				}
+				<div class="needle" style="transform: rotate(@(GaugeAngle( MathF.Min( Mph, GaugeMax ) ) + 90f)deg);"></div>
+				<div class="hub"></div>
+				<div class="readout">@Mph</div>
+				<div class="unit">MPH</div>
+			</div>
+			@if ( Score is not null )
+			{
+				<div class="score">
+					<div class="label">SCORE</div>
+					<div class="value">@Score.Points.ToString( "N0" )</div>
+				</div>
+				@if ( Score.SinceLastAward < 1.5f && Score.LastAward > 0 )
+				{
+					<div class="award">+@Score.LastAward @Score.LastLabel</div>
+				}
+			}
+			@if ( Bike.IsWheelie )
+			{
+				<div class="wheelie">WHEELIE @Bike.WheelieTime.ToString( "F1" )s</div>
+			}
+			<div class="daze @(Bike.RecentHits >= Bike.HitsToWipeout - 1 ? "danger" : "")">
+				<div class="label">DAZE</div>
+				<div class="pips">
+					@for ( int i = 0; i < Bike.HitsToWipeout; i++ )
+					{
+						<div class="pip @(i < Bike.RecentHits ? "on" : "")"></div>
+					}
+				</div>
+			</div>
+			@if ( Bike.IsOffRoad && Race.State == RaceState.Racing )
+			{
+				<div class="offroad">OFF ROAD!</div>
+			}
+			@if ( Bike.IsCrashed )
+			{
+				<div class="crashed">WIPEOUT!</div>
+			}
+			@if ( _sinceMessage < 1.6f && !string.IsNullOrEmpty( _message ) )
+			{
+				<div class="punchmsg @(_messageGood ? "good" : "bad")">@_message</div>
+			}
+		}
+
+		<div class="controls">RT gas · Space / stick back wheelie · Ctrl / stick up nose down · B / R-stick click look back · Q / LB punch left · E / RB punch right · Z / X kick left · C / B kick right · R / Y reset bike · Backspace / Back restart race</div>
+	}
+</root>
+
+@code
+{
+	[Property] public RaceManager Race { get; set; }
+
+	private BikeController Bike => Race?.PlayerBike;
+	private RiderScore Score => Bike?.Components.Get<RiderScore>();
+
+	private string _message;
+	private bool _messageGood;
+	private TimeSince _sinceMessage = 999f;
+
+	protected override void OnEnabled()
+	{
+		base.OnEnabled();
+		BikeCombat.OnHitLanded += OnHit;
+	}
+
+	protected override void OnDisabled()
+	{
+		BikeCombat.OnHitLanded -= OnHit;
+		base.OnDisabled();
+	}
+
+	private void OnHit( BikeController attacker, BikeController victim, AttackType type, bool knockedOut )
+	{
+		if ( Bike is null ) return;
+		if ( knockedOut )
+		{
+			// That hit knocked them off (daze meter full, or hit mid-wheelie).
+			_message = attacker == Bike ? $"KNOCKOUT! {NameOf( victim )} wiped out!" : victim == Bike ? $"KNOCKED OUT by {NameOf( attacker )}!" : null;
+			_messageGood = attacker == Bike;
+			if ( _message is not null ) _sinceMessage = 0;
+			return;
+		}
+		if ( attacker == Bike )
+		{
+			_message = type == AttackType.Kick ? $"WHAM! {NameOf( victim )} got the boot!" : $"POW! {NameOf( victim )} is wobbling!";
+			_messageGood = true;
+			_sinceMessage = 0;
+		}
+		else if ( victim == Bike )
+		{
+			_message = type == AttackType.Kick ? $"{NameOf( attacker )} booted you!" : $"{NameOf( attacker )} clocked you!";
+			_messageGood = false;
+			_sinceMessage = 0;
+		}
+	}
+
+	private static string NameOf( BikeController b ) => b.Components.Get<RiderIdentity>()?.DisplayName ?? b.GameObject.Name;
+
+	// Indicator dot: red = braking, green = on the gas, black = neither.
+	private string PedalState
+	{
+		get
+		{
+			if ( Bike is null || Bike.IsCrashed ) return "idle";
+			var i = Bike.Input;
+			if ( i.Brake > 0.05f || i.RearBrake > 0.05f ) return "braking";
+			if ( i.Throttle > 0.05f ) return "gas";
+			return "idle";
+		}
+	}
+
+	// Speedometer: 0 at bottom-left, sweeping 240 degrees clockwise to GaugeMax at bottom-right.
+	private const int GaugeMax = 260;
+	private const float GaugeSize = 170f;
+	private static float GaugeAngle( float mph ) => 150f + 240f * (mph / GaugeMax);
+	private static (float x, float y) GaugePoint( float mph, float radius )
+	{
+		float a = GaugeAngle( mph ) * MathF.PI / 180f;
+		return (GaugeSize / 2f + MathF.Cos( a ) * radius, GaugeSize / 2f + MathF.Sin( a ) * radius);
+	}
+
+	// 1 inch/sec = 0.0568 mph
+	private int Mph => Bike is null ? 0 : (int)MathF.Round( MathF.Abs( Bike.ForwardSpeed ) * 0.0568f );
+
+	protected override int BuildHash() => System.HashCode.Combine(
+		(int)((Race?.RaceTime ?? 0) * 100),
+		System.HashCode.Combine( Race?.State, Race?.LocalFinished ),
+		(int)Math.Ceiling( Race?.CountdownLeft ?? 0 ),
+		Race?.TimeInState < 0.8f,
+		(int)((Race?.PlayerProgress ?? 0) * 200),
+		System.HashCode.Combine( Mph, Bike?.IsOffRoad, Bike?.IsCrashed ),
+		System.HashCode.Combine( StandingsHash(), PedalState ),
+		System.HashCode.Combine( _sinceMessage < 1.6f ? _message : null, Score?.Points, Score?.SinceLastAward < 1.5f, Bike?.IsWheelie == true ? (int)(Bike.WheelieTime * 10) : -1 ) );
+
+	private int StandingsHash()
+	{
+		if ( Race is null ) return 0;
+		var h = new System.HashCode();
+		foreach ( var e in Race.Standings ) { h.Add( e.Name ); h.Add( e.FinishTime is not null ); h.Add( e.Bike.RecentHits ); }
+		return h.ToHashCode();
+	}
+}

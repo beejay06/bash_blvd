@@ -1,0 +1,394 @@
+RaceHud {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	font-family: Poppins;
+	font-weight: 800;
+	color: white;
+	text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.8);
+	pointer-events: none;
+}
+
+.top {
+	position: absolute;
+	top: 24px;
+	left: 0;
+	right: 0;
+	flex-direction: column;
+	align-items: center;
+
+	.time {
+		font-size: 56px;
+	}
+
+	.best {
+		font-size: 22px;
+		color: #ffd84a;
+	}
+
+	.progress {
+		margin-top: 10px;
+		width: 420px;
+		height: 12px;
+		background-color: rgba(0, 0, 0, 0.5);
+		border-radius: 6px;
+		overflow: hidden;
+
+		.fill {
+			height: 100%;
+			background-color: #ff5a2a;
+		}
+	}
+}
+
+.center {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+.big {
+	font-size: 180px;
+	color: #ffd84a;
+}
+
+.go {
+	color: #5cff6a;
+}
+
+.finish {
+	.title {
+		font-size: 120px;
+		color: #ffd84a;
+	}
+
+	.final {
+		font-size: 72px;
+	}
+
+	.newbest {
+		font-size: 40px;
+		color: #5cff6a;
+	}
+
+	.hint {
+		margin-top: 20px;
+		font-size: 24px;
+		font-weight: 600;
+	}
+}
+
+.speed {
+	position: absolute;
+	right: 48px;
+	bottom: 36px;
+	flex-direction: column;
+	align-items: flex-end;
+
+	.mph {
+		font-size: 80px;
+	}
+
+	.unit {
+		font-size: 22px;
+		margin-top: -14px;
+	}
+}
+
+.offroad {
+	position: absolute;
+	bottom: 140px;
+	left: 0;
+	right: 0;
+	justify-content: center;
+	font-size: 40px;
+	color: #7dff4a;
+}
+
+.crashed {
+	position: absolute;
+	top: 30%;
+	left: 0;
+	right: 0;
+	justify-content: center;
+	font-size: 90px;
+	color: #ff4a4a;
+}
+
+.controls {
+	position: absolute;
+	left: 24px;
+	bottom: 20px;
+	font-size: 16px;
+	font-weight: 600;
+	opacity: 0.8;
+}
+
+.place {
+	position: absolute;
+	top: 20px;
+	left: 32px;
+	align-items: flex-end;
+
+	.pos {
+		font-size: 72px;
+		color: #ffd84a;
+	}
+
+	.of {
+		font-size: 30px;
+		margin-left: 8px;
+		margin-bottom: 14px;
+	}
+}
+
+.standings {
+	position: absolute;
+	top: 130px;
+	left: 32px;
+	flex-direction: column;
+	font-size: 18px;
+	font-weight: 700;
+
+	.row {
+		padding: 3px 10px;
+		margin-bottom: 3px;
+		background-color: rgba(0, 0, 0, 0.35);
+		border-radius: 4px;
+		min-width: 220px;
+
+		.num {
+			width: 26px;
+			color: #ffd84a;
+		}
+
+		.name {
+			flex-grow: 1;
+		}
+
+		.ftime {
+			margin-left: 12px;
+			color: #9dffa6;
+		}
+	}
+
+	.me {
+		background-color: rgba(255, 90, 42, 0.75);
+	}
+}
+
+.finish .finplace {
+	font-size: 48px;
+	color: white;
+}
+
+.punchmsg {
+	position: absolute;
+	top: 22%;
+	left: 0;
+	right: 0;
+	justify-content: center;
+	font-size: 54px;
+}
+
+.good {
+	color: #ffd84a;
+}
+
+.bad {
+	color: #ff6a4a;
+}
+
+.daze {
+	position: absolute;
+	bottom: 36px;
+	left: 0;
+	right: 0;
+	flex-direction: column;
+	align-items: center;
+
+	.label {
+		font-size: 18px;
+		margin-bottom: 4px;
+	}
+
+	.pips {
+		flex-direction: row;
+	}
+
+	.pip {
+		width: 34px;
+		height: 14px;
+		margin: 0 3px;
+		border-radius: 4px;
+		background-color: rgba(0, 0, 0, 0.5);
+		border: 2px solid rgba(255, 255, 255, 0.6);
+	}
+
+	.on {
+		background-color: #ffb02e;
+	}
+}
+
+.daze.danger .on {
+	background-color: #ff3b2e;
+}
+
+.standings .row .minipips {
+	flex-direction: row;
+	align-items: center;
+	margin-left: 8px;
+
+	.minipip {
+		width: 7px;
+		height: 7px;
+		margin: 0 1px;
+		border-radius: 2px;
+		background-color: rgba(255, 255, 255, 0.25);
+	}
+
+	.on {
+		background-color: #ffb02e;
+	}
+}
+
+.score {
+	position: absolute;
+	top: 24px;
+	right: 40px;
+	flex-direction: column;
+	align-items: flex-end;
+
+	.label {
+		font-size: 18px;
+	}
+
+	.value {
+		font-size: 48px;
+		color: #ffd84a;
+	}
+}
+
+.award {
+	position: absolute;
+	top: 105px;
+	right: 40px;
+	font-size: 28px;
+	color: #9dffa6;
+}
+
+.wheelie {
+	position: absolute;
+	bottom: 190px;
+	left: 0;
+	right: 0;
+	justify-content: center;
+	font-size: 42px;
+	color: #5cd6ff;
+}
+
+.finish .finscore {
+	font-size: 44px;
+	color: #ffd84a;
+}
+
+.gauge {
+	position: absolute;
+	right: 32px;
+	bottom: 28px;
+	width: 170px;
+	height: 170px;
+	border-radius: 85px;
+	background-color: rgba(10, 12, 16, 0.6);
+	border: 3px solid rgba(255, 255, 255, 0.55);
+	text-shadow: none;
+
+	.tick {
+		position: absolute;
+		width: 2px;
+		height: 10px;
+		background-color: rgba(255, 255, 255, 0.6);
+	}
+
+	.tick.major {
+		width: 4px;
+		height: 14px;
+		background-color: white;
+	}
+
+	.num {
+		position: absolute;
+		width: 30px;
+		justify-content: center;
+		font-size: 13px;
+		font-weight: 700;
+		color: rgba(255, 255, 255, 0.85);
+	}
+
+	.needle {
+		position: absolute;
+		left: 83px;
+		top: 23px;
+		width: 4px;
+		height: 62px;
+		border-radius: 2px;
+		background-color: #ff3b2e;
+		transform-origin: 50% 100%;
+	}
+
+	.hub {
+		position: absolute;
+		left: 77px;
+		top: 77px;
+		width: 16px;
+		height: 16px;
+		border-radius: 8px;
+		background-color: #222;
+		border: 2px solid #ff3b2e;
+	}
+
+	.readout {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 104px;
+		justify-content: center;
+		font-size: 30px;
+		font-weight: 800;
+		color: white;
+	}
+
+	.unit {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 136px;
+		justify-content: center;
+		font-size: 12px;
+		color: rgba(255, 255, 255, 0.7);
+	}
+}
+
+.pedal {
+	position: absolute;
+	right: 107px;
+	bottom: 212px;
+	width: 22px;
+	height: 22px;
+	border-radius: 11px;
+	border: 2px solid rgba(255, 255, 255, 0.8);
+	background-color: #000;
+}
+
+.pedal.gas {
+	background-color: #2bdc4a;
+}
+
+.pedal.braking {
+	background-color: #ff2a2a;
+}

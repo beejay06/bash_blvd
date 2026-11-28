@@ -1,0 +1,790 @@
+{
+  "RootObject": {
+    "__guid": "69474074-d17d-4919-ac0e-7faf152e2a45",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "Bike",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "bike",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Sandbox.Rigidbody",
+        "__guid": "d071580a-a5a5-435c-8df6-acaad8d9fa0d",
+        "__enabled": true,
+        "Flags": 0,
+        "AngularDamping": 0,
+        "EnableImpactDamage": true,
+        "EnhancedCcd": false,
+        "Gravity": true,
+        "GravityScale": 1,
+        "ImpactDamage": 0,
+        "InertiaScale": 1,
+        "LinearDamping": 0,
+        "Locking": {
+          "X": false,
+          "Y": false,
+          "Z": false,
+          "Pitch": true,
+          "Yaw": false,
+          "Roll": true
+        },
+        "MassCenterOverride": "0,0,0",
+        "MassOverride": 200,
+        "MinImpactDamageSpeed": 500,
+        "MotionEnabled": true,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "OverrideMassCenter": false,
+        "RigidbodyFlags": 0,
+        "SleepThreshold": 2,
+        "StartAsleep": false
+      },
+      {
+        "__type": "Sandbox.CapsuleCollider",
+        "__guid": "47e3b651-a7c0-43f6-8d68-fe43e9aac188",
+        "__enabled": true,
+        "Flags": 0,
+        "ColliderFlags": 0,
+        "Elasticity": null,
+        "End": "26,0,14",
+        "Friction": 0.05,
+        "IsTrigger": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "OnObjectTriggerEnter": null,
+        "OnObjectTriggerExit": null,
+        "OnTriggerEnter": null,
+        "OnTriggerExit": null,
+        "Radius": 14,
+        "RollingResistance": null,
+        "Start": "-26,0,14",
+        "Static": false,
+        "Surface": null,
+        "SurfaceVelocity": "0,0,0"
+      },
+      {
+        "__type": "BashBlvd.Bike.BikeController",
+        "__guid": "211d12d2-3443-4e8c-bd7a-1054e7a55d64",
+        "__enabled": true,
+        "Flags": 0,
+        "Acceleration": 1100,
+        "AirSteer": 0.35,
+        "BrakeStrength": 2800,
+        "CoastDrag": 200,
+        "CrashSpeedLoss": 550,
+        "Grip": 6,
+        "KillHeight": -500,
+        "MaxLean": 30,
+        "MaxSpeed": 4225,
+        "OffRoadDrag": 1400,
+        "OffRoadSpeedFactor": 0.45,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "RespawnDelay": 2.5,
+        "ReverseSpeed": 250,
+        "Rider": {
+          "_type": "gameobject",
+          "go": "3175bd17-1ddb-4eeb-942c-09fa00691005"
+        },
+        "TurnRateFast": 100,
+        "TurnRateSlow": 150,
+        "Visual": {
+          "_type": "gameobject",
+          "go": "fc84f564-e8ef-40e0-8d2e-b4268acbc4e1"
+        },
+        "WheelOffset": 26
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "fc84f564-e8ef-40e0-8d2e-b4268acbc4e1",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Visual",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [],
+        "Children": [
+          {
+            "__guid": "0432c737-567d-40ed-b7bb-8c153356e3aa",
+            "__version": 2,
+            "Flags": 0,
+            "Name": "Wheel Front",
+            "Position": "30,0,14",
+            "Rotation": "0,0,0,1",
+            "Scale": "0.560000002,0.140000001,0.560000002",
+            "Tags": "",
+            "Enabled": true,
+            "NetworkMode": 2,
+            "NetworkFlags": 0,
+            "NetworkOrphaned": 0,
+            "NetworkTransmit": true,
+            "OwnerTransfer": 1,
+            "Components": [
+              {
+                "__type": "Sandbox.ModelRenderer",
+                "__guid": "4d65432b-c26b-4f0f-bdc0-bb53f8c64103",
+                "__enabled": true,
+                "Flags": 0,
+                "BodyGroups": 18446744073709551615,
+                "CreateAttachments": false,
+                "LodOverride": null,
+                "MaterialGroup": null,
+                "MaterialOverride": {
+                  "Id": "eaa543a0-3df1-48b8-9cfd-1a27c5fc3dc7",
+                  "Path": "materials/default.vmat"
+                },
+                "Materials": null,
+                "Model": {
+                  "Id": "8a84e5a0-01f8-0000-f0db-b088f8010000",
+                  "Path": "models/dev/box.vmdl"
+                },
+                "OnComponentDestroy": null,
+                "OnComponentDisabled": null,
+                "OnComponentEnabled": null,
+                "OnComponentFixedUpdate": null,
+                "OnComponentStart": null,
+                "OnComponentUpdate": null,
+                "RenderOptions": {
+                  "GameLayer": true,
+                  "OverlayLayer": false,
+                  "BloomLayer": false,
+                  "AfterUILayer": false
+                },
+                "RenderType": "On",
+                "Tint": "0.08,0.08,0.08,1"
+              }
+            ],
+            "Children": []
+          },
+          {
+            "__guid": "61363f10-2b00-428d-9c0a-5ccf2380c1f7",
+            "__version": 2,
+            "Flags": 0,
+            "Name": "Wheel Rear",
+            "Position": "-30,0,14",
+            "Rotation": "0,0,0,1",
+            "Scale": "0.560000002,0.140000001,0.560000002",
+            "Tags": "",
+            "Enabled": true,
+            "NetworkMode": 2,
+            "NetworkFlags": 0,
+            "NetworkOrphaned": 0,
+            "NetworkTransmit": true,
+            "OwnerTransfer": 1,
+            "Components": [
+              {
+                "__type": "Sandbox.ModelRenderer",
+                "__guid": "759660e5-a9db-44fe-b369-c05307eaef6d",
+                "__enabled": true,
+                "Flags": 0,
+                "BodyGroups": 18446744073709551615,
+                "CreateAttachments": false,
+                "LodOverride": null,
+                "MaterialGroup": null,
+                "MaterialOverride": {
+                  "Id": "eaa543a0-3df1-48b8-9cfd-1a27c5fc3dc7",
+                  "Path": "materials/default.vmat"
+                },
+                "Materials": null,
+                "Model": {
+                  "Id": "8a84e5a0-01f8-0000-f0db-b088f8010000",
+                  "Path": "models/dev/box.vmdl"
+                },
+                "OnComponentDestroy": null,
+                "OnComponentDisabled": null,
+                "OnComponentEnabled": null,
+                "OnComponentFixedUpdate": null,
+                "OnComponentStart": null,
+                "OnComponentUpdate": null,
+                "RenderOptions": {
+                  "GameLayer": true,
+                  "OverlayLayer": false,
+                  "BloomLayer": false,
+                  "AfterUILayer": false
+                },
+                "RenderType": "On",
+                "Tint": "0.08,0.08,0.08,1"
+              }
+            ],
+            "Children": []
+          },
+          {
+            "__guid": "d5ba2e5c-8d40-4331-8ae6-104bab654ada",
+            "__version": 2,
+            "Flags": 0,
+            "Name": "Frame",
+            "Position": "0,0,27",
+            "Rotation": "0,0,0,1",
+            "Scale": "1.12,0.200000003,0.280000001",
+            "Tags": "",
+            "Enabled": true,
+            "NetworkMode": 2,
+            "NetworkFlags": 0,
+            "NetworkOrphaned": 0,
+            "NetworkTransmit": true,
+            "OwnerTransfer": 1,
+            "Components": [
+              {
+                "__type": "Sandbox.ModelRenderer",
+                "__guid": "1e8bbb58-9a5b-456a-9f6f-0a2d3e703f33",
+                "__enabled": true,
+                "Flags": 0,
+                "BodyGroups": 18446744073709551615,
+                "CreateAttachments": false,
+                "LodOverride": null,
+                "MaterialGroup": null,
+                "MaterialOverride": {
+                  "Id": "eaa543a0-3df1-48b8-9cfd-1a27c5fc3dc7",
+                  "Path": "materials/default.vmat"
+                },
+                "Materials": null,
+                "Model": {
+                  "Id": "8a84e5a0-01f8-0000-f0db-b088f8010000",
+                  "Path": "models/dev/box.vmdl"
+                },
+                "OnComponentDestroy": null,
+                "OnComponentDisabled": null,
+                "OnComponentEnabled": null,
+                "OnComponentFixedUpdate": null,
+                "OnComponentStart": null,
+                "OnComponentUpdate": null,
+                "RenderOptions": {
+                  "GameLayer": true,
+                  "OverlayLayer": false,
+                  "BloomLayer": false,
+                  "AfterUILayer": false
+                },
+                "RenderType": "On",
+                "Tint": "0.95,0.15,0.2,1"
+              }
+            ],
+            "Children": []
+          },
+          {
+            "__guid": "78e22e01-abf2-4d6f-805b-224d76aeff30",
+            "__version": 2,
+            "Flags": 0,
+            "Name": "Tank",
+            "Position": "8,0,36",
+            "Rotation": "0,0,0,1",
+            "Scale": "0.479999989,0.280000001,0.200000003",
+            "Tags": "",
+            "Enabled": true,
+            "NetworkMode": 2,
+            "NetworkFlags": 0,
+            "NetworkOrphaned": 0,
+            "NetworkTransmit": true,
+            "OwnerTransfer": 1,
+            "Components": [
+              {
+                "__type": "Sandbox.ModelRenderer",
+                "__guid": "bec7e828-e352-4b0a-ad1b-a2008f6398f2",
+                "__enabled": true,
+                "Flags": 0,
+                "BodyGroups": 18446744073709551615,
+                "CreateAttachments": false,
+                "LodOverride": null,
+                "MaterialGroup": null,
+                "MaterialOverride": {
+                  "Id": "eaa543a0-3df1-48b8-9cfd-1a27c5fc3dc7",
+                  "Path": "materials/default.vmat"
+                },
+                "Materials": null,
+                "Model": {
+                  "Id": "8a84e5a0-01f8-0000-f0db-b088f8010000",
+                  "Path": "models/dev/box.vmdl"
+                },
+                "OnComponentDestroy": null,
+                "OnComponentDisabled": null,
+                "OnComponentEnabled": null,
+                "OnComponentFixedUpdate": null,
+                "OnComponentStart": null,
+                "OnComponentUpdate": null,
+                "RenderOptions": {
+                  "GameLayer": true,
+                  "OverlayLayer": false,
+                  "BloomLayer": false,
+                  "AfterUILayer": false
+                },
+                "RenderType": "On",
+                "Tint": "0.95,0.15,0.2,1"
+              }
+            ],
+            "Children": []
+          },
+          {
+            "__guid": "66e5a7b0-de3a-42e7-bcf2-003d44b65f82",
+            "__version": 2,
+            "Flags": 0,
+            "Name": "Seat",
+            "Position": "-12,0,36",
+            "Rotation": "0,0,0,1",
+            "Scale": "0.439999998,0.239999995,0.100000001",
+            "Tags": "",
+            "Enabled": true,
+            "NetworkMode": 2,
+            "NetworkFlags": 0,
+            "NetworkOrphaned": 0,
+            "NetworkTransmit": true,
+            "OwnerTransfer": 1,
+            "Components": [
+              {
+                "__type": "Sandbox.ModelRenderer",
+                "__guid": "9cadb1a0-8c7b-40f9-b633-4ef6c75264ac",
+                "__enabled": true,
+                "Flags": 0,
+                "BodyGroups": 18446744073709551615,
+                "CreateAttachments": false,
+                "LodOverride": null,
+                "MaterialGroup": null,
+                "MaterialOverride": {
+                  "Id": "eaa543a0-3df1-48b8-9cfd-1a27c5fc3dc7",
+                  "Path": "materials/default.vmat"
+                },
+                "Materials": null,
+                "Model": {
+                  "Id": "8a84e5a0-01f8-0000-f0db-b088f8010000",
+                  "Path": "models/dev/box.vmdl"
+                },
+                "OnComponentDestroy": null,
+                "OnComponentDisabled": null,
+                "OnComponentEnabled": null,
+                "OnComponentFixedUpdate": null,
+                "OnComponentStart": null,
+                "OnComponentUpdate": null,
+                "RenderOptions": {
+                  "GameLayer": true,
+                  "OverlayLayer": false,
+                  "BloomLayer": false,
+                  "AfterUILayer": false
+                },
+                "RenderType": "On",
+                "Tint": "0.08,0.08,0.08,1"
+              }
+            ],
+            "Children": []
+          },
+          {
+            "__guid": "939bbdcb-a316-4bf4-b1f9-4dfdaa18fd18",
+            "__version": 2,
+            "Flags": 0,
+            "Name": "Fork",
+            "Position": "26,0,30",
+            "Rotation": "0,0.173648179,0,0.98480773",
+            "Scale": "0.100000001,0.100000001,0.600000024",
+            "Tags": "",
+            "Enabled": true,
+            "NetworkMode": 2,
+            "NetworkFlags": 0,
+            "NetworkOrphaned": 0,
+            "NetworkTransmit": true,
+            "OwnerTransfer": 1,
+            "Components": [
+              {
+                "__type": "Sandbox.ModelRenderer",
+                "__guid": "3a4459db-b08a-4747-9792-761bb64af9c5",
+                "__enabled": true,
+                "Flags": 0,
+                "BodyGroups": 18446744073709551615,
+                "CreateAttachments": false,
+                "LodOverride": null,
+                "MaterialGroup": null,
+                "MaterialOverride": {
+                  "Id": "eaa543a0-3df1-48b8-9cfd-1a27c5fc3dc7",
+                  "Path": "materials/default.vmat"
+                },
+                "Materials": null,
+                "Model": {
+                  "Id": "8a84e5a0-01f8-0000-f0db-b088f8010000",
+                  "Path": "models/dev/box.vmdl"
+                },
+                "OnComponentDestroy": null,
+                "OnComponentDisabled": null,
+                "OnComponentEnabled": null,
+                "OnComponentFixedUpdate": null,
+                "OnComponentStart": null,
+                "OnComponentUpdate": null,
+                "RenderOptions": {
+                  "GameLayer": true,
+                  "OverlayLayer": false,
+                  "BloomLayer": false,
+                  "AfterUILayer": false
+                },
+                "RenderType": "On",
+                "Tint": "0.8,0.8,0.85,1"
+              }
+            ],
+            "Children": []
+          },
+          {
+            "__guid": "88d1dc7f-27b8-410e-8769-431394e54a25",
+            "__version": 2,
+            "Flags": 0,
+            "Name": "Handlebar",
+            "Position": "22,0,46",
+            "Rotation": "0,0,0,1",
+            "Scale": "0.0799999982,0.600000024,0.0799999982",
+            "Tags": "",
+            "Enabled": true,
+            "NetworkMode": 2,
+            "NetworkFlags": 0,
+            "NetworkOrphaned": 0,
+            "NetworkTransmit": true,
+            "OwnerTransfer": 1,
+            "Components": [
+              {
+                "__type": "Sandbox.ModelRenderer",
+                "__guid": "dd98028e-afff-473f-b9c0-916309570025",
+                "__enabled": true,
+                "Flags": 0,
+                "BodyGroups": 18446744073709551615,
+                "CreateAttachments": false,
+                "LodOverride": null,
+                "MaterialGroup": null,
+                "MaterialOverride": {
+                  "Id": "eaa543a0-3df1-48b8-9cfd-1a27c5fc3dc7",
+                  "Path": "materials/default.vmat"
+                },
+                "Materials": null,
+                "Model": {
+                  "Id": "8a84e5a0-01f8-0000-f0db-b088f8010000",
+                  "Path": "models/dev/box.vmdl"
+                },
+                "OnComponentDestroy": null,
+                "OnComponentDisabled": null,
+                "OnComponentEnabled": null,
+                "OnComponentFixedUpdate": null,
+                "OnComponentStart": null,
+                "OnComponentUpdate": null,
+                "RenderOptions": {
+                  "GameLayer": true,
+                  "OverlayLayer": false,
+                  "BloomLayer": false,
+                  "AfterUILayer": false
+                },
+                "RenderType": "On",
+                "Tint": "0.8,0.8,0.85,1"
+              }
+            ],
+            "Children": []
+          },
+          {
+            "__guid": "3175bd17-1ddb-4eeb-942c-09fa00691005",
+            "__version": 2,
+            "Flags": 0,
+            "Name": "Rider",
+            "Position": "-8,0,38",
+            "Rotation": "0,0,0,1",
+            "Scale": "1,1,1",
+            "Tags": "",
+            "Enabled": true,
+            "NetworkMode": 2,
+            "NetworkFlags": 0,
+            "NetworkOrphaned": 0,
+            "NetworkTransmit": true,
+            "OwnerTransfer": 1,
+            "Components": [],
+            "Children": [
+              {
+                "__guid": "f62933e4-1595-4e2a-b1be-17bc9c4c7c5c",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "Legs",
+                "Position": "4,0,4",
+                "Rotation": "0,0,0,1",
+                "Scale": "0.400000006,0.400000006,0.159999996",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [
+                  {
+                    "__type": "Sandbox.ModelRenderer",
+                    "__guid": "3d0109a9-4e3d-45a8-b6f6-984319a00099",
+                    "__enabled": true,
+                    "Flags": 0,
+                    "BodyGroups": 18446744073709551615,
+                    "CreateAttachments": false,
+                    "LodOverride": null,
+                    "MaterialGroup": null,
+                    "MaterialOverride": {
+                      "Id": "eaa543a0-3df1-48b8-9cfd-1a27c5fc3dc7",
+                      "Path": "materials/default.vmat"
+                    },
+                    "Materials": null,
+                    "Model": {
+                      "Id": "8a84e5a0-01f8-0000-f0db-b088f8010000",
+                      "Path": "models/dev/box.vmdl"
+                    },
+                    "OnComponentDestroy": null,
+                    "OnComponentDisabled": null,
+                    "OnComponentEnabled": null,
+                    "OnComponentFixedUpdate": null,
+                    "OnComponentStart": null,
+                    "OnComponentUpdate": null,
+                    "RenderOptions": {
+                      "GameLayer": true,
+                      "OverlayLayer": false,
+                      "BloomLayer": false,
+                      "AfterUILayer": false
+                    },
+                    "RenderType": "On",
+                    "Tint": "0.15,0.2,0.5,1"
+                  }
+                ],
+                "Children": []
+              },
+              {
+                "__guid": "af219648-448e-4585-a5e3-8a70cbc625b6",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "Torso",
+                "Position": "6,0,20",
+                "Rotation": "0,0.21643962,0,0.976296008",
+                "Scale": "0.280000001,0.400000006,0.519999981",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [
+                  {
+                    "__type": "Sandbox.ModelRenderer",
+                    "__guid": "5eb1da77-9446-4613-b103-0d94d78ac08a",
+                    "__enabled": true,
+                    "Flags": 0,
+                    "BodyGroups": 18446744073709551615,
+                    "CreateAttachments": false,
+                    "LodOverride": null,
+                    "MaterialGroup": null,
+                    "MaterialOverride": {
+                      "Id": "eaa543a0-3df1-48b8-9cfd-1a27c5fc3dc7",
+                      "Path": "materials/default.vmat"
+                    },
+                    "Materials": null,
+                    "Model": {
+                      "Id": "8a84e5a0-01f8-0000-f0db-b088f8010000",
+                      "Path": "models/dev/box.vmdl"
+                    },
+                    "OnComponentDestroy": null,
+                    "OnComponentDisabled": null,
+                    "OnComponentEnabled": null,
+                    "OnComponentFixedUpdate": null,
+                    "OnComponentStart": null,
+                    "OnComponentUpdate": null,
+                    "RenderOptions": {
+                      "GameLayer": true,
+                      "OverlayLayer": false,
+                      "BloomLayer": false,
+                      "AfterUILayer": false
+                    },
+                    "RenderType": "On",
+                    "Tint": "0.1,0.75,0.35,1"
+                  }
+                ],
+                "Children": []
+              },
+              {
+                "__guid": "0618a690-ab8a-49db-85c0-e3b4a3d531cc",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "Head",
+                "Position": "14,0,38",
+                "Rotation": "0,0,0,1",
+                "Scale": "0.25999999,0.25999999,0.25999999",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [
+                  {
+                    "__type": "Sandbox.ModelRenderer",
+                    "__guid": "774a3e00-4165-4b48-b6f0-5adbf224e000",
+                    "__enabled": true,
+                    "Flags": 0,
+                    "BodyGroups": 18446744073709551615,
+                    "CreateAttachments": false,
+                    "LodOverride": null,
+                    "MaterialGroup": null,
+                    "MaterialOverride": {
+                      "Id": "eaa543a0-3df1-48b8-9cfd-1a27c5fc3dc7",
+                      "Path": "materials/default.vmat"
+                    },
+                    "Materials": null,
+                    "Model": {
+                      "Id": "8a84e5a0-01f8-0000-f0db-b088f8010000",
+                      "Path": "models/dev/box.vmdl"
+                    },
+                    "OnComponentDestroy": null,
+                    "OnComponentDisabled": null,
+                    "OnComponentEnabled": null,
+                    "OnComponentFixedUpdate": null,
+                    "OnComponentStart": null,
+                    "OnComponentUpdate": null,
+                    "RenderOptions": {
+                      "GameLayer": true,
+                      "OverlayLayer": false,
+                      "BloomLayer": false,
+                      "AfterUILayer": false
+                    },
+                    "RenderType": "On",
+                    "Tint": "1,0.9,0.1,1"
+                  }
+                ],
+                "Children": []
+              },
+              {
+                "__guid": "4304edad-1883-460f-8186-a73bdb78a1c3",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "Arm L",
+                "Position": "16,9,24",
+                "Rotation": "0,0.173648179,0,0.98480773",
+                "Scale": "0.439999998,0.100000001,0.100000001",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [
+                  {
+                    "__type": "Sandbox.ModelRenderer",
+                    "__guid": "f328311b-aeb2-4980-986c-38561f4ad8e5",
+                    "__enabled": true,
+                    "Flags": 0,
+                    "BodyGroups": 18446744073709551615,
+                    "CreateAttachments": false,
+                    "LodOverride": null,
+                    "MaterialGroup": null,
+                    "MaterialOverride": {
+                      "Id": "eaa543a0-3df1-48b8-9cfd-1a27c5fc3dc7",
+                      "Path": "materials/default.vmat"
+                    },
+                    "Materials": null,
+                    "Model": {
+                      "Id": "8a84e5a0-01f8-0000-f0db-b088f8010000",
+                      "Path": "models/dev/box.vmdl"
+                    },
+                    "OnComponentDestroy": null,
+                    "OnComponentDisabled": null,
+                    "OnComponentEnabled": null,
+                    "OnComponentFixedUpdate": null,
+                    "OnComponentStart": null,
+                    "OnComponentUpdate": null,
+                    "RenderOptions": {
+                      "GameLayer": true,
+                      "OverlayLayer": false,
+                      "BloomLayer": false,
+                      "AfterUILayer": false
+                    },
+                    "RenderType": "On",
+                    "Tint": "1,0.8,0.6,1"
+                  }
+                ],
+                "Children": []
+              },
+              {
+                "__guid": "4f6b9f07-600f-4528-aa69-93c47e048400",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "Arm R",
+                "Position": "16,-9,24",
+                "Rotation": "0,0.173648179,0,0.98480773",
+                "Scale": "0.439999998,0.100000001,0.100000001",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [
+                  {
+                    "__type": "Sandbox.ModelRenderer",
+                    "__guid": "68bee00f-526b-41a8-b042-5d3805ce9acd",
+                    "__enabled": true,
+                    "Flags": 0,
+                    "BodyGroups": 18446744073709551615,
+                    "CreateAttachments": false,
+                    "LodOverride": null,
+                    "MaterialGroup": null,
+                    "MaterialOverride": {
+                      "Id": "eaa543a0-3df1-48b8-9cfd-1a27c5fc3dc7",
+                      "Path": "materials/default.vmat"
+                    },
+                    "Materials": null,
+                    "Model": {
+                      "Id": "8a84e5a0-01f8-0000-f0db-b088f8010000",
+                      "Path": "models/dev/box.vmdl"
+                    },
+                    "OnComponentDestroy": null,
+                    "OnComponentDisabled": null,
+                    "OnComponentEnabled": null,
+                    "OnComponentFixedUpdate": null,
+                    "OnComponentStart": null,
+                    "OnComponentUpdate": null,
+                    "RenderOptions": {
+                      "GameLayer": true,
+                      "OverlayLayer": false,
+                      "BloomLayer": false,
+                      "AfterUILayer": false
+                    },
+                    "RenderType": "On",
+                    "Tint": "1,0.8,0.6,1"
+                  }
+                ],
+                "Children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}
