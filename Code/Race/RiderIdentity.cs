@@ -22,7 +22,8 @@ public sealed class RiderIdentity : Component
 			{
 				case "Frame":
 				case "Tank":
-					r.Tint = BikeColor;
+					// The built bike paints itself (it may have a colour picked in the garage).
+					if ( Components.Get<BashBlvd.Bike.BikeAppearance>( true ) is null ) r.Tint = BikeColor;
 					break;
 				case "Torso":
 					r.Tint = ShirtColor;

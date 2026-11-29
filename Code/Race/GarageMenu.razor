@@ -29,7 +29,8 @@
 		{
 			<div class="waiting">Waiting for: @string.Join( ", ", Race.NotReady )</div>
 		}
-		<div class="hint">Stick / W S pick · Stick / A D change · A / Space ready</div>
+		<div class="hint">D-pad / stick / arrows: ↑↓ pick, ←→ change · A / Space ready</div>
+		<div class="hint">Drag the mouse or use the right stick to look around · scroll to zoom</div>
 	}
 </root>
 
@@ -47,7 +48,11 @@
 			_ => s.ToString(),
 		} ) )
 		.Append( "Ride" )
+		.Append( "Paint" )
 		.ToArray();
+
+	private const int RideRow = 1 + 7;   // after Rider and the seven clothing slots
+	private const int PaintRow = RideRow + 1;
 
 	private int _selected;
 	private bool _stickHeldY, _stickHeldX;
@@ -55,7 +60,8 @@
 	private string ValueOf( int row )
 	{
 		if ( row == 0 ) return RiderLook.PersonLabel( RiderLook.PersonByName( Loadout.Person ) );
-		if ( row == Rows.Length - 1 ) return Loadout.Vehicle == VehicleKind.MotorbikeA ? "Motorbike A" : "Chopper";
+		if ( row == RideRow ) return Loadout.Vehicle == VehicleKind.MotorbikeA ? "Motorbike A" : "Chopper";
+		if ( row == PaintRow ) return RiderLook.Paints[Math.Clamp( Loadout.Paint, 0, RiderLook.Paints.Length - 1 )].Name;
 		return Loadout.Get( Slots[row - 1] )?.Title ?? "None";
 	}
 
@@ -64,7 +70,8 @@
 		if ( Loadout.Ready ) return;
 		_selected = row;
 		if ( row == 0 ) Loadout.CyclePerson( step );
-		else if ( row == Rows.Length - 1 ) Loadout.CycleVehicle( step );
+		else if ( row == RideRow ) Loadout.CycleVehicle( step );
+		else if ( row == PaintRow ) Loadout.CyclePaint( step );
 		else Loadout.Cycle( Slots[row - 1], step );
 	}
 
@@ -83,6 +90,12 @@
 		if ( !_stickHeldX && (left || right) ) Change( _selected, right ? 1 : -1 );
 		_stickHeldY = up || down;
 		_stickHeldX = left || right;
+
+		// D-pad (or the arrow keys): one step per press.
+		if ( Input.Pressed( "MenuUp" ) ) _selected = (_selected - 1 + Rows.Length) % Rows.Length;
+		if ( Input.Pressed( "MenuDown" ) ) _selected = (_selected + 1) % Rows.Length;
+		if ( Input.Pressed( "MenuLeft" ) ) Change( _selected, -1 );
+		if ( Input.Pressed( "MenuRight" ) ) Change( _selected, 1 );
 
 		if ( Input.Pressed( "Jump" ) ) ToggleReady();
 	}

@@ -7,6 +7,7 @@
 <root>
 	@if ( Race is not null && Race.State == RaceState.Garage )
 	{
+		<GarageOrbit />
 		<GarageMenu Race=@Race Loadout=@MyLoadout />
 	}
 	else if ( Race is not null )

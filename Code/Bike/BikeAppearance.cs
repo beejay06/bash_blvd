@@ -23,10 +23,23 @@ public sealed class BikeAppearance : Component
 	private static Model MotorbikeAModel => Cloud.Model( "rust.motorbikea" );
 
 	/// <summary>Motorbike A: how far the rider sits from where they sit on the chopper (forward, left, up).</summary>
-	[Property, Group( "Motorbike A" )] public Vector3 MotorbikeSeat { get; set; } = new( 2f, 0f, -4f );
+	[Property, Group( "Motorbike A" )] public Vector3 MotorbikeSeat { get; set; } = new( 6f, 0f, -4f );
 	/// <summary>Motorbike A: how far the handlebars turn at full steer, in degrees.</summary>
 	[Property, Group( "Motorbike A" )] public float MotorbikeBarTurn { get; set; } = 18f;
 	[Property, Group( "Motorbike A" )] public float MotorbikeWheelRadius { get; set; } = 14f;
+	/// <summary>Motorbike A: where the hands hold the bars, left grip (forward, left, up). The right grip mirrors it.</summary>
+	[Property, Group( "Motorbike A" )] public Vector3 MotorbikeGrip { get; set; } = new( 5f, 13f, 50f );
+	/// <summary>Motorbike A: which of its materials take the paint colour (names contain this).</summary>
+	[Property, Group( "Motorbike A" )] public List<string> MotorbikePaintMaterials { get; set; } = new() { "motorbike_2" };
+
+	/// <summary>Chopper: where the hands hold the bars, left grip. The right grip mirrors it.</summary>
+	[Property] public Vector3 ChopperGrip { get; set; } = new( -2f, 10f, 51f );
+
+	/// <summary>Motorbike A: how far the rider leans forward toward the bars, in degrees.</summary>
+	[Property, Group( "Motorbike A" )] public float MotorbikeLean { get; set; } = 12f;
+
+	/// <summary>How far the rider leans forward on <paramref name="kind"/>, in degrees.</summary>
+	public float SeatLean( VehicleKind kind ) => kind == VehicleKind.MotorbikeA ? MotorbikeLean : 0f;
 
 	/// <summary>Where the rider sits on <paramref name="kind"/>, relative to the chopper seat.</summary>
 	public Vector3 SeatAdjust( VehicleKind kind ) => kind == VehicleKind.MotorbikeA ? MotorbikeSeat : Vector3.Zero;
@@ -38,6 +51,7 @@ public sealed class BikeAppearance : Component
 
 	private GameObject _root;
 	private VehicleKind _builtKind;
+	private int _builtPaint = -1;
 	private GameObject _wheelFront, _wheelRear;
 	private float _wheelAngle;
 
@@ -67,7 +81,10 @@ public sealed class BikeAppearance : Component
 		_root = root;
 		_moto = null;
 		_wheelFront = _wheelRear = null;
-		_builtKind = RiderLook.For( GameObject ).Vehicle;
+		var look = RiderLook.For( GameObject );
+		_builtKind = look.Vehicle;
+		_builtPaint = look.Paint;
+		var paintColor = look.PaintColor ?? BasePaint;
 
 		if ( _builtKind == VehicleKind.MotorbikeA )
 		{
@@ -105,16 +122,16 @@ public sealed class BikeAppearance : Component
 		_wheelRear = Part( "Wheel Rear", wheel, 42.3f, new Vector3( -30, 0, WheelRadius ), new Vector3( d, 11f / 14.4f * 42.3f, d ), Color.White, keepMaterial: true );
 
 		// Frame (paint colour)
-		Tube( "Frame", new Vector3( -28, 0, 16 ), new Vector3( 20, 0, 42 ), 6, PaintColor );
-		Tube( "Frame", new Vector3( -24, 0, 36 ), new Vector3( 16, 0, 40 ), 5, PaintColor );
-		Tube( "Frame", new Vector3( 18, 0, 42 ), new Vector3( 4, 0, 14 ), 5, PaintColor );
+		Tube( "Frame", new Vector3( -28, 0, 16 ), new Vector3( 20, 0, 42 ), 6, paintColor );
+		Tube( "Frame", new Vector3( -24, 0, 36 ), new Vector3( 16, 0, 40 ), 5, paintColor );
+		Tube( "Frame", new Vector3( 18, 0, 42 ), new Vector3( 4, 0, 14 ), 5, paintColor );
 
 		// Engine, tank, seat, tail
 		Part( "Engine", box, 50f, new Vector3( 0, 0, 22 ), new Vector3( 22, 13, 16 ), DarkGrey );
 		Part( "Cylinder", box, 50f, new Vector3( 6, 0, 31 ), new Vector3( 10, 11, 10 ), Chrome, Rotation.FromPitch( -15 ) );
-		Part( "Tank", ball, 64f, new Vector3( 7, 0, 41 ), new Vector3( 26, 17, 13 ), PaintColor );
+		Part( "Tank", ball, 64f, new Vector3( 7, 0, 41 ), new Vector3( 26, 17, 13 ), paintColor );
 		Part( "Seat", box, 50f, new Vector3( -12, 0, 39 ), new Vector3( 26, 12, 5 ), Black );
-		Part( "Tank", box, 50f, new Vector3( -30, 0, 38 ), new Vector3( 16, 10, 4 ), PaintColor, Rotation.FromPitch( 10 ) );
+		Part( "Tank", box, 50f, new Vector3( -30, 0, 38 ), new Vector3( 16, 10, 4 ), paintColor, Rotation.FromPitch( 10 ) );
 
 		// Front end: fork legs, bars, grips, headlight, fender
 		Tube( "Fork", new Vector3( 30, 6, 14 ), new Vector3( 22, 6, 46 ), 3, Chrome );
@@ -125,7 +142,7 @@ public sealed class BikeAppearance : Component
 		Part( "Grip", box, 50f, new Vector3( -2, 10, 51 ), new Vector3( 6, 5, 4 ), Black );
 		Part( "Grip", box, 50f, new Vector3( -2, -10, 51 ), new Vector3( 6, 5, 4 ), Black );
 		Part( "Headlight", ball, 64f, new Vector3( 27, 0, 42 ), new Vector3( 8, 10, 10 ), Lamp );
-		Part( "Tank", box, 50f, new Vector3( 31, 0, 30 ), new Vector3( 18, 8, 2 ), PaintColor, Rotation.FromPitch( -10 ) );
+		Part( "Tank", box, 50f, new Vector3( 31, 0, 30 ), new Vector3( 18, 8, 2 ), paintColor, Rotation.FromPitch( -10 ) );
 
 		// Exhaust and foot pegs
 		Tube( "Exhaust", new Vector3( 4, -9, 14 ), new Vector3( -30, -9, 24 ), 5, Chrome );
@@ -151,15 +168,68 @@ public sealed class BikeAppearance : Component
 		_restWheelR = Rest( _boneWheelR );
 		_restColumn = Rest( _boneColumn );
 		_restFork = Rest( _boneFork );
+		PaintMotorbike( RiderLook.For( GameObject ).PaintColor );
+	}
+
+	/// <summary>Colour the body panels of Motorbike A (null = its own colours).</summary>
+	private void PaintMotorbike( Color? paint )
+	{
+		if ( !_moto.IsValid() ) return;
+		var mats = _moto.Materials;
+		for ( int i = 0; i < mats.Count; i++ )
+		{
+			var original = mats.GetOriginal( i );
+			bool body = original is not null && MotorbikePaintMaterials.Any( n => original.Name.Contains( n ) );
+			if ( paint is not Color c || !body )
+			{
+				mats.SetOverride( i, null );
+				continue;
+			}
+			var copy = original.CreateCopy();
+			copy.Set( "g_vColorTint", c );
+			mats.SetOverride( i, copy );
+		}
+		mats.Apply();
+	}
+
+	/// <summary>The rider's own colour, used when they keep the "Original" paint on the chopper.</summary>
+	private Color BasePaint => Components.Get<RiderIdentity>( true )?.BikeColor ?? PaintColor;
+
+	/// <summary>
+	/// Where a hand holds the bars, relative to the bike's Visual object, turning with the steering.
+	/// side: +1 left, -1 right.
+	/// </summary>
+	public Vector3? GripLocal( int side )
+	{
+		if ( !_root.IsValid() ) return null;
+		if ( !_moto.IsValid() )
+		{
+			var g = ChopperGrip;
+			return new Vector3( g.x, g.y * side, g.z );
+		}
+		var grip = new Vector3( MotorbikeGrip.x, MotorbikeGrip.y * side, MotorbikeGrip.z );
+		if ( _boneColumn is null || _boneWheelF is null ) return grip;
+		var pivot = _restColumn.Position;
+		var axis = (_restColumn.Position - _restWheelF.Position).Normal;
+		var steer = Rotation.FromAxis( axis, Bike.SteerAmount * MotorbikeBarTurn );
+		return pivot + steer * (grip - pivot);
 	}
 
 	protected override void OnUpdate()
 	{
 		// Picked a different vehicle on the garage screen: build the new one.
-		if ( _root.IsValid() && RiderLook.For( GameObject ).Vehicle != _builtKind )
+		var want = RiderLook.For( GameObject );
+		if ( _root.IsValid() && want.Vehicle != _builtKind )
 		{
 			_root.Destroy();
 			_root = null;
+		}
+		else if ( _root.IsValid() && want.Paint != _builtPaint )
+		{
+			// New paint: Motorbike A just changes colour; the chopper is rebuilt in the new colour.
+			_builtPaint = want.Paint;
+			if ( _moto.IsValid() ) PaintMotorbike( want.PaintColor );
+			else { _root.Destroy(); _root = null; }
 		}
 		if ( !_root.IsValid() )
 		{

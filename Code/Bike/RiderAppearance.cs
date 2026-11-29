@@ -25,6 +25,10 @@ public sealed class RiderAppearance : Component
 
 	/// <summary>How far the body leans into a punch / away from a kick, in degrees.</summary>
 	[Property, Group( "Attacks" )] public float PunchLean { get; set; } = 10f;
+	/// <summary>How far the shoulders twist into a punch, in degrees.</summary>
+	[Property, Group( "Attacks" )] public float PunchTwist { get; set; } = 8f;
+	/// <summary>How tightly the hands close into a fist / around the grips, in degrees per finger joint.</summary>
+	[Property, Group( "Attacks" )] public float FistCurl { get; set; } = 75f;
 	[Property, Group( "Attacks" )] public float KickLean { get; set; } = 8f;
 
 	/// <summary>How far the rider jolts away when hit, in degrees.</summary>
@@ -34,8 +38,12 @@ public sealed class RiderAppearance : Component
 	// Upper = shoulder→elbow or hip→knee; Lower = elbow→hand or knee→ankle.
 	// Both thrust out-and-forward, so the hand / foot travels sideways toward the rider alongside
 	// rather than swinging back from the bars.
-	private static readonly Vector3 PunchUpper = new( 0.75f, 1f, -0.35f );
-	private static readonly Vector3 PunchLower = new( 0.95f, 1f, -0.2f );
+	// A real punch, in three beats: pull the fist back by the chin (elbow cocked back and down),
+	// snap the arm out straight at the rider alongside (shoulder height), then bring it back to the bars.
+	private static readonly Vector3 ChamberUpper = new( -0.55f, 0.45f, -0.7f );
+	private static readonly Vector3 ChamberLower = new( 0.55f, -0.2f, 0.85f );
+	private static readonly Vector3 StrikeUpper = new( 0.3f, 1f, 0.05f );
+	private static readonly Vector3 StrikeLower = new( 0.35f, 1f, 0.1f );
 	private static readonly Vector3 KickUpper = new( 0.75f, 1f, -0.35f );
 	private static readonly Vector3 KickLower = new( 0.55f, 1f, -0.55f );
 
@@ -54,12 +62,21 @@ public sealed class RiderAppearance : Component
 	private float _hitStrength;
 	private TimeSince _sinceHit = 999f;
 	private float _poseAmount;
+	private float _punchT = -1f;   // how far through the current punch (0-1), or -1 when not punching
 
 	/// <summary>A limb's bones: everything from the upper bone down, and everything from the middle joint down.</summary>
 	private sealed class Limb
 	{
 		public BoneCollection.Bone Root, Mid, End;
 		public List<BoneCollection.Bone> All, Lower;
+		/// <summary>The bone the limb hangs from (collarbone / pelvis), which we never move ourselves.</summary>
+		public BoneCollection.Bone Parent;
+		/// <summary>The model's rest pose for the limb and its parent, in model space.</summary>
+		public Dictionary<BoneCollection.Bone, Transform> Bind;
+		public Transform ParentBind;
+		/// <summary>Arms: each finger joint with everything below it (for making a fist).</summary>
+		public List<(BoneCollection.Bone Joint, BoneCollection.Bone Next, List<BoneCollection.Bone> Below)> Fingers = new();
+		public BoneCollection.Bone IndexBase, PinkyBase;
 	}
 
 	// [0] = left, [1] = right
@@ -83,12 +100,15 @@ public sealed class RiderAppearance : Component
 
 		var look = RiderLook.For( GameObject );
 		_builtKey = LookKey( look );
-		var seat = Components.Get<BikeAppearance>( true )?.SeatAdjust( look.Vehicle ) ?? Vector3.Zero;
+		var bikeLook = Components.Get<BikeAppearance>( true );
+		var seat = bikeLook?.SeatAdjust( look.Vehicle ) ?? Vector3.Zero;
+		// Lean forward at the hips to reach the bars.
+		var lean = Rotation.FromPitch( bikeLook?.SeatLean( look.Vehicle ) ?? 0f );
 
 		_body = new GameObject( rider, true, "Body" );
 		_body.Flags |= GameObjectFlags.NotSaved;
-		_body.LocalPosition = BodyOffset + seat;
-		_body.LocalRotation = Rotation.FromYaw( BodyYaw );
+		_body.LocalPosition = HipPivot + lean * (BodyOffset + seat - HipPivot);
+		_body.LocalRotation = lean * Rotation.FromYaw( BodyYaw );
 		_bodyRest = _body.LocalTransform;
 
 		// The person: s&box's realistic human with one of its body presets (face, skin, male/female).
@@ -146,7 +166,26 @@ public sealed class RiderAppearance : Component
 			All = bones.Where( b => Under( b, root ) ).ToList(),
 			Lower = bones.Where( b => Under( b, mid ) ).ToList(),
 		};
-		return limb.Root is null || limb.Mid is null || limb.End is null ? null : limb;
+		if ( limb.Root is null || limb.Mid is null || limb.End is null ) return null;
+		limb.Parent = limb.Root.Parent;
+		limb.ParentBind = limb.Parent?.LocalTransform ?? default;   // a bone's LocalTransform is its model-space rest pose
+		limb.Bind = limb.All.ToDictionary( b => b, b => b.LocalTransform );
+
+		// Fingers (arms only): index, middle, ring and pinky, three joints each.
+		string s = root.EndsWith( "_L" ) ? "L" : "R";
+		foreach ( var f in new[] { "index", "middle", "ring", "pinky" } )
+		{
+			for ( int k = 0; k < 3; k++ )
+			{
+				var joint = limb.All.FirstOrDefault( b => b.Name == $"finger_{f}_{k}_{s}" );
+				if ( joint is null ) continue;
+				var next = limb.All.FirstOrDefault( b => b.Name == $"finger_{f}_{k + 1}_{s}" );
+				limb.Fingers.Add( (joint, next, limb.All.Where( b => Under( b, joint.Name ) ).ToList()) );
+			}
+		}
+		limb.IndexBase = limb.All.FirstOrDefault( b => b.Name == $"finger_index_0_{s}" );
+		limb.PinkyBase = limb.All.FirstOrDefault( b => b.Name == $"finger_pinky_0_{s}" );
+		return limb;
 	}
 
 	/// <summary>Play an attack move. side: +1 left, -1 right.</summary>
@@ -203,8 +242,14 @@ public sealed class RiderAppearance : Component
 			amount = amount * amount * (3f - 2f * amount);
 		}
 
+		bool punching = active && _attackType == AttackType.Punch;
+		_punchT = punching ? t : -1f;
+
 		// Small lean: into a punch, away from a kick. Pivot at the hips.
 		float lean = _attackType == AttackType.Punch ? PunchLean * _attackSide : -KickLean * _attackSide;
+		// Punch: the shoulders wind back, then whip round into the punch.
+		float twist = punching ? PunchTwist * _attackSide * PunchBeat( t, -0.4f, 1f, 1f ) : 0f;
+		if ( punching ) amount = PunchBeat( t, 0f, 1f, 1f );
 		// Hit reaction: a sharp jolt away from the hit that wobbles and settles in about half a second.
 		float jolt = 0f;
 		if ( _sinceHit < 0.8f && !Bike.IsCrashed )
@@ -213,7 +258,7 @@ public sealed class RiderAppearance : Component
 			jolt = HitJolt * _hitStrength * MathF.Exp( -6f * ht ) * MathF.Cos( 16f * ht ) * -_hitFrom;
 		}
 
-		var tilt = Rotation.FromRoll( -(lean * amount + jolt) ) * Rotation.FromPitch( -MathF.Abs( jolt ) * 0.4f );
+		var tilt = Rotation.FromRoll( -(lean * amount + jolt) ) * Rotation.FromPitch( -MathF.Abs( jolt ) * 0.4f ) * Rotation.FromYaw( twist );
 		_body.LocalRotation = tilt * _bodyRest.Rotation;
 		_body.LocalPosition = HipPivot + tilt * (_bodyRest.Position - HipPivot) + new Vector3( 0, jolt * 0.25f, 0 );
 
@@ -228,24 +273,85 @@ public sealed class RiderAppearance : Component
 	{
 		if ( !_body.IsValid() ) return;
 		float amount = _poseAmount;
-		if ( amount > 0.001f )
-		{
-			int i = _attackSide >= 0 ? 0 : 1;
-			bool punch = _attackType == AttackType.Punch;
-			var limb = punch ? _arms[i] : _legs[i];
-			if ( limb is not null )
-			{
-				var upper = punch ? PunchUpper : KickUpper;
-				var lower = punch ? PunchLower : KickLower;
-				PoseLimb( limb, BikeDirection( upper, _attackSide ), BikeDirection( lower, _attackSide ), amount );
-				_posing = true;
-			}
-		}
-		else if ( _posing )
+		bool punch = _attackType == AttackType.Punch;
+		int attackArm = _attackSide >= 0 ? 0 : 1;
+
+		// A kick just finished: let go of the leg (this also drops the arms, which are posed again below).
+		bool kicking = amount > 0.001f && !punch;
+		if ( _posing && !kicking )
 		{
 			BodyRenderer.ClearPhysicsBones();
 			_posing = false;
 		}
+
+		// Hands on the handlebars. A punching arm swings from the grip out to the side and back.
+		// Arms are built fresh from the rest pose every frame (hung off the collarbone), so they can't creep.
+		for ( int i = 0; i < 2; i++ )
+		{
+			var arm = _arms[i];
+			if ( arm is null || Bike.IsCrashed || ArmRestPose( arm ) is not { } rest ) continue;
+			int side = i == 0 ? 1 : -1;
+			Vector3 upper, lower;
+			if ( !GripDirections( arm, rest, side, out upper, out lower ) )
+			{
+				// No bars to hold: arms hang down by the tank.
+				upper = BikeDirection( new Vector3( 0.4f, 0.15f, -1f ), side );
+				lower = BikeDirection( new Vector3( 1f, 0f, -0.3f ), side );
+			}
+			if ( punch && i == attackArm && _punchT >= 0f )
+			{
+				// Grip → fist pulled back → arm snaps out straight → back to the grip.
+				float t = _punchT;
+				var gu = upper; var gl = lower;
+				var cu = BikeDirection( ChamberUpper, side ); var cl = BikeDirection( ChamberLower, side );
+				var su = BikeDirection( StrikeUpper, side ); var sl = BikeDirection( StrikeLower, side );
+				if ( t < 0.3f ) { float k = Smooth( t / 0.3f ); upper = Mix( gu, cu, k ); lower = Mix( gl, cl, k ); }
+				else if ( t < 0.42f ) { float k = Smooth( (t - 0.3f) / 0.12f ); upper = Mix( cu, su, k ); lower = Mix( cl, sl, k ); }
+				else if ( t < 0.7f ) { upper = su; lower = sl; }
+				else { float k = Smooth( (t - 0.7f) / 0.3f ); upper = Mix( su, gu, k ); lower = Mix( sl, gl, k ); }
+			}
+			PoseLimb( arm, upper, lower, 1f, rest );
+		}
+
+		if ( kicking && _legs[attackArm] is { } leg )
+		{
+			PoseLimb( leg, BikeDirection( KickUpper, _attackSide ), BikeDirection( KickLower, _attackSide ), amount );
+			_posing = true;
+		}
+	}
+
+	/// <summary>
+	/// Which way the upper arm and forearm point to put the hand on the grip (simple two-bone reach).
+	/// The elbow bends out to the side and down, like holding motorbike bars.
+	/// </summary>
+	private bool GripDirections( Limb arm, Dictionary<BoneCollection.Bone, Transform> rest, int side, out Vector3 upper, out Vector3 lower )
+	{
+		upper = lower = default;
+		var look = Components.Get<BikeAppearance>();
+		if ( look is null || !Bike.Visual.IsValid() || look.GripLocal( side ) is not Vector3 gripLocal ) return false;
+		var toWorld = BodyRenderer.WorldTransform;
+		var shoulderPos = toWorld.PointToWorld( rest[arm.Root].Position );
+
+		var target = Bike.Visual.WorldTransform.PointToWorld( gripLocal );
+		var shoulder = shoulderPos;
+		float l1 = rest[arm.Root].Position.Distance( rest[arm.Mid].Position );
+		float l2 = rest[arm.Mid].Position.Distance( rest[arm.End].Position );
+		var toGrip = target - shoulder;
+		float d = toGrip.Length.Clamp( MathF.Abs( l1 - l2 ) + 0.5f, l1 + l2 - 0.2f );
+		var dir = toGrip.Normal;
+
+		// Elbow: out to the side, down and a little back.
+		var bike = Bike.Visual.WorldRotation;
+		var pole = bike.Left * side * 0.8f + bike.Down * 1f + bike.Backward * 0.3f;
+		var perp = (pole - dir * Vector3.Dot( pole, dir )).Normal;
+		float a = (l1 * l1 - l2 * l2 + d * d) / (2f * d);
+		float h = MathF.Sqrt( MathF.Max( 0f, l1 * l1 - a * a ) );
+		var elbow = shoulder + dir * a + perp * h;
+		var hand = shoulder + dir * d;
+
+		upper = (elbow - shoulder).Normal;
+		lower = (hand - elbow).Normal;
+		return true;
 	}
 
 	// (forward, outward, up) relative to the bike → a world direction. side: +1 left, -1 right.
@@ -260,18 +366,21 @@ public sealed class RiderAppearance : Component
 	/// <paramref name="lowerWorld"/>, blended in by <paramref name="amount"/> from the animated pose.
 	/// Done in the model's own space, every frame, on top of the normal animation.
 	/// </summary>
-	private void PoseLimb( Limb limb, Vector3 upperWorld, Vector3 lowerWorld, float amount )
+	private void PoseLimb( Limb limb, Vector3 upperWorld, Vector3 lowerWorld, float amount, Dictionary<BoneCollection.Bone, Transform> start = null )
 	{
 		var r = BodyRenderer;
 		var toModel = r.WorldRotation.Inverse;
 		var upperWant = (toModel * upperWorld).Normal;
 		var lowerWant = (toModel * lowerWorld).Normal;
 
-		var pose = new Dictionary<BoneCollection.Bone, Transform>( limb.All.Count );
-		foreach ( var b in limb.All )
+		var pose = start ?? new Dictionary<BoneCollection.Bone, Transform>( limb.All.Count );
+		if ( start is null )
 		{
-			r.TryGetBoneTransform( b.Name, out var world );
-			pose[b] = r.WorldTransform.ToLocal( world );
+			foreach ( var b in limb.All )
+			{
+				r.TryGetBoneTransform( b.Name, out var world );
+				pose[b] = r.WorldTransform.ToLocal( world );
+			}
 		}
 
 		// 1. Swing the whole limb at the shoulder / hip.
@@ -292,7 +401,63 @@ public sealed class RiderAppearance : Component
 			pose[b] = new Transform( midPos + bend * (p.Position - midPos), bend * p.Rotation, p.Scale );
 		}
 
+		// Hands make a fist (it also wraps them round the grips).
+		if ( limb.Fingers.Count > 0 ) CurlFingers( limb, pose, FistCurl );
+
 		foreach ( var b in limb.All ) r.SetBoneTransform( b, pose[b] );
+	}
+
+	/// <summary>
+	/// The limb in its rest pose, hung off wherever its parent bone (the collarbone) is right now, in model space.
+	/// Built from the model's rest pose rather than last frame's result, so repeated posing can't drift.
+	/// </summary>
+	private Dictionary<BoneCollection.Bone, Transform> ArmRestPose( Limb limb )
+	{
+		if ( limb.Parent is null || !BodyRenderer.TryGetBoneTransform( limb.Parent.Name, out var parentWorld ) ) return null;
+		var parent = BodyRenderer.WorldTransform.ToLocal( parentWorld );
+		var turn = parent.Rotation * limb.ParentBind.Rotation.Inverse;
+		var pose = new Dictionary<BoneCollection.Bone, Transform>( limb.All.Count );
+		foreach ( var b in limb.All )
+		{
+			var bind = limb.Bind[b];
+			pose[b] = new Transform( parent.Position + turn * (bind.Position - limb.ParentBind.Position), turn * bind.Rotation, bind.Scale );
+		}
+		return pose;
+	}
+
+	private static float Smooth( float x ) { x = x.Clamp( 0f, 1f ); return x * x * (3f - 2f * x); }
+	private static Vector3 Mix( Vector3 a, Vector3 b, float k ) => Vector3.Lerp( a, b, k ).Normal;
+
+	/// <summary>
+	/// A value that follows the punch's beats: <paramref name="wind"/> while the fist is pulled back,
+	/// <paramref name="strike"/> as it lands (held), easing back to 0 as the arm returns.
+	/// </summary>
+	private static float PunchBeat( float t, float wind, float strike, float hold )
+	{
+		if ( t < 0.3f ) return wind * Smooth( t / 0.3f );
+		if ( t < 0.42f ) return MathX.Lerp( wind, strike, Smooth( (t - 0.3f) / 0.12f ) );
+		if ( t < 0.7f ) return strike * hold;
+		return strike * hold * (1f - Smooth( (t - 0.7f) / 0.3f ));
+	}
+
+	/// <summary>Close the hand: bend each finger joint toward the palm.</summary>
+	private void CurlFingers( Limb limb, Dictionary<BoneCollection.Bone, Transform> pose, float degrees )
+	{
+		if ( limb.Fingers.Count == 0 || limb.IndexBase is null || limb.PinkyBase is null ) return;
+		// Across the knuckles, from the index finger to the pinky.
+		var across = (pose[limb.PinkyBase].Position - pose[limb.IndexBase].Position).Normal;
+		foreach ( var (joint, next, below) in limb.Fingers )
+		{
+			var pivot = pose[joint].Position;
+			var along = next is not null ? (pose[next].Position - pivot).Normal : pose[joint].Rotation.Forward;
+			var axis = Vector3.Cross( along, across ).Normal;
+			var bend = Rotation.FromAxis( axis, degrees );
+			foreach ( var b in below )
+			{
+				var p = pose[b];
+				pose[b] = new Transform( pivot + bend * (p.Position - pivot), bend * p.Rotation, p.Scale );
+			}
+		}
 	}
 
 	private static Rotation FromTo( Vector3 a, Vector3 b )

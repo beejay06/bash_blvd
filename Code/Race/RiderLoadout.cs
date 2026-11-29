@@ -41,10 +41,13 @@ public sealed class RiderLoadout : Component
 
 	[Sync] public VehicleKind Vehicle { get; set; } = VehicleKind.MotorbikeA;
 
+	/// <summary>Bike paint: an index into <see cref="RiderLook.Paints"/> (0 = the bike's own colours).</summary>
+	[Sync] public int Paint { get; set; }
+
 	/// <summary>Pressed Ready on the garage screen.</summary>
 	[Sync] public bool Ready { get; set; }
 
-	public RiderLook Look => new( Person, Outfit, Vehicle );
+	public RiderLook Look => new( Person, Outfit, Vehicle, Paint );
 
 	public Clothing Get( OutfitSlot slot ) => RiderLook.Parse( Outfit ).FirstOrDefault( c => RiderLook.SlotOf( c ) == slot );
 
@@ -74,6 +77,12 @@ public sealed class RiderLoadout : Component
 		Person = RiderLook.NameOf( people[i] );
 	}
 
+	public void CyclePaint( int step )
+	{
+		int n = RiderLook.Paints.Length;
+		Paint = ((Paint + step) % n + n) % n;
+	}
+
 	public void CycleVehicle( int step )
 	{
 		int n = Enum.GetValues<VehicleKind>().Length;
@@ -91,6 +100,7 @@ public sealed class RiderLoadout : Component
 			Person = last.Person;
 			Outfit = last.Outfit;
 			Vehicle = last.Vehicle;
+			Paint = last.Paint;
 		}
 	}
 
@@ -104,8 +114,27 @@ public sealed class RiderLoadout : Component
 /// A rider's look: which person, what they're wearing and what they ride.
 /// Also holds the lists of people and clothing to pick from.
 /// </summary>
-public readonly record struct RiderLook( string Person, string Outfit, VehicleKind Vehicle )
+public readonly record struct RiderLook( string Person, string Outfit, VehicleKind Vehicle, int Paint = 0 )
 {
+	/// <summary>Bike paint choices. The first one (no colour) keeps the bike's own colours.</summary>
+	public static readonly (string Name, Color? Color)[] Paints =
+	{
+		("Original", null),
+		("Red", new Color( 0.9f, 0.12f, 0.12f )),
+		("Orange", new Color( 1f, 0.45f, 0.08f )),
+		("Yellow", new Color( 1f, 0.85f, 0.1f )),
+		("Green", new Color( 0.2f, 0.8f, 0.25f )),
+		("Teal", new Color( 0.1f, 0.8f, 0.8f )),
+		("Blue", new Color( 0.15f, 0.4f, 1f )),
+		("Purple", new Color( 0.6f, 0.25f, 0.95f )),
+		("Pink", new Color( 1f, 0.4f, 0.75f )),
+		("White", new Color( 0.95f, 0.95f, 0.95f )),
+		("Black", new Color( 0.12f, 0.12f, 0.13f )),
+	};
+
+	/// <summary>The picked paint colour, or null for the bike's own colours.</summary>
+	public Color? PaintColor => Paint > 0 && Paint < Paints.Length ? Paints[Paint].Color : null;
+
 	public const string HumanModel = "models/citizen_human/human.vmdl";
 
 	/// <summary>Changes whenever anything visible changes.</summary>
