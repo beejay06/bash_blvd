@@ -1,0 +1,91 @@
+@using Sandbox;
+@using Sandbox.UI;
+@namespace BashBlvd.Race
+@inherits Panel
+
+@* The garage screen before each race: pick a person, clothes and a vehicle, then press Ready.
+   Mouse: click the arrows and the Ready button.
+   Controller / keyboard: stick or W/S to pick a row, stick or A/D to change it, A / Space for Ready. *@
+
+<root class="garage @(Loadout?.Ready == true ? "is-ready" : "")">
+	@if ( Loadout is not null )
+	{
+		<div class="title">PICK YOUR RIDER</div>
+
+		@for ( int i = 0; i < Rows.Length; i++ )
+		{
+			var row = i;
+			<div class="row @(row == _selected ? "selected" : "")" onmouseover=@(() => _selected = row)>
+				<div class="label">@Rows[row]</div>
+				<div class="arrow" onclick=@(() => Change( row, -1 ))>◀</div>
+				<div class="value">@ValueOf( row )</div>
+				<div class="arrow" onclick=@(() => Change( row, 1 ))>▶</div>
+			</div>
+		}
+
+		<div class="ready-button" onclick=@ToggleReady>@(Loadout.Ready ? "READY! (click to change)" : "READY")</div>
+
+		@if ( Race is not null && Race.NotReady.Any() )
+		{
+			<div class="waiting">Waiting for: @string.Join( ", ", Race.NotReady )</div>
+		}
+		<div class="hint">Stick / W S pick · Stick / A D change · A / Space ready</div>
+	}
+</root>
+
+@code
+{
+	public RaceManager Race { get; set; }
+	public RiderLoadout Loadout { get; set; }
+
+	// Rows: the person, each clothing slot, then the vehicle.
+	private static readonly OutfitSlot[] Slots = Enum.GetValues<OutfitSlot>();
+	private static readonly string[] Rows = new[] { "Rider" }
+		.Concat( Slots.Select( s => s switch
+		{
+			OutfitSlot.FacialHair => "Facial hair",
+			_ => s.ToString(),
+		} ) )
+		.Append( "Ride" )
+		.ToArray();
+
+	private int _selected;
+	private bool _stickHeldY, _stickHeldX;
+
+	private string ValueOf( int row )
+	{
+		if ( row == 0 ) return RiderLook.PersonLabel( RiderLook.PersonByName( Loadout.Person ) );
+		if ( row == Rows.Length - 1 ) return Loadout.Vehicle == VehicleKind.MotorbikeA ? "Motorbike A" : "Chopper";
+		return Loadout.Get( Slots[row - 1] )?.Title ?? "None";
+	}
+
+	private void Change( int row, int step )
+	{
+		if ( Loadout.Ready ) return;
+		_selected = row;
+		if ( row == 0 ) Loadout.CyclePerson( step );
+		else if ( row == Rows.Length - 1 ) Loadout.CycleVehicle( step );
+		else Loadout.Cycle( Slots[row - 1], step );
+	}
+
+	private void ToggleReady() => Loadout.Ready = !Loadout.Ready;
+
+	public override void Tick()
+	{
+		base.Tick();
+		if ( Loadout is null ) return;
+
+		// Controller / keyboard navigation: one step per push of the stick (or key).
+		var move = Input.AnalogMove;
+		bool up = move.x > 0.6f, down = move.x < -0.6f;
+		bool left = move.y > 0.6f, right = move.y < -0.6f;
+		if ( !_stickHeldY && (up || down) ) _selected = (_selected + (down ? 1 : -1) + Rows.Length) % Rows.Length;
+		if ( !_stickHeldX && (left || right) ) Change( _selected, right ? 1 : -1 );
+		_stickHeldY = up || down;
+		_stickHeldX = left || right;
+
+		if ( Input.Pressed( "Jump" ) ) ToggleReady();
+	}
+
+	protected override int BuildHash() => HashCode.Combine( Loadout?.Look, Loadout?.Ready, _selected, Race is null ? "" : string.Join( ",", Race.NotReady ) );
+}

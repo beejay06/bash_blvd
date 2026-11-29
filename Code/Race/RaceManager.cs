@@ -4,6 +4,8 @@ namespace BashBlvd.Race;
 
 public enum RaceState
 {
+	/// <summary>Before the countdown: players pick their rider and vehicle, then press Ready.</summary>
+	Garage,
 	Countdown,
 	Racing,
 	Finished,
@@ -47,7 +49,10 @@ public sealed class RaceManager : Component
 	[Property, Group( "Grid" )] public float GridLaneOffset { get; set; } = 160f;
 
 	// --- Shared race state, run by the host ---
-	[Sync( SyncFlags.FromHost )] public RaceState State { get; set; } = RaceState.Countdown;
+	[Sync( SyncFlags.FromHost )] public RaceState State { get; set; } = RaceState.Garage;
+
+	/// <summary>Skip the garage screen and go straight to the countdown (handy for quick testing).</summary>
+	[Property] public bool SkipGarage { get; set; }
 	/// <summary>Seconds since GO (the shared race clock).</summary>
 	[Sync( SyncFlags.FromHost )] public float Clock { get; set; }
 	[Sync( SyncFlags.FromHost )] public float CountdownLeft { get; set; }
@@ -91,7 +96,7 @@ public sealed class RaceManager : Component
 
 	private void BeginRace()
 	{
-		State = RaceState.Countdown;
+		State = SkipGarage ? RaceState.Countdown : RaceState.Garage;
 		Clock = 0f;
 		TimeInState = 0f;
 		CountdownLeft = CountdownSeconds;
@@ -109,6 +114,7 @@ public sealed class RaceManager : Component
 			var bike = bikes[i];
 			bike.Components.Get<RiderScore>()?.Reset();
 			if ( bike.IsProxy ) continue;
+			if ( bike.Components.Get<RiderLoadout>() is { } loadout ) loadout.Ready = false;
 			var (pos, yaw) = GridSpot( i );
 			bike.RespawnAt( pos, yaw );
 			bike.Frozen = true;
@@ -133,6 +139,21 @@ public sealed class RaceManager : Component
 		return (Track.GetPointAt( d, lane ), yaw);
 	}
 
+	/// <summary>Every human rider has pressed Ready on the garage screen (computer riders are always ready).</summary>
+	public bool EveryoneReady
+	{
+		get
+		{
+			var players = Scene.GetAllComponents<RiderLoadout>().ToList();
+			return players.Count > 0 && players.All( l => l.Ready );
+		}
+	}
+
+	/// <summary>Names of the human riders still picking (for the garage screen).</summary>
+	public IEnumerable<string> NotReady => Scene.GetAllComponents<RiderLoadout>()
+		.Where( l => !l.Ready )
+		.Select( l => l.IsProxy && l.GameObject.Network.Owner is { } o ? o.DisplayName : "You" );
+
 	public bool HasFinished( BikeController bike ) => ScoreOf( bike ) is { FinishTime: >= 0f };
 
 	protected override void OnUpdate()
@@ -151,7 +172,17 @@ public sealed class RaceManager : Component
 		if ( !IsProxy )
 		{
 			TimeInState += dt;
-			if ( State == RaceState.Countdown )
+			if ( State == RaceState.Garage )
+			{
+				CountdownLeft = CountdownSeconds;
+				// Everyone's picked and pressed Ready: start the countdown.
+				if ( EveryoneReady )
+				{
+					State = RaceState.Countdown;
+					TimeInState = 0f;
+				}
+			}
+			else if ( State == RaceState.Countdown )
 			{
 				CountdownLeft = MathF.Max( 0f, CountdownSeconds - TimeInState );
 				if ( CountdownLeft <= 0f )
@@ -170,7 +201,7 @@ public sealed class RaceManager : Component
 		foreach ( var bike in Scene.GetAllComponents<BikeController>() )
 		{
 			if ( bike.IsProxy ) continue;
-			bike.Frozen = State == RaceState.Countdown;
+			bike.Frozen = State is RaceState.Garage or RaceState.Countdown;
 			var score = ScoreOf( bike );
 			if ( score is not null && score.FinishTime < 0f && State == RaceState.Racing )
 			{

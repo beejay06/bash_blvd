@@ -6,4 +6,6 @@ Keep this list up to date whenever an outside asset is added. Check each asset's
 |---|---|---|---|---|
 | Motorcycle (idle and revving recording) — `Assets/sounds/engine/city_motorcycle.mp3` | Bike engine sound | mangowylder (Freesound), via Pixabay: https://pixabay.com/sound-effects/city-motorcycle-77112/ | Pixabay Content License (commercial use OK; don't redistribute the file on its own) | No |
 | Tree Oak Small a (`facepunch.tree_oak_small_a`) | Trees on the race course | Facepunch, s&box workshop | CC0 | No |
+| Motorbike A (`rust.motorbikea`) | The Motorbike A choice in the garage | Facepunch's official Rust collection on sbox.game: https://sbox.game/rust/motorbikea | No licence listed on the page (made by Facepunch for s&box). **Confirm before selling** | Not stated |
+| Realistic humans (`models/citizen_human`) and their clothing | Riders and outfits on the garage screen | Facepunch — ships with s&box | s&box built-in content | No |
 | Citizen character, clothing, `models/citizen_props/wheel01.vmdl`, dev shapes | Riders, outfits, bike wheels, placeholder shapes | Facepunch — ships with s&box | s&box built-in content | No |

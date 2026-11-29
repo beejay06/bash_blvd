@@ -1,0 +1,101 @@
+GarageMenu {
+	position: absolute;
+	left: 60px;
+	top: 90px;
+	width: 560px;
+	flex-direction: column;
+	padding: 24px 28px;
+	background-color: rgba(10, 10, 14, 0.82);
+	border-radius: 18px;
+	border: 3px solid rgba(255, 216, 74, 0.6);
+	font-family: Poppins;
+	font-weight: 800;
+	color: white;
+	text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8);
+	pointer-events: all;
+
+	.title {
+		font-size: 44px;
+		color: #ffd84a;
+		margin-bottom: 14px;
+	}
+
+	.row {
+		flex-direction: row;
+		align-items: center;
+		padding: 6px 10px;
+		margin: 2px 0;
+		border-radius: 10px;
+
+		&.selected {
+			background-color: rgba(255, 90, 42, 0.35);
+		}
+
+		.label {
+			width: 150px;
+			font-size: 22px;
+			color: #bbbbbb;
+		}
+
+		.arrow {
+			width: 44px;
+			height: 40px;
+			font-size: 22px;
+			justify-content: center;
+			align-items: center;
+			border-radius: 8px;
+			background-color: rgba(255, 255, 255, 0.1);
+			cursor: pointer;
+
+			&:hover {
+				background-color: #ff5a2a;
+			}
+		}
+
+		.value {
+			flex-grow: 1;
+			font-size: 24px;
+			justify-content: center;
+			text-align: center;
+		}
+	}
+
+	.ready-button {
+		margin-top: 18px;
+		height: 64px;
+		font-size: 34px;
+		justify-content: center;
+		align-items: center;
+		border-radius: 14px;
+		background-color: #2fbf4a;
+		cursor: pointer;
+
+		&:hover {
+			background-color: #44dd60;
+		}
+	}
+
+	&.is-ready {
+		.row {
+			opacity: 0.5;
+		}
+
+		.ready-button {
+			background-color: #ffd84a;
+			color: #222;
+			text-shadow: none;
+		}
+	}
+
+	.waiting {
+		margin-top: 12px;
+		font-size: 20px;
+		color: #ffd84a;
+	}
+
+	.hint {
+		margin-top: 10px;
+		font-size: 15px;
+		color: #999999;
+	}
+}

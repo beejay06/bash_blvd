@@ -1,10 +1,15 @@
+using BashBlvd.Race;
+
 namespace BashBlvd.Bike;
 
 /// <summary>
-/// A nicer-looking placeholder bike built from engine shapes (real wheels, round tank and headlight,
-/// angled tubes) in place of the plain boxes. Built when the game starts, under the bike's Visual object.
-/// Parts named "Frame" and "Tank" get the rider's colour from <see cref="BashBlvd.Race.RiderIdentity"/>.
-/// Swap this out for a proper bike model when there is one.
+/// What the bike looks like, picked on the garage screen (see <see cref="RiderLoadout"/>):
+/// <list type="bullet">
+/// <item>Motorbike A: Facepunch's model from the Rust collection, with its wheels spinning and bars turning.</item>
+/// <item>Chopper: our own bike built from engine shapes, painted in the rider's colour
+/// (parts named "Frame" and "Tank" get it from <see cref="RiderIdentity"/>).</item>
+/// </list>
+/// Built at runtime under the bike's Visual object, and rebuilt when the pick changes.
 /// </summary>
 [Title( "Bike Appearance" ), Category( "Bash Blvd/Bike" ), Icon( "two_wheeler" )]
 public sealed class BikeAppearance : Component
@@ -14,13 +19,32 @@ public sealed class BikeAppearance : Component
 	[Property] public Color PaintColor { get; set; } = new Color( 0.95f, 0.15f, 0.2f );
 	[Property] public float WheelRadius { get; set; } = 14f;
 
+	/// <summary>Facepunch's Motorbike A. Cloud.Model bundles it with the game, so every player has it.</summary>
+	private static Model MotorbikeAModel => Cloud.Model( "rust.motorbikea" );
+
+	/// <summary>Motorbike A: how far the rider sits from where they sit on the chopper (forward, left, up).</summary>
+	[Property, Group( "Motorbike A" )] public Vector3 MotorbikeSeat { get; set; } = new( 2f, 0f, -4f );
+	/// <summary>Motorbike A: how far the handlebars turn at full steer, in degrees.</summary>
+	[Property, Group( "Motorbike A" )] public float MotorbikeBarTurn { get; set; } = 18f;
+	[Property, Group( "Motorbike A" )] public float MotorbikeWheelRadius { get; set; } = 14f;
+
+	/// <summary>Where the rider sits on <paramref name="kind"/>, relative to the chopper seat.</summary>
+	public Vector3 SeatAdjust( VehicleKind kind ) => kind == VehicleKind.MotorbikeA ? MotorbikeSeat : Vector3.Zero;
+
 	private static readonly Color Black = new( 0.05f, 0.05f, 0.06f );
 	private static readonly Color DarkGrey = new( 0.18f, 0.18f, 0.2f );
 	private static readonly Color Chrome = new( 0.78f, 0.8f, 0.85f );
 	private static readonly Color Lamp = new( 1f, 0.95f, 0.75f );
 
+	private GameObject _root;
+	private VehicleKind _builtKind;
 	private GameObject _wheelFront, _wheelRear;
 	private float _wheelAngle;
+
+	// Motorbike A: the model and the rest pose of the bones we move (model space).
+	private SkinnedModelRenderer _moto;
+	private BoneCollection.Bone _boneWheelF, _boneWheelR, _boneColumn, _boneFork;
+	private Transform _restWheelF, _restWheelR, _restColumn, _restFork;
 
 	protected override void OnAwake() => Build();
 
@@ -28,7 +52,7 @@ public sealed class BikeAppearance : Component
 	private void Build()
 	{
 		var visual = Bike.Visual;
-		if ( !visual.IsValid() || _wheelFront.IsValid() ) return;
+		if ( !visual.IsValid() || _root.IsValid() ) return;
 		foreach ( var old in visual.Children.Where( c => c.Name == "Bike Model" ).ToList() ) old.Destroy();
 
 		// Hide the old box parts (not the rider).
@@ -40,6 +64,16 @@ public sealed class BikeAppearance : Component
 
 		var root = new GameObject( visual, true, "Bike Model" );
 		root.Flags |= GameObjectFlags.NotSaved;
+		_root = root;
+		_moto = null;
+		_wheelFront = _wheelRear = null;
+		_builtKind = RiderLook.For( GameObject ).Vehicle;
+
+		if ( _builtKind == VehicleKind.MotorbikeA )
+		{
+			BuildMotorbikeA( root );
+			return;
+		}
 
 		var box = Model.Load( "models/dev/box.vmdl" );
 		var ball = Model.Load( "models/dev/sphere.vmdl" );
@@ -99,18 +133,70 @@ public sealed class BikeAppearance : Component
 		Part( "Peg", box, 50f, new Vector3( -4, -11, 19 ), new Vector3( 5, 7, 2 ), Black );
 	}
 
+	private void BuildMotorbikeA( GameObject root )
+	{
+		var go = new GameObject( root, true, "Motorbike A" );
+		go.Flags |= GameObjectFlags.NotSaved;
+		_moto = go.Components.Create<SkinnedModelRenderer>();
+		_moto.Model = MotorbikeAModel;
+
+		var bones = _moto.Model.Bones.AllBones.ToList();
+		BoneCollection.Bone Find( string name ) => bones.FirstOrDefault( b => b.Name == name );
+		_boneWheelF = Find( "Wheel_Front" );
+		_boneWheelR = Find( "Wheel_Rear" );
+		_boneColumn = Find( "SteeringColumn" );
+		_boneFork = Find( "FrontSuspension" );
+		Transform Rest( BoneCollection.Bone b ) => b?.LocalTransform ?? default;
+		_restWheelF = Rest( _boneWheelF );
+		_restWheelR = Rest( _boneWheelR );
+		_restColumn = Rest( _boneColumn );
+		_restFork = Rest( _boneFork );
+	}
+
 	protected override void OnUpdate()
 	{
-		if ( !_wheelFront.IsValid() )
+		// Picked a different vehicle on the garage screen: build the new one.
+		if ( _root.IsValid() && RiderLook.For( GameObject ).Vehicle != _builtKind )
+		{
+			_root.Destroy();
+			_root = null;
+		}
+		if ( !_root.IsValid() )
 		{
 			Build();
-			if ( !_wheelFront.IsValid() ) return;
+			if ( !_root.IsValid() ) return;
 		}
+
 		// Spin the wheels with road speed.
-		_wheelAngle += Bike.ForwardSpeed / WheelRadius * Time.Delta * (180f / MathF.PI);
+		float radius = _moto.IsValid() ? MotorbikeWheelRadius : WheelRadius;
+		_wheelAngle += Bike.ForwardSpeed / radius * Time.Delta * (180f / MathF.PI);
 		_wheelAngle %= 360f;
+		if ( _wheelFront.IsValid() )
+		{
+			var spin = Rotation.FromPitch( _wheelAngle );
+			_wheelFront.LocalRotation = spin;
+			_wheelRear.LocalRotation = spin;
+		}
+	}
+
+	/// <summary>Motorbike A: turn the bars and spin the wheels, just before the frame is drawn.</summary>
+	protected override void OnPreRender()
+	{
+		if ( !_moto.IsValid() || _boneWheelF is null || _boneWheelR is null ) return;
+
 		var spin = Rotation.FromPitch( _wheelAngle );
-		_wheelFront.LocalRotation = spin;
-		_wheelRear.LocalRotation = spin;
+		_moto.SetBoneTransform( _boneWheelR, new Transform( _restWheelR.Position, spin * _restWheelR.Rotation ) );
+
+		// The front end turns about the steering head (along the fork's rake).
+		var steer = Rotation.Identity;
+		var pivot = _restColumn.Position;
+		if ( _boneColumn is not null && _boneFork is not null )
+		{
+			var axis = (_restColumn.Position - _restWheelF.Position).Normal;
+			steer = Rotation.FromAxis( axis, Bike.SteerAmount * MotorbikeBarTurn );
+			_moto.SetBoneTransform( _boneColumn, new Transform( _restColumn.Position, steer * _restColumn.Rotation ) );
+			_moto.SetBoneTransform( _boneFork, new Transform( pivot + steer * (_restFork.Position - pivot), steer * _restFork.Rotation ) );
+		}
+		_moto.SetBoneTransform( _boneWheelF, new Transform( pivot + steer * (_restWheelF.Position - pivot), steer * spin * _restWheelF.Rotation ) );
 	}
 }

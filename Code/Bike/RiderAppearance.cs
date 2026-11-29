@@ -1,10 +1,12 @@
 using Sandbox.Citizen;
+using BashBlvd.Race;
 
 namespace BashBlvd.Bike;
 
 /// <summary>
-/// Puts a proper character on the bike in place of the placeholder boxes: s&box's Citizen model,
-/// seated, wearing <see cref="Outfit"/>. Punches and kicks move the character's real arm or leg:
+/// Puts a proper character on the bike in place of the placeholder boxes: one of s&box's realistic
+/// humans, seated, in the clothes picked on the garage screen (see <see cref="RiderLoadout"/>).
+/// Rebuilds itself when the picks change. Punches and kicks move the character's real arm or leg:
 /// the limb swings out to the side (Road Rash style), holds a beat, then comes back.
 /// </summary>
 [Title( "Rider Appearance" ), Category( "Bash Blvd/Bike" ), Icon( "accessibility_new" )]
@@ -12,10 +14,7 @@ public sealed class RiderAppearance : Component
 {
 	[RequireComponent] public BikeController Bike { get; set; }
 
-	/// <summary>Clothing to wear (anything from the clothing list, including the s&box built-ins).</summary>
-	[Property] public List<Clothing> Outfit { get; set; } = new();
-
-	/// <summary>Where the character's origin sits, relative to the Rider object.</summary>
+	/// <summary>Where the character's origin sits, relative to the Rider object (the vehicle's seat adjustment is added on top).</summary>
 	[Property, Group( "Fit" )] public Vector3 BodyOffset { get; set; } = new( -2f, 0f, -10.6f );
 
 	/// <summary>Extra turn for the character model, in degrees (0 = facing the bike's front).</summary>
@@ -44,6 +43,7 @@ public sealed class RiderAppearance : Component
 	public CitizenAnimationHelper Animator { get; private set; }
 
 	private GameObject _body;
+	private string _builtKey;
 	private Transform _bodyRest;
 	private AttackType _attackType;
 	private int _attackSide;
@@ -81,14 +81,26 @@ public sealed class RiderAppearance : Component
 		foreach ( var r in rider.Components.GetAll<ModelRenderer>( FindMode.EverythingInSelfAndDescendants ) )
 			if ( r is not SkinnedModelRenderer ) r.Enabled = false;
 
+		var look = RiderLook.For( GameObject );
+		_builtKey = LookKey( look );
+		var seat = Components.Get<BikeAppearance>( true )?.SeatAdjust( look.Vehicle ) ?? Vector3.Zero;
+
 		_body = new GameObject( rider, true, "Body" );
 		_body.Flags |= GameObjectFlags.NotSaved;
-		_body.LocalPosition = BodyOffset;
+		_body.LocalPosition = BodyOffset + seat;
 		_body.LocalRotation = Rotation.FromYaw( BodyYaw );
 		_bodyRest = _body.LocalTransform;
 
+		// The person: s&box's realistic human with one of its body presets (face, skin, male/female).
+		var person = RiderLook.PersonByName( look.Person );
+		bool female = RiderLook.IsFemale( person );
 		BodyRenderer = _body.Components.Create<SkinnedModelRenderer>();
-		BodyRenderer.Model = Model.Load( "models/citizen/citizen.vmdl" );
+		BodyRenderer.Model = Model.Load( RiderLook.HumanModel );
+		if ( person is not null )
+		{
+			if ( !string.IsNullOrEmpty( person.BodyMaterialGroup ) ) BodyRenderer.MaterialGroup = person.BodyMaterialGroup;
+			if ( person.BodyGroupMask is ulong mask ) BodyRenderer.BodyGroups = mask;
+		}
 
 		Animator = _body.Components.Create<CitizenAnimationHelper>();
 		Animator.Target = BodyRenderer;
@@ -98,13 +110,15 @@ public sealed class RiderAppearance : Component
 		Animator.HoldType = CitizenAnimationHelper.HoldTypes.None;
 
 		// Clothing: each piece is its own model that follows the body's skeleton.
-		foreach ( var item in Outfit )
+		foreach ( var item in RiderLook.Parse( look.Outfit ) )
 		{
-			if ( item is null || string.IsNullOrEmpty( item.Model ) ) continue;
+			var model = female && !string.IsNullOrEmpty( item.HumanAltFemaleModel ) ? item.HumanAltFemaleModel : item.HumanAltModel;
+			if ( string.IsNullOrEmpty( model ) ) continue;
 			var go = new GameObject( _body, true, item.Title ?? "Clothing" );
 			go.Flags |= GameObjectFlags.NotSaved;
 			var piece = go.Components.Create<SkinnedModelRenderer>();
-			piece.Model = Model.Load( item.Model );
+			piece.Model = Model.Load( model );
+			if ( !string.IsNullOrEmpty( item.MaterialGroup ) ) piece.MaterialGroup = item.MaterialGroup;
 			piece.BoneMergeTarget = BodyRenderer;
 		}
 
@@ -158,8 +172,19 @@ public sealed class RiderAppearance : Component
 		_sinceHit = 0;
 	}
 
+	// What the body was built from: the person and clothes, plus the vehicle (it moves the seat).
+	private static string LookKey( RiderLook look ) => $"{look.Key}|{look.Vehicle}";
+
 	protected override void OnUpdate()
 	{
+		// New picks on the garage screen: build the rider again.
+		if ( _body.IsValid() && LookKey( RiderLook.For( GameObject ) ) != _builtKey )
+		{
+			if ( _posing ) BodyRenderer.ClearPhysicsBones();
+			_posing = false;
+			_body.Destroy();
+			_body = null;
+		}
 		if ( !_body.IsValid() )
 		{
 			Build();
