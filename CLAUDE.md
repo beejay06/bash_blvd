@@ -7,6 +7,7 @@ Goofy bike combat racer for s&box (Road Rash meets Mario Kart). **All names and 
 - **One person per scene or prefab at a time.** `.scene` and `.prefab` files are large generated JSON and do not merge. Before editing `Assets/scenes/race_course.scene`, `Assets/prefabs/*.prefab` or `ProjectSettings/Input.config`, make sure the other person isn't. New content goes in new files where possible.
 - **Big shared code files**: `Code/Bike/BikeController.cs` and `Code/Bike/BikeInput.cs` affect everything. Say you're changing them first.
 - **Test before merging**: host a multiplayer session and have the other person join (see Multiplayer).
+- **Adobe Substance 3D assets** (in `Assets/Models/Mine`, host PC only) are licensed to beejay06 personally: never commit or send the raw files anywhere; only the game build may contain them.
 - **Credits**: every outside asset goes in `CREDITS.md` with author, source and licence, and the licence must allow use in a paid game. No assets without a licence, and nothing copying other games or brands.
 - Keep riding/hit logic separate from controls: input sources (`PlayerBikeInput`, `AiBikeInput`) only fill `BikeInput`; `BikeController` and `BikeCombat` never read the keyboard or gamepad.
 
