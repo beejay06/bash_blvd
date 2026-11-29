@@ -74,8 +74,8 @@ public sealed class BikeAppearance : Component
 
 	// --- 4-Wheeler: the user's ATV (models/vehicles/atv): body plus four wheels ---
 	private const string AtvFolder = "models/vehicles/atv/";
-	[Property, Group( "4-Wheeler" )] public Vector3 AtvSeat { get; set; } = new( 11f, 0f, -9f );
-	[Property, Group( "4-Wheeler" )] public float AtvLean { get; set; } = 25f;
+	[Property, Group( "4-Wheeler" )] public Vector3 AtvSeat { get; set; } = new( 4f, 0f, -12f );
+	[Property, Group( "4-Wheeler" )] public float AtvLean { get; set; } = 40f;
 	/// <summary>4-Wheeler: left grip on the handlebar (forward, left, up); the right mirrors it.</summary>
 	[Property, Group( "4-Wheeler" )] public Vector3 AtvGrip { get; set; } = new( 7f, 12f, 36.5f );
 	[Property, Group( "4-Wheeler" )] public float AtvWheelRadius { get; set; } = 11.5f;

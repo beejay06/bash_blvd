@@ -133,8 +133,13 @@
 			if ( _rows[_selected].IsStart ) ToggleReady();
 			else Change( _selected, 1 );
 		}
-		// The controller's Start button starts from anywhere.
-		if ( Input.Pressed( "Menu" ) ) ToggleReady();
+		// The controller's Start button starts the race from anywhere in the menu.
+		// s&box treats Start as the Escape key (it would open the pause menu), so take that press here.
+		if ( Input.UsingController && Input.EscapePressed )
+		{
+			Input.EscapePressed = false;
+			if ( !Loadout.Ready ) ToggleReady();
+		}
 
 		// Keep the picked row in view as you move down the list.
 		if ( _selected != _scrolledTo && _list is not null && _list.Children.ElementAtOrDefault( _selected ) is { } rowPanel )
