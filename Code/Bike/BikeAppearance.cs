@@ -53,9 +53,43 @@ public sealed class BikeAppearance : Component
 	/// <summary>Street Bike: which of its materials take the paint colour (names contain this).</summary>
 	[Property, Group( "Street Bike" )] public List<string> StreetPaintMaterials { get; set; } = new() { "_red_" };
 
+	// --- Go-Kart: the user's two-seat kart (models/vehicles/go_kart): body, four wheels, steering wheel ---
+	private const string KartFolder = "models/vehicles/go_kart/";
+	/// <summary>Go-Kart: where the driver sits, relative to the chopper seat (forward, left, up).</summary>
+	[Property, Group( "Go-Kart" )] public Vector3 KartSeat { get; set; } = new( 4f, 7f, -39f );
+	/// <summary>Go-Kart: the driver leans back a little in the bucket seat (negative = back).</summary>
+	[Property, Group( "Go-Kart" )] public float KartLean { get; set; } = -8f;
+	/// <summary>Go-Kart: middle of the steering wheel (forward, left, up).</summary>
+	[Property, Group( "Go-Kart" )] public Vector3 KartSteeringCentre { get; set; } = new( 14.3f, 6.92f, 25.13f );
+	/// <summary>Go-Kart: hands hold the wheel this far either side of its middle.</summary>
+	[Property, Group( "Go-Kart" )] public float KartGripSpread { get; set; } = 6f;
+	/// <summary>Go-Kart: how far the steering wheel turns at full steer, in degrees.</summary>
+	[Property, Group( "Go-Kart" )] public float KartWheelTurn { get; set; } = 90f;
+	/// <summary>Go-Kart: how far the front wheels turn at full steer, in degrees.</summary>
+	[Property, Group( "Go-Kart" )] public float KartFrontTurn { get; set; } = 22f;
+	/// <summary>Go-Kart: where the feet rest on the pedals, left foot (forward, left, up); the right mirrors it about the seat.</summary>
+	[Property, Group( "Go-Kart" )] public Vector3 KartFoot { get; set; } = new( 23f, 10f, 13f );
+	[Property, Group( "Go-Kart" )] public float KartWheelRadius { get; set; } = 7.6f;
+	[Property, Group( "Go-Kart" )] public List<string> KartPaintMaterials { get; set; } = new() { "red_main", "metal_red", "paint" };
+
+	// --- 4-Wheeler: the user's ATV (models/vehicles/atv): body plus four wheels ---
+	private const string AtvFolder = "models/vehicles/atv/";
+	[Property, Group( "4-Wheeler" )] public Vector3 AtvSeat { get; set; } = new( 20f, 0f, -9f );
+	[Property, Group( "4-Wheeler" )] public float AtvLean { get; set; } = 30f;
+	/// <summary>4-Wheeler: left grip on the handlebar (forward, left, up); the right mirrors it.</summary>
+	[Property, Group( "4-Wheeler" )] public Vector3 AtvGrip { get; set; } = new( 30f, 13f, 33f );
+	[Property, Group( "4-Wheeler" )] public float AtvWheelRadius { get; set; } = 11.5f;
+	[Property, Group( "4-Wheeler" )] public float AtvFrontTurn { get; set; } = 25f;
+	[Property, Group( "4-Wheeler" )] public List<string> AtvPaintMaterials { get; set; } = new() { "Summer_Travel.024" };
+
+	// Steering column direction (from the wheel toward the driver, up and back).
+	private static readonly Vector3 KartColumn = new Vector3( -0.75f, 0f, 0.66f ).Normal;
+
 	/// <summary>How far the rider leans forward on <paramref name="kind"/>, in degrees.</summary>
 	public float SeatLean( VehicleKind kind ) => kind switch
 	{
+		VehicleKind.GoKart => KartLean,
+		VehicleKind.Atv => AtvLean,
 		VehicleKind.MotorbikeA => MotorbikeLean,
 		VehicleKind.StreetBike => StreetLean,
 		_ => 0f,
@@ -64,6 +98,8 @@ public sealed class BikeAppearance : Component
 	/// <summary>Where the rider sits on <paramref name="kind"/>, relative to the chopper seat.</summary>
 	public Vector3 SeatAdjust( VehicleKind kind ) => kind switch
 	{
+		VehicleKind.GoKart => KartSeat,
+		VehicleKind.Atv => AtvSeat,
 		VehicleKind.MotorbikeA => MotorbikeSeat,
 		VehicleKind.StreetBike => StreetSeat,
 		_ => Vector3.Zero,
@@ -78,6 +114,11 @@ public sealed class BikeAppearance : Component
 	private VehicleKind _builtKind;
 	private int _builtPaint = -1;
 	private GameObject _wheelFront, _wheelRear;
+	// Go-Kart: its four wheels (front ones steer) and the steering wheel.
+	private readonly List<(GameObject Wheel, bool Front)> _kartWheels = new();
+	private GameObject _kartSteering;
+	private ModelRenderer _kart;
+	private ModelRenderer _atv;
 	private float _wheelAngle;
 
 	// Street Bike: the body (paint goes on it).
@@ -110,12 +151,18 @@ public sealed class BikeAppearance : Component
 		_moto = null;
 		_street = null;
 		_wheelFront = _wheelRear = null;
+		_kartWheels.Clear();
+		_kartSteering = null;
+		_kart = null;
+		_atv = null;
 		var look = RiderLook.For( GameObject );
 		_builtKind = look.Vehicle;
 		_builtPaint = look.Paint;
 		var paintColor = look.PaintColor ?? BasePaint;
 
 		if ( _builtKind == VehicleKind.StreetBike && BuildStreetBike( root ) ) return;
+		if ( _builtKind == VehicleKind.GoKart && BuildKart( root ) ) return;
+		if ( _builtKind == VehicleKind.Atv && BuildAtv( root ) ) return;
 		if ( _builtKind is VehicleKind.MotorbikeA or VehicleKind.StreetBike )
 		{
 			BuildMotorbikeA( root );   // also the fallback if the Street Bike's files are missing
@@ -226,11 +273,79 @@ public sealed class BikeAppearance : Component
 		return true;
 	}
 
-	/// <summary>Colour the body panels of Motorbike A or the Street Bike (null = its own colours).</summary>
+	/// <summary>The user's go-kart: body, four wheels (front ones steer) and a steering wheel that turns.</summary>
+	private bool BuildKart( GameObject root )
+	{
+		var body = Model.Load( KartFolder + "body.vmdl" );
+		if ( body is null || body.IsError ) return false;
+		var go = new GameObject( root, true, "Go-Kart" );
+		go.Flags |= GameObjectFlags.NotSaved;
+		_kart = go.Components.Create<ModelRenderer>();
+		_kart.Model = body;
+
+		GameObject Piece( string name, Vector3 at )
+		{
+			var p = new GameObject( root, true, name );
+			p.Flags |= GameObjectFlags.NotSaved;
+			p.LocalPosition = at;
+			p.Components.Create<ModelRenderer>().Model = Model.Load( KartFolder + name + ".vmdl" );
+			return p;
+		}
+		// Hub positions from the split model (forward, left, up).
+		_kartWheels.Add( (Piece( "wheel_fl", new Vector3( 26.31f, 22.01f, 7.58f ) ), true) );
+		_kartWheels.Add( (Piece( "wheel_fr", new Vector3( 26.31f, -22.01f, 7.58f ) ), true) );
+		_kartWheels.Add( (Piece( "wheel_rl", new Vector3( -27.96f, 20.91f, 7.58f ) ), false) );
+		_kartWheels.Add( (Piece( "wheel_rr", new Vector3( -27.96f, -20.91f, 7.58f ) ), false) );
+		_kartSteering = Piece( "steering", KartSteeringCentre );
+		PaintMotorbike( RiderLook.For( GameObject ).PaintColor );
+		return true;
+	}
+
+	/// <summary>The user's ATV: body plus four wheels (the front ones steer).</summary>
+	private bool BuildAtv( GameObject root )
+	{
+		var body = Model.Load( AtvFolder + "body.vmdl" );
+		if ( body is null || body.IsError ) return false;
+		var go = new GameObject( root, true, "4-Wheeler" );
+		go.Flags |= GameObjectFlags.NotSaved;
+		_atv = go.Components.Create<ModelRenderer>();
+		_atv.Model = body;
+		void Wheel( string name, Vector3 at, bool front )
+		{
+			var w = new GameObject( root, true, name );
+			w.Flags |= GameObjectFlags.NotSaved;
+			w.LocalPosition = at;
+			w.Components.Create<ModelRenderer>().Model = Model.Load( AtvFolder + name + ".vmdl" );
+			_kartWheels.Add( (w, front) );
+		}
+		// Hub positions from the converted model (forward, left, up).
+		Wheel( "wheel_fl", new Vector3( 22.91f, 15.64f, 11.54f ), true );
+		Wheel( "wheel_fr", new Vector3( 22.88f, -15.64f, 11.51f ), true );
+		Wheel( "wheel_rl", new Vector3( -22.84f, 15.6f, 11.52f ), false );
+		Wheel( "wheel_rr", new Vector3( -22.95f, -15.6f, 11.52f ), false );
+		PaintMotorbike( RiderLook.For( GameObject ).PaintColor );
+		return true;
+	}
+
+	/// <summary>The kart's steering wheel turn right now.</summary>
+	private Rotation KartWheelRotation => Rotation.FromAxis( KartColumn, -Bike.SteerAmount * KartWheelTurn );
+
+	/// <summary>Where a foot rests, relative to the bike's Visual object (null = sit normally). side: +1 left, -1 right.</summary>
+	public Vector3? FootLocal( int side )
+	{
+		if ( !_kart.IsValid() ) return null;
+		var seatLeft = KartSeat.y;
+		return new Vector3( KartFoot.x, seatLeft + (KartFoot.y - seatLeft) * side, KartFoot.z );
+	}
+
+	/// <summary>Which way punches and kicks reach on this vehicle: kart kicks go out flat at hip height.</summary>
+	public bool LowSeat => _kart.IsValid();
+
+	/// <summary>Colour the body panels of Motorbike A, the Street Bike or the Go-Kart (null = their own colours).</summary>
 	private void PaintMotorbike( Color? paint )
 	{
-		ModelRenderer target = _moto.IsValid() ? _moto : _street;
-		var names = _moto.IsValid() ? MotorbikePaintMaterials : StreetPaintMaterials;
+		ModelRenderer target = _moto.IsValid() ? _moto : _street.IsValid() ? _street : _kart.IsValid() ? _kart : _atv;
+		var names = _moto.IsValid() ? MotorbikePaintMaterials : _street.IsValid() ? StreetPaintMaterials : _kart.IsValid() ? KartPaintMaterials : AtvPaintMaterials;
 		if ( !target.IsValid() ) return;
 		var mats = target.Materials;
 		for ( int i = 0; i < mats.Count; i++ )
@@ -261,6 +376,10 @@ public sealed class BikeAppearance : Component
 		if ( !_root.IsValid() ) return null;
 		if ( _street.IsValid() )
 			return new Vector3( StreetGrip.x, StreetGrip.y * side, StreetGrip.z );
+		if ( _atv.IsValid() )
+			return new Vector3( AtvGrip.x, AtvGrip.y * side, AtvGrip.z );
+		if ( _kart.IsValid() )
+			return KartSteeringCentre + KartWheelRotation * new Vector3( 0f, KartGripSpread * side, 0f );
 		if ( !_moto.IsValid() )
 		{
 			var g = ChopperGrip;
@@ -287,7 +406,7 @@ public sealed class BikeAppearance : Component
 		{
 			// New paint: Motorbike A just changes colour; the chopper is rebuilt in the new colour.
 			_builtPaint = want.Paint;
-			if ( _moto.IsValid() || _street.IsValid() ) PaintMotorbike( want.PaintColor );
+			if ( _moto.IsValid() || _street.IsValid() || _kart.IsValid() || _atv.IsValid() ) PaintMotorbike( want.PaintColor );
 			else { _root.Destroy(); _root = null; }
 		}
 		if ( !_root.IsValid() )
@@ -297,7 +416,7 @@ public sealed class BikeAppearance : Component
 		}
 
 		// Spin the wheels with road speed.
-		float radius = _moto.IsValid() ? MotorbikeWheelRadius : _street.IsValid() ? StreetWheelRadius : WheelRadius;
+		float radius = _moto.IsValid() ? MotorbikeWheelRadius : _street.IsValid() ? StreetWheelRadius : _kart.IsValid() ? KartWheelRadius : _atv.IsValid() ? AtvWheelRadius : WheelRadius;
 		_wheelAngle += Bike.ForwardSpeed / radius * Time.Delta * (180f / MathF.PI);
 		_wheelAngle %= 360f;
 		if ( _wheelFront.IsValid() )
@@ -305,6 +424,14 @@ public sealed class BikeAppearance : Component
 			var spin = Rotation.FromPitch( _wheelAngle );
 			_wheelFront.LocalRotation = spin;
 			_wheelRear.LocalRotation = spin;
+		}
+		if ( _kartWheels.Count > 0 )
+		{
+			var spin = Rotation.FromPitch( _wheelAngle );
+			var turn = Rotation.FromYaw( Bike.SteerAmount * (_atv.IsValid() ? AtvFrontTurn : KartFrontTurn) );
+			foreach ( var (wheel, front) in _kartWheels )
+				if ( wheel.IsValid() ) wheel.LocalRotation = front ? turn * spin : spin;
+			if ( _kartSteering.IsValid() ) _kartSteering.LocalRotation = KartWheelRotation;
 		}
 	}
 

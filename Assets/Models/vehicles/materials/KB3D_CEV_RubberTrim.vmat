@@ -1,0 +1,11 @@
+"Layer0"
+{
+	"shader"		"shaders/complex.shader"
+	"g_flModelTintAmount"		"1.000000"
+	"g_vColorTint"		"[1.000000 1.000000 1.000000 0.000000]"
+	"TextureColor"		"models/mine/car 2/kb3d_cev_rubbertrim_basecolor.png"
+	"TextureNormal"		"models/mine/car 2/kb3d_cev_rubbertrim_normal.png"
+	"TextureRoughness"		"models/mine/car 2/kb3d_cev_rubbertrim_roughness.png"
+	"g_flMetalness"		"0.000000"
+	"g_bFogEnabled"		"1"
+}

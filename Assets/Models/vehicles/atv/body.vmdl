@@ -1,0 +1,147 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+	rootNode = 
+	{
+		_class = "RootNode"
+		children = 
+		[
+			{
+				_class = "MaterialGroupList"
+				children = 
+				[
+					{
+						_class = "DefaultMaterialGroup"
+						remaps = 
+						[
+							{
+								from = "Summer_Travel.003.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel.003.vmat"
+							},
+							{
+								from = "Summer_Travel.003"
+								to = "models/vehicles/atv/materials/Summer_Travel.003.vmat"
+							},
+							{
+								from = "Summer_Travel.011.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel.011.vmat"
+							},
+							{
+								from = "Summer_Travel.011"
+								to = "models/vehicles/atv/materials/Summer_Travel.011.vmat"
+							},
+							{
+								from = "Summer_Travel.014.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel.014.vmat"
+							},
+							{
+								from = "Summer_Travel.014"
+								to = "models/vehicles/atv/materials/Summer_Travel.014.vmat"
+							},
+							{
+								from = "Summer_Travel.023.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel.023.vmat"
+							},
+							{
+								from = "Summer_Travel.023"
+								to = "models/vehicles/atv/materials/Summer_Travel.023.vmat"
+							},
+							{
+								from = "Summer_Travel.024.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel.024.vmat"
+							},
+							{
+								from = "Summer_Travel.024"
+								to = "models/vehicles/atv/materials/Summer_Travel.024.vmat"
+							},
+							{
+								from = "Summer_Travel.030.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel.030.vmat"
+							},
+							{
+								from = "Summer_Travel.030"
+								to = "models/vehicles/atv/materials/Summer_Travel.030.vmat"
+							},
+							{
+								from = "Summer_Travel.053.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel.053.vmat"
+							},
+							{
+								from = "Summer_Travel.053"
+								to = "models/vehicles/atv/materials/Summer_Travel.053.vmat"
+							},
+							{
+								from = "Summer_Travel.083.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel.083.vmat"
+							},
+							{
+								from = "Summer_Travel.083"
+								to = "models/vehicles/atv/materials/Summer_Travel.083.vmat"
+							},
+							{
+								from = "Summer_Travel.085.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel.085.vmat"
+							},
+							{
+								from = "Summer_Travel.085"
+								to = "models/vehicles/atv/materials/Summer_Travel.085.vmat"
+							},
+						]
+						use_global_default = false
+						global_default_material = "materials/default.vmat"
+					},
+				]
+			},
+			{
+				_class = "RenderMeshList"
+				children = 
+				[
+					{
+						_class = "RenderMeshFile"
+						filename = "models/vehicles/atv/body.obj"
+						import_translation = [ 0.0, 0.0, 0.0 ]
+						import_rotation = [ 0, 0, 0 ]
+						import_scale = 1
+						align_origin_x_type = "None"
+						align_origin_y_type = "None"
+						align_origin_z_type = "None"
+						parent_bone = ""
+						import_filter = 
+						{
+							exclude_by_default = true
+							exception_list = 
+							[
+								"body",
+								"body1",
+								"body2",
+								"body3",
+								"body4",
+								"body5",
+								"body6",
+								"body7",
+								"body8",
+								"body9",
+								"body10",
+								"body11",
+								"body12",
+								"body13",
+								"body14",
+								"body15",
+								"body16",
+								"body17",
+								"body18",
+								"body19",
+								"body20",
+							]
+						}
+					},
+				]
+			},
+		]
+		model_archetype = ""
+		primary_associated_entity = ""
+		anim_graph_name = ""
+		animation_graph_name = resource:""
+		skeleton_name = resource:""
+		base_model_name = ""
+	}
+}

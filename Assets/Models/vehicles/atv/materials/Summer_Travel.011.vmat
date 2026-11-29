@@ -1,0 +1,9 @@
+"Layer0"
+{
+	"shader"		"shaders/complex.shader"
+	"g_flModelTintAmount"		"1.000000"
+	"g_vColorTint"		"[0.581155 0.549618 0.542099 0.000000]"
+	"TextureColor"		"materials/default/default_color.tga"
+	"g_flMetalness"		"0.670000"
+	"g_bFogEnabled"		"1"
+}

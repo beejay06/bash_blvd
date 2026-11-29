@@ -9,6 +9,10 @@ public enum VehicleKind
 	Chopper,
 	/// <summary>The user's own street motorcycle model (models/bike_standard).</summary>
 	StreetBike,
+	/// <summary>The user's two-seat go-kart (models/vehicles/go_kart); the rider drives from the left seat.</summary>
+	GoKart,
+	/// <summary>The user's ATV / 4-wheeler (models/vehicles/atv).</summary>
+	Atv,
 }
 
 /// <summary>The groups of clothing you pick from on the garage screen.</summary>
@@ -147,16 +151,23 @@ public sealed class RiderLoadout : Component
 /// </summary>
 public readonly record struct RiderLook( bool Female, int Face, int Skin, string Outfit, VehicleKind Vehicle, int Paint = 0, int Helmet = 0 )
 {
-	/// <summary>Motorcycle helmets (the user's own models). The first entry is "none".</summary>
-	public static readonly (string Name, string Model)[] Helmets =
+	/// <summary>
+	/// Motorcycle helmets (the user's own models). The first entry is "none".
+	/// Offset is where the helmet's bottom-centre sits relative to the head bone (forward, left, up),
+	/// and Scale sizes it to the head: measured so the top sits just above the crown
+	/// (the human head runs from about 60 to 69 inches up, ~9 front-to-back, ~7.7 wide).
+	/// </summary>
+	public static readonly (string Name, string Model, Vector3 Offset, float Scale)[] Helmets =
 	{
-		("None", null),
-		("Classic", "models/helmets/helmet_classic.vmdl"),
-		("Sport", "models/helmets/helmet_sport.vmdl"),
+		("None", null, default, 1f),
+		("Classic", "models/helmets/helmet_classic.vmdl", new Vector3( 0.85f, 0f, -1.8f ), 1.12f),
+		("Sport", "models/helmets/helmet_sport.vmdl", new Vector3( 0.85f, 0f, -1.9f ), 1.0f),
 	};
 
 	/// <summary>The helmet model to wear, or null for none.</summary>
 	public string HelmetModel => Helmet > 0 && Helmet < Helmets.Length ? Helmets[Helmet].Model : null;
+	public Vector3 HelmetOffset => Helmet > 0 && Helmet < Helmets.Length ? Helmets[Helmet].Offset : default;
+	public float HelmetScale => Helmet > 0 && Helmet < Helmets.Length ? Helmets[Helmet].Scale : 1f;
 
 	public const string HumanModel = "models/citizen_human/human.vmdl";
 
@@ -314,6 +325,8 @@ public readonly record struct RiderLook( bool Female, int Face, int Skin, string
 	{
 		VehicleKind.MotorbikeA => "Motorbike A",
 		VehicleKind.StreetBike => "Street Bike",
+		VehicleKind.GoKart => "Go-Kart",
+		VehicleKind.Atv => "4-Wheeler",
 		_ => "Chopper",
 	};
 

@@ -31,3 +31,4 @@ Exports/
 Assets/Models/Mine/
 Assets/models/bike_standard/*.obj
 Assets/models/helmets/*.obj
+Assets/models/vehicles/*/*.obj

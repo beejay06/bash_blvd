@@ -31,8 +31,6 @@ public sealed class RiderAppearance : Component
 	[Property, Group( "Attacks" )] public float FistCurl { get; set; } = 75f;
 	[Property, Group( "Attacks" )] public float KickLean { get; set; } = 8f;
 
-	/// <summary>Where a bike helmet sits on the head: (forward, left, up) from the head bone, in the body's own frame.</summary>
-	[Property, Group( "Fit" )] public Vector3 HelmetOffset { get; set; } = new( -0.5f, 0f, -2.5f );
 
 	/// <summary>How far the rider jolts away when hit, in degrees.</summary>
 	[Property, Group( "Hit Reaction" )] public float HitJolt { get; set; } = 30f;
@@ -49,6 +47,9 @@ public sealed class RiderAppearance : Component
 	private static readonly Vector3 StrikeLower = new( 0.35f, 1f, 0.1f );
 	private static readonly Vector3 KickUpper = new( 0.75f, 1f, -0.35f );
 	private static readonly Vector3 KickLower = new( 0.55f, 1f, -0.55f );
+	// Sitting low in the kart, a kick goes out flat at hip height instead of down at the road.
+	private static readonly Vector3 KartKickUpper = new( 0.35f, 1f, 0.12f );
+	private static readonly Vector3 KartKickLower = new( 0.45f, 1f, 0.02f );
 
 	public SkinnedModelRenderer BodyRenderer { get; private set; }
 	public CitizenAnimationHelper Animator { get; private set; }
@@ -56,6 +57,7 @@ public sealed class RiderAppearance : Component
 	private GameObject _body;
 	private GameObject _helmet;
 	private Transform _helmetOnHead;
+	private float _helmetScale = 1f;
 	private string _builtKey;
 	private Transform _bodyRest;
 	private AttackType _attackType;
@@ -134,8 +136,8 @@ public sealed class RiderAppearance : Component
 		// Clothing: each piece is its own model that follows the body's skeleton.
 		foreach ( var (item, colour) in RiderLook.ParseEntries( look.Outfit ) )
 		{
-			// A bike helmet covers the hair, any hat and the beard.
-			if ( look.HelmetModel is not null && RiderLook.SlotOf( item ) is OutfitSlot.Hair or OutfitSlot.Headwear or OutfitSlot.FacialHair ) continue;
+			// A bike helmet covers the hair and any hat (the face and beard still show through the visor).
+			if ( look.HelmetModel is not null && RiderLook.SlotOf( item ) is OutfitSlot.Hair or OutfitSlot.Headwear ) continue;
 			var model = female && !string.IsNullOrEmpty( item.HumanAltFemaleModel ) ? item.HumanAltFemaleModel : item.HumanAltModel;
 			if ( string.IsNullOrEmpty( model ) ) continue;
 			var go = new GameObject( _body, true, item.Title ?? "Clothing" );
@@ -157,7 +159,8 @@ public sealed class RiderAppearance : Component
 			_helmet.Components.Create<ModelRenderer>().Model = helmetModel;
 			// Upright and facing forward in the body's frame, just under the head bone; kept relative to the head.
 			var headRest = headBone.LocalTransform;   // model-space rest pose
-			var wanted = new Transform( headRest.Position + HelmetOffset, Rotation.Identity );
+			var wanted = new Transform( headRest.Position + look.HelmetOffset, Rotation.Identity );
+			_helmetScale = look.HelmetScale;
 			_helmetOnHead = headRest.ToLocal( wanted );
 		}
 
@@ -294,7 +297,7 @@ public sealed class RiderAppearance : Component
 
 		// Keep the helmet on the head as it moves.
 		if ( _helmet.IsValid() && BodyRenderer.TryGetBoneTransform( "head", out var head ) )
-			_helmet.WorldTransform = head.ToWorld( _helmetOnHead ).WithScale( 1f );
+			_helmet.WorldTransform = head.ToWorld( _helmetOnHead ).WithScale( _helmetScale );
 		float amount = _poseAmount;
 		bool punch = _attackType == AttackType.Punch;
 		int attackArm = _attackSide >= 0 ? 0 : 1;
@@ -336,11 +339,55 @@ public sealed class RiderAppearance : Component
 			PoseLimb( arm, upper, lower, 1f, rest );
 		}
 
+		// Kart: legs stretch forward to the pedals (a kick swings the leg out flat from there).
+		var look = Components.Get<BikeAppearance>();
+		if ( look?.FootLocal( 1 ) is not null && !Bike.IsCrashed )
+		{
+			for ( int i = 0; i < 2; i++ )
+			{
+				var legLimb = _legs[i];
+				if ( legLimb is null || ArmRestPose( legLimb ) is not { } rest ) continue;
+				int side = i == 0 ? 1 : -1;
+				var foot = Bike.Visual.WorldTransform.PointToWorld( look.FootLocal( side ).Value );
+				var bike = Bike.Visual.WorldRotation;
+				// Knees bend up and a little outward.
+				var pole = bike.Up + bike.Forward * 0.4f + bike.Left * side * 0.35f;
+				TwoBoneDirections( legLimb, rest, foot, pole, out var upper, out var lower );
+				if ( kicking && i == attackArm )
+				{
+					upper = Mix( upper, BikeDirection( KartKickUpper, side ), amount );
+					lower = Mix( lower, BikeDirection( KartKickLower, side ), amount );
+				}
+				PoseLimb( legLimb, upper, lower, 1f, rest );
+			}
+			return;
+		}
+
 		if ( kicking && _legs[attackArm] is { } leg )
 		{
 			PoseLimb( leg, BikeDirection( KickUpper, _attackSide ), BikeDirection( KickLower, _attackSide ), amount );
 			_posing = true;
 		}
+	}
+
+	/// <summary>
+	/// Simple two-bone reach: which way the upper and lower part of a limb point so its end lands on
+	/// <paramref name="target"/>, with the middle joint bending toward <paramref name="pole"/>.
+	/// </summary>
+	private void TwoBoneDirections( Limb limb, Dictionary<BoneCollection.Bone, Transform> rest, Vector3 target, Vector3 pole, out Vector3 upper, out Vector3 lower )
+	{
+		var root = BodyRenderer.WorldTransform.PointToWorld( rest[limb.Root].Position );
+		float l1 = rest[limb.Root].Position.Distance( rest[limb.Mid].Position );
+		float l2 = rest[limb.Mid].Position.Distance( rest[limb.End].Position );
+		var to = target - root;
+		float d = to.Length.Clamp( MathF.Abs( l1 - l2 ) + 0.5f, l1 + l2 - 0.2f );
+		var dir = to.Normal;
+		var perp = (pole - dir * Vector3.Dot( pole, dir )).Normal;
+		float a = (l1 * l1 - l2 * l2 + d * d) / (2f * d);
+		float h = MathF.Sqrt( MathF.Max( 0f, l1 * l1 - a * a ) );
+		var mid = root + dir * a + perp * h;
+		upper = (mid - root).Normal;
+		lower = (root + dir * d - mid).Normal;
 	}
 
 	/// <summary>
