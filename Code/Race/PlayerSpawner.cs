@@ -87,8 +87,8 @@ public sealed class PlayerSpawner : Component, Component.INetworkListener
 		if ( bike.Components.Get<BikeAppearance>( true ) is { } look ) look.PaintColor = paint;
 		// Starting picks for the garage screen (the player changes them before the race).
 		var loadout = bike.Components.Get<RiderLoadout>( true ) ?? bike.Components.Create<RiderLoadout>( false );
-		var people = RiderLook.People;
-		if ( people.Count > 0 ) loadout.Person = RiderLook.NameOf( people[index * 3 % people.Count] );
+		loadout.Face = index % RiderLook.FaceCount( false );
+		loadout.Skin = index * 3 % RiderLook.SkinCount( false );
 		loadout.Outfit = RiderLook.Join( Outfits[index % Outfits.Length] );
 		loadout.Vehicle = VehicleKind.MotorbikeA;
 		loadout.Enabled = true;

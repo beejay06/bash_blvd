@@ -22,6 +22,12 @@
 		SetMouseCapture( false );
 	}
 
+	public override void OnMouseWheel( Vector2 value )
+	{
+		// Scrolling over the bike zooms (scrolling over the menu scrolls the menu).
+		Game.ActiveScene?.GetAllComponents<BikeCamera>().FirstOrDefault()?.GarageZoom( value.y );
+	}
+
 	public override void Tick()
 	{
 		base.Tick();

@@ -111,16 +111,13 @@ public sealed class RiderAppearance : Component
 		_body.LocalRotation = lean * Rotation.FromYaw( BodyYaw );
 		_bodyRest = _body.LocalTransform;
 
-		// The person: s&box's realistic human with one of its body presets (face, skin, male/female).
-		var person = RiderLook.PersonByName( look.Person );
-		bool female = RiderLook.IsFemale( person );
+		// The person: s&box's realistic human, as a man or woman, with the picked face and skin tone.
+		bool female = look.Female;
 		BodyRenderer = _body.Components.Create<SkinnedModelRenderer>();
 		BodyRenderer.Model = Model.Load( RiderLook.HumanModel );
-		if ( person is not null )
-		{
-			if ( !string.IsNullOrEmpty( person.BodyMaterialGroup ) ) BodyRenderer.MaterialGroup = person.BodyMaterialGroup;
-			if ( person.BodyGroupMask is ulong mask ) BodyRenderer.BodyGroups = mask;
-		}
+		if ( RiderLook.BodyMask( female ) is ulong mask ) BodyRenderer.BodyGroups = mask;
+		BodyRenderer.SetBodyGroup( "Head", look.HeadChoice );
+		BodyRenderer.MaterialGroup = look.SkinGroup;
 
 		Animator = _body.Components.Create<CitizenAnimationHelper>();
 		Animator.Target = BodyRenderer;
@@ -130,7 +127,7 @@ public sealed class RiderAppearance : Component
 		Animator.HoldType = CitizenAnimationHelper.HoldTypes.None;
 
 		// Clothing: each piece is its own model that follows the body's skeleton.
-		foreach ( var item in RiderLook.Parse( look.Outfit ) )
+		foreach ( var (item, colour) in RiderLook.ParseEntries( look.Outfit ) )
 		{
 			var model = female && !string.IsNullOrEmpty( item.HumanAltFemaleModel ) ? item.HumanAltFemaleModel : item.HumanAltModel;
 			if ( string.IsNullOrEmpty( model ) ) continue;
@@ -139,6 +136,7 @@ public sealed class RiderAppearance : Component
 			var piece = go.Components.Create<SkinnedModelRenderer>();
 			piece.Model = Model.Load( model );
 			if ( !string.IsNullOrEmpty( item.MaterialGroup ) ) piece.MaterialGroup = item.MaterialGroup;
+			if ( RiderLook.TintFor( item, colour ) is Color tint ) piece.Tint = tint;
 			piece.BoneMergeTarget = BodyRenderer;
 		}
 

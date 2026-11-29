@@ -3,34 +3,46 @@
 @namespace BashBlvd.Race
 @inherits Panel
 
-@* The garage screen before each race: pick a person, clothes and a vehicle, then press Ready.
-   Mouse: click the arrows and the Ready button.
-   Controller / keyboard: stick or W/S to pick a row, stick or A/D to change it, A / Space for Ready. *@
+@* The garage screen before each race: pick man or woman, face, skin tone, hair and clothes (with colours)
+   and a vehicle, then START.
+   Mouse: click the arrows and START; scroll the list with the wheel.
+   Controller: d-pad / stick up-down picks a row, left-right changes it, A on START (or the Start button) starts.
+   Keyboard: arrows or W/S/A/D, Space on START. *@
 
 <root class="garage @(Loadout?.Ready == true ? "is-ready" : "")">
 	@if ( Loadout is not null )
 	{
 		<div class="title">PICK YOUR RIDER</div>
 
-		@for ( int i = 0; i < Rows.Length; i++ )
-		{
-			var row = i;
-			<div class="row @(row == _selected ? "selected" : "")" onmouseover=@(() => _selected = row)>
-				<div class="label">@Rows[row]</div>
-				<div class="arrow" onclick=@(() => Change( row, -1 ))>◀</div>
-				<div class="value">@ValueOf( row )</div>
-				<div class="arrow" onclick=@(() => Change( row, 1 ))>▶</div>
-			</div>
-		}
+		<div class="list" @ref="_list">
+			@for ( int i = 0; i < _rows.Count; i++ )
+			{
+				var index = i;
+				var row = _rows[index];
+				@if ( row.IsStart )
+				{
+					<div class="start-button @(index == _selected ? "selected" : "")" onclick=@ToggleReady onmouseover=@(() => _selected = index)>
+						@(Loadout.Ready ? "READY! (press again to change)" : "START RACE")
+					</div>
+				}
+				else
+				{
+					<div class="row @(index == _selected ? "selected" : "") @(row.Sub ? "sub" : "")" onmouseover=@(() => _selected = index)>
+						<div class="label">@row.Label</div>
+						<div class="arrow" onclick=@(() => Change( index, -1 ))>◀</div>
+						<div class="value">@row.Value()</div>
+						<div class="arrow" onclick=@(() => Change( index, 1 ))>▶</div>
+					</div>
+				}
+			}
+		</div>
 
-		<div class="ready-button" onclick=@ToggleReady>@(Loadout.Ready ? "READY! (click to change)" : "READY")</div>
-
-		@if ( Race is not null && Race.NotReady.Any() )
+		@if ( Race is not null && Race.NotReady.Any() && Loadout.Ready )
 		{
 			<div class="waiting">Waiting for: @string.Join( ", ", Race.NotReady )</div>
 		}
-		<div class="hint">D-pad / stick / arrows: ↑↓ pick, ←→ change · A / Space ready</div>
-		<div class="hint">Drag the mouse or use the right stick to look around · scroll to zoom</div>
+		<div class="hint">D-pad / stick / arrows: ↑↓ pick, ←→ change · A on START or the Start button to race</div>
+		<div class="hint">Drag the mouse or use the right stick to look around · scroll on the bike to zoom</div>
 	}
 </root>
 
@@ -39,40 +51,52 @@
 	public RaceManager Race { get; set; }
 	public RiderLoadout Loadout { get; set; }
 
-	// Rows: the person, each clothing slot, then the vehicle.
-	private static readonly OutfitSlot[] Slots = Enum.GetValues<OutfitSlot>();
-	private static readonly string[] Rows = new[] { "Rider" }
-		.Concat( Slots.Select( s => s switch
-		{
-			OutfitSlot.FacialHair => "Facial hair",
-			_ => s.ToString(),
-		} ) )
-		.Append( "Ride" )
-		.Append( "Paint" )
-		.ToArray();
+	/// <summary>One line of the menu: a label, its current value and what ◀ / ▶ do.</summary>
+	private sealed record Row( string Label, Func<string> Value, Action<int> Change, bool Sub = false, bool IsStart = false );
 
-	private const int RideRow = 1 + 7;   // after Rider and the seven clothing slots
-	private const int PaintRow = RideRow + 1;
-
+	private List<Row> _rows = new();
+	private Panel _list;
 	private int _selected;
+	private int _scrolledTo = -1;
 	private bool _stickHeldY, _stickHeldX;
 
-	private string ValueOf( int row )
+	/// <summary>The rows depend on the picks (men get facial hair; colour rows appear for what's worn).</summary>
+	private List<Row> BuildRows()
 	{
-		if ( row == 0 ) return RiderLook.PersonLabel( RiderLook.PersonByName( Loadout.Person ) );
-		if ( row == RideRow ) return Loadout.Vehicle == VehicleKind.MotorbikeA ? "Motorbike A" : "Chopper";
-		if ( row == PaintRow ) return RiderLook.Paints[Math.Clamp( Loadout.Paint, 0, RiderLook.Paints.Length - 1 )].Name;
-		return Loadout.Get( Slots[row - 1] )?.Title ?? "None";
+		var l = Loadout;
+		var rows = new List<Row>
+		{
+			new( "Rider", () => l.Female ? "Woman" : "Man", _ => l.SetFemale( !l.Female ) ),
+			new( "Face", () => $"Face {l.Face + 1} of {RiderLook.FaceCount( l.Female )}", l.CycleFace, Sub: true ),
+			new( "Skin tone", () => $"Tone {l.Skin + 1} of {RiderLook.SkinCount( l.Female )}", l.CycleSkin, Sub: true ),
+		};
+
+		void Clothes( string label, OutfitSlot slot, bool colour )
+		{
+			rows.Add( new( label, () => l.Get( slot )?.Title ?? "None", step => l.Cycle( slot, step ) ) );
+			if ( colour && l.Get( slot ) is { } item )
+				rows.Add( new( "Colour", () => RiderLook.ColourName( item, l.ColourOf( slot ) ), step => l.CycleColour( slot, step ), Sub: true ) );
+		}
+
+		Clothes( "Hair", OutfitSlot.Hair, true );
+		if ( !l.Female ) Clothes( "Facial hair", OutfitSlot.FacialHair, true );
+		Clothes( "Headwear", OutfitSlot.Headwear, true );
+		Clothes( "Top", OutfitSlot.Top, true );
+		Clothes( "Bottoms", OutfitSlot.Bottoms, true );
+		Clothes( "Shoes", OutfitSlot.Shoes, true );
+		Clothes( "Gloves", OutfitSlot.Gloves, false );
+
+		rows.Add( new( "Ride", () => l.Vehicle == VehicleKind.MotorbikeA ? "Motorbike A" : "Chopper", l.CycleVehicle ) );
+		rows.Add( new( "Paint", () => RiderLook.Paints[Math.Clamp( l.Paint, 0, RiderLook.Paints.Length - 1 )].Name, l.CyclePaint, Sub: true ) );
+		rows.Add( new( "", () => "", _ => { }, IsStart: true ) );
+		return rows;
 	}
 
 	private void Change( int row, int step )
 	{
-		if ( Loadout.Ready ) return;
+		if ( Loadout.Ready || row < 0 || row >= _rows.Count ) return;
 		_selected = row;
-		if ( row == 0 ) Loadout.CyclePerson( step );
-		else if ( row == RideRow ) Loadout.CycleVehicle( step );
-		else if ( row == PaintRow ) Loadout.CyclePaint( step );
-		else Loadout.Cycle( Slots[row - 1], step );
+		_rows[row].Change( step );
 	}
 
 	private void ToggleReady() => Loadout.Ready = !Loadout.Ready;
@@ -81,24 +105,43 @@
 	{
 		base.Tick();
 		if ( Loadout is null ) return;
+		_rows = BuildRows();
+		int last = _rows.Count - 1;
+		_selected = Math.Clamp( _selected, 0, last );
 
-		// Controller / keyboard navigation: one step per push of the stick (or key).
+		// Up / down: stick (one step per push), d-pad or arrow keys.
 		var move = Input.AnalogMove;
 		bool up = move.x > 0.6f, down = move.x < -0.6f;
 		bool left = move.y > 0.6f, right = move.y < -0.6f;
-		if ( !_stickHeldY && (up || down) ) _selected = (_selected + (down ? 1 : -1) + Rows.Length) % Rows.Length;
-		if ( !_stickHeldX && (left || right) ) Change( _selected, right ? 1 : -1 );
+		int dy = 0, dx = 0;
+		if ( !_stickHeldY && (up || down) ) dy = down ? 1 : -1;
+		if ( !_stickHeldX && (left || right) ) dx = right ? 1 : -1;
 		_stickHeldY = up || down;
 		_stickHeldX = left || right;
+		if ( Input.Pressed( "MenuUp" ) ) dy = -1;
+		if ( Input.Pressed( "MenuDown" ) ) dy = 1;
+		if ( Input.Pressed( "MenuLeft" ) ) dx = -1;
+		if ( Input.Pressed( "MenuRight" ) ) dx = 1;
 
-		// D-pad (or the arrow keys): one step per press.
-		if ( Input.Pressed( "MenuUp" ) ) _selected = (_selected - 1 + Rows.Length) % Rows.Length;
-		if ( Input.Pressed( "MenuDown" ) ) _selected = (_selected + 1) % Rows.Length;
-		if ( Input.Pressed( "MenuLeft" ) ) Change( _selected, -1 );
-		if ( Input.Pressed( "MenuRight" ) ) Change( _selected, 1 );
+		if ( dy != 0 ) _selected = (_selected + dy + _rows.Count) % _rows.Count;
+		if ( dx != 0 ) Change( _selected, dx );
 
-		if ( Input.Pressed( "Jump" ) ) ToggleReady();
+		// A / Space: start from the START row, or step the option on any other row.
+		if ( Input.Pressed( "Jump" ) )
+		{
+			if ( _rows[_selected].IsStart ) ToggleReady();
+			else Change( _selected, 1 );
+		}
+		// The controller's Start button starts from anywhere.
+		if ( Input.Pressed( "Menu" ) ) ToggleReady();
+
+		// Keep the picked row in view as you move down the list.
+		if ( _selected != _scrolledTo && _list is not null && _list.Children.ElementAtOrDefault( _selected ) is { } rowPanel )
+		{
+			_list.ScrollIntoView( rowPanel.Box.Rect );
+			_scrolledTo = _selected;
+		}
 	}
 
-	protected override int BuildHash() => HashCode.Combine( Loadout?.Look, Loadout?.Ready, _selected, Race is null ? "" : string.Join( ",", Race.NotReady ) );
+	protected override int BuildHash() => HashCode.Combine( Loadout?.Look, Loadout?.Ready, _selected, _rows.Count, Race is null ? "" : string.Join( ",", Race.NotReady ) );
 }

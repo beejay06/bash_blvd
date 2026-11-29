@@ -52,6 +52,9 @@ public sealed class BikeCamera : Component
 	private bool _wasGarage;
 	private float _garageYaw, _garagePitch, _garageZoom = 1f;
 
+	/// <summary>Zoom the garage camera in (positive) or out (negative), one mouse-wheel notch at a time.</summary>
+	public void GarageZoom( float notches ) => _garageZoom -= notches * 0.08f;
+
 	/// <summary>Spin the garage camera around the rider (degrees).</summary>
 	public void GarageOrbit( float yaw, float pitch )
 	{
@@ -235,7 +238,7 @@ public sealed class BikeCamera : Component
 			GarageOrbit( Input.GetAnalog( InputAnalog.RightStickX ) * 150f * dt, -Input.GetAnalog( InputAnalog.RightStickY ) * 80f * dt );
 		}
 		float baseDist = GarageCameraOffset.WithZ( 0 ).Length;
-		_garageZoom = (_garageZoom - Input.MouseWheel.y * 0.08f).Clamp( GarageZoomRange.x / baseDist, GarageZoomRange.y / baseDist );
+		_garageZoom = _garageZoom.Clamp( GarageZoomRange.x / baseDist, GarageZoomRange.y / baseDist );
 
 		var bike = Rotation.FromYaw( Target.Yaw );
 		var focus = Target.WorldPosition + Vector3.Up * 42f;
