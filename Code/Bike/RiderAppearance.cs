@@ -114,7 +114,9 @@ public sealed class RiderAppearance : Component
 
 		_body = new GameObject( rider, true, "Body" );
 		_body.Flags |= GameObjectFlags.NotSaved;
-		_body.LocalPosition = HipPivot + lean * (BodyOffset + seat - HipPivot);
+		// Lean around the hips. On the low kart seat the hips sit lower too, so the pivot moves with the seat.
+		var hips = look.Vehicle == VehicleKind.GoKart ? HipPivot + seat : HipPivot;
+		_body.LocalPosition = hips + lean * (BodyOffset + seat - hips);
 		_body.LocalRotation = lean * Rotation.FromYaw( BodyYaw );
 		_bodyRest = _body.LocalTransform;
 

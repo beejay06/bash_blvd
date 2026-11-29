@@ -14,76 +14,76 @@
 						remaps = 
 						[
 							{
-								from = "Summer_Travel.003.vmat"
-								to = "models/vehicles/atv/materials/Summer_Travel.003.vmat"
+								from = "Summer_Travel_003.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel_003.vmat"
 							},
 							{
-								from = "Summer_Travel.003"
-								to = "models/vehicles/atv/materials/Summer_Travel.003.vmat"
+								from = "Summer_Travel_003"
+								to = "models/vehicles/atv/materials/Summer_Travel_003.vmat"
 							},
 							{
-								from = "Summer_Travel.011.vmat"
-								to = "models/vehicles/atv/materials/Summer_Travel.011.vmat"
+								from = "Summer_Travel_011.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel_011.vmat"
 							},
 							{
-								from = "Summer_Travel.011"
-								to = "models/vehicles/atv/materials/Summer_Travel.011.vmat"
+								from = "Summer_Travel_011"
+								to = "models/vehicles/atv/materials/Summer_Travel_011.vmat"
 							},
 							{
-								from = "Summer_Travel.014.vmat"
-								to = "models/vehicles/atv/materials/Summer_Travel.014.vmat"
+								from = "Summer_Travel_014.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel_014.vmat"
 							},
 							{
-								from = "Summer_Travel.014"
-								to = "models/vehicles/atv/materials/Summer_Travel.014.vmat"
+								from = "Summer_Travel_014"
+								to = "models/vehicles/atv/materials/Summer_Travel_014.vmat"
 							},
 							{
-								from = "Summer_Travel.023.vmat"
-								to = "models/vehicles/atv/materials/Summer_Travel.023.vmat"
+								from = "Summer_Travel_023.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel_023.vmat"
 							},
 							{
-								from = "Summer_Travel.023"
-								to = "models/vehicles/atv/materials/Summer_Travel.023.vmat"
+								from = "Summer_Travel_023"
+								to = "models/vehicles/atv/materials/Summer_Travel_023.vmat"
 							},
 							{
-								from = "Summer_Travel.024.vmat"
-								to = "models/vehicles/atv/materials/Summer_Travel.024.vmat"
+								from = "Summer_Travel_024.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel_024.vmat"
 							},
 							{
-								from = "Summer_Travel.024"
-								to = "models/vehicles/atv/materials/Summer_Travel.024.vmat"
+								from = "Summer_Travel_024"
+								to = "models/vehicles/atv/materials/Summer_Travel_024.vmat"
 							},
 							{
-								from = "Summer_Travel.030.vmat"
-								to = "models/vehicles/atv/materials/Summer_Travel.030.vmat"
+								from = "Summer_Travel_030.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel_030.vmat"
 							},
 							{
-								from = "Summer_Travel.030"
-								to = "models/vehicles/atv/materials/Summer_Travel.030.vmat"
+								from = "Summer_Travel_030"
+								to = "models/vehicles/atv/materials/Summer_Travel_030.vmat"
 							},
 							{
-								from = "Summer_Travel.053.vmat"
-								to = "models/vehicles/atv/materials/Summer_Travel.053.vmat"
+								from = "Summer_Travel_053.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel_053.vmat"
 							},
 							{
-								from = "Summer_Travel.053"
-								to = "models/vehicles/atv/materials/Summer_Travel.053.vmat"
+								from = "Summer_Travel_053"
+								to = "models/vehicles/atv/materials/Summer_Travel_053.vmat"
 							},
 							{
-								from = "Summer_Travel.083.vmat"
-								to = "models/vehicles/atv/materials/Summer_Travel.083.vmat"
+								from = "Summer_Travel_083.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel_083.vmat"
 							},
 							{
-								from = "Summer_Travel.083"
-								to = "models/vehicles/atv/materials/Summer_Travel.083.vmat"
+								from = "Summer_Travel_083"
+								to = "models/vehicles/atv/materials/Summer_Travel_083.vmat"
 							},
 							{
-								from = "Summer_Travel.085.vmat"
-								to = "models/vehicles/atv/materials/Summer_Travel.085.vmat"
+								from = "Summer_Travel_085.vmat"
+								to = "models/vehicles/atv/materials/Summer_Travel_085.vmat"
 							},
 							{
-								from = "Summer_Travel.085"
-								to = "models/vehicles/atv/materials/Summer_Travel.085.vmat"
+								from = "Summer_Travel_085"
+								to = "models/vehicles/atv/materials/Summer_Travel_085.vmat"
 							},
 						]
 						use_global_default = false

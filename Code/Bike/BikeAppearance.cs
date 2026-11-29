@@ -56,9 +56,9 @@ public sealed class BikeAppearance : Component
 	// --- Go-Kart: the user's two-seat kart (models/vehicles/go_kart): body, four wheels, steering wheel ---
 	private const string KartFolder = "models/vehicles/go_kart/";
 	/// <summary>Go-Kart: where the driver sits, relative to the chopper seat (forward, left, up).</summary>
-	[Property, Group( "Go-Kart" )] public Vector3 KartSeat { get; set; } = new( 4f, 7f, -39f );
-	/// <summary>Go-Kart: the driver leans back a little in the bucket seat (negative = back).</summary>
-	[Property, Group( "Go-Kart" )] public float KartLean { get; set; } = -8f;
+	[Property, Group( "Go-Kart" )] public Vector3 KartSeat { get; set; } = new( 5f, 7f, -39f );
+	/// <summary>Go-Kart: how far the driver leans forward toward the wheel (the seated pose itself leans back).</summary>
+	[Property, Group( "Go-Kart" )] public float KartLean { get; set; } = 30f;
 	/// <summary>Go-Kart: middle of the steering wheel (forward, left, up).</summary>
 	[Property, Group( "Go-Kart" )] public Vector3 KartSteeringCentre { get; set; } = new( 14.3f, 6.92f, 25.13f );
 	/// <summary>Go-Kart: hands hold the wheel this far either side of its middle.</summary>
@@ -74,13 +74,13 @@ public sealed class BikeAppearance : Component
 
 	// --- 4-Wheeler: the user's ATV (models/vehicles/atv): body plus four wheels ---
 	private const string AtvFolder = "models/vehicles/atv/";
-	[Property, Group( "4-Wheeler" )] public Vector3 AtvSeat { get; set; } = new( 20f, 0f, -9f );
-	[Property, Group( "4-Wheeler" )] public float AtvLean { get; set; } = 30f;
+	[Property, Group( "4-Wheeler" )] public Vector3 AtvSeat { get; set; } = new( 11f, 0f, -9f );
+	[Property, Group( "4-Wheeler" )] public float AtvLean { get; set; } = 25f;
 	/// <summary>4-Wheeler: left grip on the handlebar (forward, left, up); the right mirrors it.</summary>
-	[Property, Group( "4-Wheeler" )] public Vector3 AtvGrip { get; set; } = new( 30f, 13f, 33f );
+	[Property, Group( "4-Wheeler" )] public Vector3 AtvGrip { get; set; } = new( 7f, 12f, 36.5f );
 	[Property, Group( "4-Wheeler" )] public float AtvWheelRadius { get; set; } = 11.5f;
 	[Property, Group( "4-Wheeler" )] public float AtvFrontTurn { get; set; } = 25f;
-	[Property, Group( "4-Wheeler" )] public List<string> AtvPaintMaterials { get; set; } = new() { "Summer_Travel.024" };
+	[Property, Group( "4-Wheeler" )] public List<string> AtvPaintMaterials { get; set; } = new() { "summer_travel_003" };
 
 	// Steering column direction (from the wheel toward the driver, up and back).
 	private static readonly Vector3 KartColumn = new Vector3( -0.75f, 0f, 0.66f ).Normal;
@@ -319,10 +319,10 @@ public sealed class BikeAppearance : Component
 			_kartWheels.Add( (w, front) );
 		}
 		// Hub positions from the converted model (forward, left, up).
-		Wheel( "wheel_fl", new Vector3( 22.91f, 15.64f, 11.54f ), true );
-		Wheel( "wheel_fr", new Vector3( 22.88f, -15.64f, 11.51f ), true );
-		Wheel( "wheel_rl", new Vector3( -22.84f, 15.6f, 11.52f ), false );
-		Wheel( "wheel_rr", new Vector3( -22.95f, -15.6f, 11.52f ), false );
+		Wheel( "wheel_fl", new Vector3( 22.95f, 15.6f, 11.52f ), true );
+		Wheel( "wheel_fr", new Vector3( 22.84f, -15.6f, 11.52f ), true );
+		Wheel( "wheel_rl", new Vector3( -22.88f, 15.64f, 11.51f ), false );
+		Wheel( "wheel_rr", new Vector3( -22.91f, -15.64f, 11.54f ), false );
 		PaintMotorbike( RiderLook.For( GameObject ).PaintColor );
 		return true;
 	}
@@ -351,7 +351,7 @@ public sealed class BikeAppearance : Component
 		for ( int i = 0; i < mats.Count; i++ )
 		{
 			var original = mats.GetOriginal( i );
-			bool body = original is not null && names.Any( n => original.Name.Contains( n ) );
+			bool body = original is not null && names.Any( n => original.Name.Contains( n, StringComparison.OrdinalIgnoreCase ) );
 			if ( paint is not Color c || !body )
 			{
 				mats.SetOverride( i, null );

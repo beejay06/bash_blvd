@@ -161,7 +161,7 @@ public readonly record struct RiderLook( bool Female, int Face, int Skin, string
 	{
 		("None", null, default, 1f),
 		("Classic", "models/helmets/helmet_classic.vmdl", new Vector3( 0.85f, 0f, -1.8f ), 1.12f),
-		("Sport", "models/helmets/helmet_sport.vmdl", new Vector3( 0.85f, 0f, -1.9f ), 1.0f),
+		("Sport", "models/helmets/helmet_sport.vmdl", new Vector3( 0.6f, 0f, 0.1f ), 1.0f),
 	};
 
 	/// <summary>The helmet model to wear, or null for none.</summary>
