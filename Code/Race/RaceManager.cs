@@ -84,6 +84,7 @@ public sealed class RaceManager : Component
 	protected override void OnStart()
 	{
 		Track ??= Scene.Get<RaceTrack>();
+		CourseSurfaces.Apply( Scene );
 		if ( !IsProxy ) BeginRace();
 	}
 

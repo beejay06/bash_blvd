@@ -31,6 +31,9 @@ public sealed class RiderAppearance : Component
 	[Property, Group( "Attacks" )] public float FistCurl { get; set; } = 75f;
 	[Property, Group( "Attacks" )] public float KickLean { get; set; } = 8f;
 
+	/// <summary>Where a bike helmet sits on the head: (forward, left, up) from the head bone, in the body's own frame.</summary>
+	[Property, Group( "Fit" )] public Vector3 HelmetOffset { get; set; } = new( -0.5f, 0f, -2.5f );
+
 	/// <summary>How far the rider jolts away when hit, in degrees.</summary>
 	[Property, Group( "Hit Reaction" )] public float HitJolt { get; set; } = 30f;
 
@@ -51,6 +54,8 @@ public sealed class RiderAppearance : Component
 	public CitizenAnimationHelper Animator { get; private set; }
 
 	private GameObject _body;
+	private GameObject _helmet;
+	private Transform _helmetOnHead;
 	private string _builtKey;
 	private Transform _bodyRest;
 	private AttackType _attackType;
@@ -129,6 +134,8 @@ public sealed class RiderAppearance : Component
 		// Clothing: each piece is its own model that follows the body's skeleton.
 		foreach ( var (item, colour) in RiderLook.ParseEntries( look.Outfit ) )
 		{
+			// A bike helmet covers the hair, any hat and the beard.
+			if ( look.HelmetModel is not null && RiderLook.SlotOf( item ) is OutfitSlot.Hair or OutfitSlot.Headwear or OutfitSlot.FacialHair ) continue;
 			var model = female && !string.IsNullOrEmpty( item.HumanAltFemaleModel ) ? item.HumanAltFemaleModel : item.HumanAltModel;
 			if ( string.IsNullOrEmpty( model ) ) continue;
 			var go = new GameObject( _body, true, item.Title ?? "Clothing" );
@@ -138,6 +145,20 @@ public sealed class RiderAppearance : Component
 			if ( !string.IsNullOrEmpty( item.MaterialGroup ) ) piece.MaterialGroup = item.MaterialGroup;
 			if ( RiderLook.TintFor( item, colour ) is Color tint ) piece.Tint = tint;
 			piece.BoneMergeTarget = BodyRenderer;
+		}
+
+		// Bike helmet: a separate model that follows the head bone (see OnPreRender).
+		_helmet = null;
+		if ( look.HelmetModel is { } helmetPath && Model.Load( helmetPath ) is { IsError: false } helmetModel
+			&& BodyRenderer.Model.Bones.AllBones.FirstOrDefault( b => b.Name == "head" ) is { } headBone )
+		{
+			_helmet = new GameObject( _body, true, "Helmet" );
+			_helmet.Flags |= GameObjectFlags.NotSaved;
+			_helmet.Components.Create<ModelRenderer>().Model = helmetModel;
+			// Upright and facing forward in the body's frame, just under the head bone; kept relative to the head.
+			var headRest = headBone.LocalTransform;   // model-space rest pose
+			var wanted = new Transform( headRest.Position + HelmetOffset, Rotation.Identity );
+			_helmetOnHead = headRest.ToLocal( wanted );
 		}
 
 		var bones = BodyRenderer.Model.Bones.AllBones.ToList();
@@ -270,6 +291,10 @@ public sealed class RiderAppearance : Component
 	protected override void OnPreRender()
 	{
 		if ( !_body.IsValid() ) return;
+
+		// Keep the helmet on the head as it moves.
+		if ( _helmet.IsValid() && BodyRenderer.TryGetBoneTransform( "head", out var head ) )
+			_helmet.WorldTransform = head.ToWorld( _helmetOnHead ).WithScale( 1f );
 		float amount = _poseAmount;
 		bool punch = _attackType == AttackType.Punch;
 		int attackArm = _attackSide >= 0 ? 0 : 1;

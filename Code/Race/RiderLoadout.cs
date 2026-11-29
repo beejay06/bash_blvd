@@ -7,6 +7,8 @@ public enum VehicleKind
 	MotorbikeA,
 	/// <summary>Our own chopper built from shapes, painted in the rider's colour.</summary>
 	Chopper,
+	/// <summary>The user's own street motorcycle model (models/bike_standard).</summary>
+	StreetBike,
 }
 
 /// <summary>The groups of clothing you pick from on the garage screen.</summary>
@@ -49,10 +51,13 @@ public sealed class RiderLoadout : Component
 	/// <summary>Bike paint: an index into <see cref="RiderLook.Paints"/> (0 = the bike's own colours).</summary>
 	[Sync] public int Paint { get; set; }
 
+	/// <summary>Motorcycle helmet: an index into <see cref="RiderLook.Helmets"/> (0 = none).</summary>
+	[Sync] public int Helmet { get; set; }
+
 	/// <summary>Pressed Start on the garage screen.</summary>
 	[Sync] public bool Ready { get; set; }
 
-	public RiderLook Look => new( Female, Face, Skin, Outfit, Vehicle, Paint );
+	public RiderLook Look => new( Female, Face, Skin, Outfit, Vehicle, Paint, Helmet );
 
 	// ------------------------------------------------------------------ changing picks
 
@@ -74,6 +79,7 @@ public sealed class RiderLoadout : Component
 	public void CycleFace( int step ) => Face = Wrap( Face + step, RiderLook.FaceCount( Female ) );
 	public void CycleSkin( int step ) => Skin = Wrap( Skin + step, RiderLook.SkinCount( Female ) );
 	public void CyclePaint( int step ) => Paint = Wrap( Paint + step, RiderLook.Paints.Length );
+	public void CycleHelmet( int step ) => Helmet = Wrap( Helmet + step, RiderLook.Helmets.Length );
 	public void CycleVehicle( int step ) => Vehicle = (VehicleKind)Wrap( (int)Vehicle + step, Enum.GetValues<VehicleKind>().Length );
 
 	public Clothing Get( OutfitSlot slot ) => Entry( slot ).Item;
@@ -125,6 +131,7 @@ public sealed class RiderLoadout : Component
 			Outfit = last.Outfit;
 			Vehicle = last.Vehicle;
 			Paint = last.Paint;
+			Helmet = last.Helmet;
 		}
 	}
 
@@ -138,12 +145,23 @@ public sealed class RiderLoadout : Component
 /// A rider's look: man or woman, face, skin tone, clothes and colours, and what they ride.
 /// Also holds the lists of faces, tones, clothing and colours to pick from.
 /// </summary>
-public readonly record struct RiderLook( bool Female, int Face, int Skin, string Outfit, VehicleKind Vehicle, int Paint = 0 )
+public readonly record struct RiderLook( bool Female, int Face, int Skin, string Outfit, VehicleKind Vehicle, int Paint = 0, int Helmet = 0 )
 {
+	/// <summary>Motorcycle helmets (the user's own models). The first entry is "none".</summary>
+	public static readonly (string Name, string Model)[] Helmets =
+	{
+		("None", null),
+		("Classic", "models/helmets/helmet_classic.vmdl"),
+		("Sport", "models/helmets/helmet_sport.vmdl"),
+	};
+
+	/// <summary>The helmet model to wear, or null for none.</summary>
+	public string HelmetModel => Helmet > 0 && Helmet < Helmets.Length ? Helmets[Helmet].Model : null;
+
 	public const string HumanModel = "models/citizen_human/human.vmdl";
 
 	/// <summary>Changes whenever anything about the person or their clothes changes.</summary>
-	public string Key => $"{Female}|{Face}|{Skin}|{Outfit}";
+	public string Key => $"{Female}|{Face}|{Skin}|{Outfit}|{Helmet}";
 
 	// ------------------------------------------------------------------ body
 
@@ -292,6 +310,13 @@ public readonly record struct RiderLook( bool Female, int Face, int Skin, string
 		("Black", new Color( 0.12f, 0.12f, 0.13f )),
 	};
 
+	public static string VehicleName( VehicleKind kind ) => kind switch
+	{
+		VehicleKind.MotorbikeA => "Motorbike A",
+		VehicleKind.StreetBike => "Street Bike",
+		_ => "Chopper",
+	};
+
 	/// <summary>The picked paint colour, or null for the bike's own colours.</summary>
 	public Color? PaintColor => Paint > 0 && Paint < Paints.Length ? Paints[Paint].Color : null;
 
@@ -318,6 +343,7 @@ public readonly record struct RiderLook( bool Female, int Face, int Skin, string
 		var bottoms = new[] { "jeans", "jeans_black", "loose_jeans", "cargo_pants_army", "brown_cargo_pants", "trackie_bottoms_black" };
 		var shoes = new[] { "black_boots", "army_boots", "trainers", "sneakers" };
 		var outfit = Join( helmets[Pick( helmets.Length, 2 )], tops[Pick( tops.Length, 3 )], bottoms[Pick( bottoms.Length, 4 )], shoes[Pick( shoes.Length, 5 )], Pick( 3, 6 ) == 0 ? "fingerless_gloves" : "" );
-		return new RiderLook( female, Pick( FaceCount( female ), 7 ), Pick( SkinCount( female ), 8 ), outfit, VehicleKind.MotorbikeA );
+		// Half the computer riders wear the classic bike helmet.
+		return new RiderLook( female, Pick( FaceCount( female ), 7 ), Pick( SkinCount( female ), 8 ), outfit, VehicleKind.MotorbikeA, 0, Pick( 2, 9 ) );
 	}
 }

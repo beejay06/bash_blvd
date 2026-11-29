@@ -1,0 +1,16 @@
+"Layer0"
+{
+	"shader"		"shaders/complex.shader"
+	"g_flModelTintAmount"		"1.000000"
+	"g_vColorTint"		"[1.000000 1.000000 1.000000 0.000000]"
+	"TextureColor"		"models/mine/street texture/street_gravel_tiles_square_dark_gravel/street_gravel_tiles_square_dark_gravel_basecolor.png"
+	"g_bFogEnabled"		"1"
+	"g_flMetalness"		"0.000000"
+	"TextureNormal"		"models/mine/street texture/street_gravel_tiles_square_dark_gravel/street_gravel_tiles_square_dark_gravel_normal.png"
+	"TextureRoughness"		"models/mine/street texture/street_gravel_tiles_square_dark_gravel/street_gravel_tiles_square_dark_gravel_roughness.png"
+	"g_nScaleTexCoordUByModelScaleAxis"		"1"
+	"g_nScaleTexCoordVByModelScaleAxis"		"2"
+	"g_vTexCoordOffset"		"[0.000 0.000]"
+	"g_vTexCoordScale"		"[0.400 0.400]"
+	"g_vTexCoordScrollSpeed"		"[0.000 0.000]"
+}

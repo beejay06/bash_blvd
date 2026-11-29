@@ -1,0 +1,11 @@
+"Layer0"
+{
+	"shader"		"shaders/complex.shader"
+	"g_flModelTintAmount"		"1.000000"
+	"g_vColorTint"		"[1.000000 1.000000 1.000000 0.000000]"
+	"TextureColor"		"models/mine/motorcycle helmet 2/motorcycle_helmet_776389/helmet_basecolor.png"
+	"TextureNormal"		"models/mine/motorcycle helmet 2/motorcycle_helmet_776389/helmet_normal.png"
+	"TextureRoughness"		"models/mine/motorcycle helmet 2/motorcycle_helmet_776389/helmet_roughness.png"
+	"g_flMetalness"		"0.000000"
+	"g_bFogEnabled"		"1"
+}

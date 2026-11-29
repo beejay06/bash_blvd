@@ -1,0 +1,11 @@
+"Layer0"
+{
+	"shader"		"shaders/complex.shader"
+	"g_flModelTintAmount"		"1.000000"
+	"g_vColorTint"		"[1.000000 1.000000 1.000000 0.000000]"
+	"TextureColor"		"models/mine/motorcycle/standard_motorcycle_285/standard_motorcycle_285_silver_basecolor.png"
+	"TextureNormal"		"models/mine/motorcycle/standard_motorcycle_285/standard_motorcycle_285_silver_normal.png"
+	"TextureRoughness"		"models/mine/motorcycle/standard_motorcycle_285/standard_motorcycle_285_silver_roughness.png"
+	"g_flMetalness"		"1.000000"
+	"g_bFogEnabled"		"1"
+}

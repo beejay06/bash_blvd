@@ -80,13 +80,14 @@
 
 		Clothes( "Hair", OutfitSlot.Hair, true );
 		if ( !l.Female ) Clothes( "Facial hair", OutfitSlot.FacialHair, true );
-		Clothes( "Headwear", OutfitSlot.Headwear, true );
+		rows.Add( new( "Bike helmet", () => RiderLook.Helmets[Math.Clamp( l.Helmet, 0, RiderLook.Helmets.Length - 1 )].Name, l.CycleHelmet ) );
+		if ( l.Helmet == 0 ) Clothes( "Headwear", OutfitSlot.Headwear, true );
 		Clothes( "Top", OutfitSlot.Top, true );
 		Clothes( "Bottoms", OutfitSlot.Bottoms, true );
 		Clothes( "Shoes", OutfitSlot.Shoes, true );
 		Clothes( "Gloves", OutfitSlot.Gloves, false );
 
-		rows.Add( new( "Ride", () => l.Vehicle == VehicleKind.MotorbikeA ? "Motorbike A" : "Chopper", l.CycleVehicle ) );
+		rows.Add( new( "Ride", () => RiderLook.VehicleName( l.Vehicle ), l.CycleVehicle ) );
 		rows.Add( new( "Paint", () => RiderLook.Paints[Math.Clamp( l.Paint, 0, RiderLook.Paints.Length - 1 )].Name, l.CyclePaint, Sub: true ) );
 		rows.Add( new( "", () => "", _ => { }, IsStart: true ) );
 		return rows;

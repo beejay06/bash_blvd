@@ -1,0 +1,118 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+	rootNode = 
+	{
+		_class = "RootNode"
+		children = 
+		[
+			{
+				_class = "MaterialGroupList"
+				children = 
+				[
+					{
+						_class = "DefaultMaterialGroup"
+						remaps = 
+						[
+							{
+								from = "standard_motorcycle_285_black_Mat.vmat"
+								to = "models/bike_standard/materials/standard_motorcycle_285_black_mat.vmat"
+							},
+							{
+								from = "standard_motorcycle_285_black_Mat"
+								to = "models/bike_standard/materials/standard_motorcycle_285_black_mat.vmat"
+							},
+							{
+								from = "standard_motorcycle_285_black_mat.vmat"
+								to = "models/bike_standard/materials/standard_motorcycle_285_black_mat.vmat"
+							},
+							{
+								from = "standard_motorcycle_285_copper_Mat.vmat"
+								to = "models/bike_standard/materials/standard_motorcycle_285_copper_mat.vmat"
+							},
+							{
+								from = "standard_motorcycle_285_copper_Mat"
+								to = "models/bike_standard/materials/standard_motorcycle_285_copper_mat.vmat"
+							},
+							{
+								from = "standard_motorcycle_285_copper_mat.vmat"
+								to = "models/bike_standard/materials/standard_motorcycle_285_copper_mat.vmat"
+							},
+							{
+								from = "standard_motorcycle_285_red_Mat.vmat"
+								to = "models/bike_standard/materials/standard_motorcycle_285_red_mat.vmat"
+							},
+							{
+								from = "standard_motorcycle_285_red_Mat"
+								to = "models/bike_standard/materials/standard_motorcycle_285_red_mat.vmat"
+							},
+							{
+								from = "standard_motorcycle_285_red_mat.vmat"
+								to = "models/bike_standard/materials/standard_motorcycle_285_red_mat.vmat"
+							},
+							{
+								from = "standard_motorcycle_285_silver_Mat.vmat"
+								to = "models/bike_standard/materials/standard_motorcycle_285_silver_mat.vmat"
+							},
+							{
+								from = "standard_motorcycle_285_silver_Mat"
+								to = "models/bike_standard/materials/standard_motorcycle_285_silver_mat.vmat"
+							},
+							{
+								from = "standard_motorcycle_285_silver_mat.vmat"
+								to = "models/bike_standard/materials/standard_motorcycle_285_silver_mat.vmat"
+							},
+							{
+								from = "standard_motorcycle_285_tire_Mat.vmat"
+								to = "models/bike_standard/materials/standard_motorcycle_285_tire_mat.vmat"
+							},
+							{
+								from = "standard_motorcycle_285_tire_Mat"
+								to = "models/bike_standard/materials/standard_motorcycle_285_tire_mat.vmat"
+							},
+							{
+								from = "standard_motorcycle_285_tire_mat.vmat"
+								to = "models/bike_standard/materials/standard_motorcycle_285_tire_mat.vmat"
+							},
+						]
+						use_global_default = false
+						global_default_material = "materials/default.vmat"
+					},
+				]
+			},
+			{
+				_class = "RenderMeshList"
+				children = 
+				[
+					{
+						_class = "RenderMeshFile"
+						filename = "models/bike_standard/wheel_front.obj"
+						import_translation = [ 0.0, 0.0, 0.0 ]
+						import_rotation = [ 0.0, 0.0, 0.0 ]
+						import_scale = 1.0
+						align_origin_x_type = "None"
+						align_origin_y_type = "None"
+						align_origin_z_type = "None"
+						parent_bone = ""
+						import_filter = 
+						{
+							exclude_by_default = true
+							exception_list = 
+							[
+								"wheel_front",
+								"wheel_front1",
+								"wheel_front2",
+								"wheel_front3",
+							]
+						}
+					},
+				]
+			},
+		]
+		model_archetype = ""
+		primary_associated_entity = ""
+		anim_graph_name = ""
+		animation_graph_name = resource:""
+		skeleton_name = resource:""
+		base_model_name = ""
+	}
+}

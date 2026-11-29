@@ -38,11 +38,36 @@ public sealed class BikeAppearance : Component
 	/// <summary>Motorbike A: how far the rider leans forward toward the bars, in degrees.</summary>
 	[Property, Group( "Motorbike A" )] public float MotorbikeLean { get; set; } = 12f;
 
+	// --- Street Bike: the user's own motorcycle (models/bike_standard), body plus two separate wheels ---
+	public const string StreetBodyModel = "models/bike_standard/body.vmdl";
+	public const string StreetWheelFrontModel = "models/bike_standard/wheel_front.vmdl";
+	public const string StreetWheelRearModel = "models/bike_standard/wheel_rear.vmdl";
+	/// <summary>Street Bike: where the rider sits, relative to the chopper seat (forward, left, up).</summary>
+	[Property, Group( "Street Bike" )] public Vector3 StreetSeat { get; set; } = new( 11f, 0f, -9f );
+	[Property, Group( "Street Bike" )] public float StreetLean { get; set; } = 45f;
+	/// <summary>Street Bike: left grip (forward, left, up); the right grip mirrors it.</summary>
+	[Property, Group( "Street Bike" )] public Vector3 StreetGrip { get; set; } = new( 15f, 11f, 35f );
+	[Property, Group( "Street Bike" )] public Vector3 StreetFrontHub { get; set; } = new( 27.76f, 0f, 12.4f );
+	[Property, Group( "Street Bike" )] public Vector3 StreetRearHub { get; set; } = new( -26.18f, 0f, 12.4f );
+	[Property, Group( "Street Bike" )] public float StreetWheelRadius { get; set; } = 13f;
+	/// <summary>Street Bike: which of its materials take the paint colour (names contain this).</summary>
+	[Property, Group( "Street Bike" )] public List<string> StreetPaintMaterials { get; set; } = new() { "_red_" };
+
 	/// <summary>How far the rider leans forward on <paramref name="kind"/>, in degrees.</summary>
-	public float SeatLean( VehicleKind kind ) => kind == VehicleKind.MotorbikeA ? MotorbikeLean : 0f;
+	public float SeatLean( VehicleKind kind ) => kind switch
+	{
+		VehicleKind.MotorbikeA => MotorbikeLean,
+		VehicleKind.StreetBike => StreetLean,
+		_ => 0f,
+	};
 
 	/// <summary>Where the rider sits on <paramref name="kind"/>, relative to the chopper seat.</summary>
-	public Vector3 SeatAdjust( VehicleKind kind ) => kind == VehicleKind.MotorbikeA ? MotorbikeSeat : Vector3.Zero;
+	public Vector3 SeatAdjust( VehicleKind kind ) => kind switch
+	{
+		VehicleKind.MotorbikeA => MotorbikeSeat,
+		VehicleKind.StreetBike => StreetSeat,
+		_ => Vector3.Zero,
+	};
 
 	private static readonly Color Black = new( 0.05f, 0.05f, 0.06f );
 	private static readonly Color DarkGrey = new( 0.18f, 0.18f, 0.2f );
@@ -54,6 +79,9 @@ public sealed class BikeAppearance : Component
 	private int _builtPaint = -1;
 	private GameObject _wheelFront, _wheelRear;
 	private float _wheelAngle;
+
+	// Street Bike: the body (paint goes on it).
+	private ModelRenderer _street;
 
 	// Motorbike A: the model and the rest pose of the bones we move (model space).
 	private SkinnedModelRenderer _moto;
@@ -80,15 +108,17 @@ public sealed class BikeAppearance : Component
 		root.Flags |= GameObjectFlags.NotSaved;
 		_root = root;
 		_moto = null;
+		_street = null;
 		_wheelFront = _wheelRear = null;
 		var look = RiderLook.For( GameObject );
 		_builtKind = look.Vehicle;
 		_builtPaint = look.Paint;
 		var paintColor = look.PaintColor ?? BasePaint;
 
-		if ( _builtKind == VehicleKind.MotorbikeA )
+		if ( _builtKind == VehicleKind.StreetBike && BuildStreetBike( root ) ) return;
+		if ( _builtKind is VehicleKind.MotorbikeA or VehicleKind.StreetBike )
 		{
-			BuildMotorbikeA( root );
+			BuildMotorbikeA( root );   // also the fallback if the Street Bike's files are missing
 			return;
 		}
 
@@ -171,15 +201,42 @@ public sealed class BikeAppearance : Component
 		PaintMotorbike( RiderLook.For( GameObject ).PaintColor );
 	}
 
-	/// <summary>Colour the body panels of Motorbike A (null = its own colours).</summary>
+	/// <summary>The user's motorcycle: body, plus the two wheels as their own objects so they can spin.</summary>
+	private bool BuildStreetBike( GameObject root )
+	{
+		var body = Model.Load( StreetBodyModel );
+		if ( body is null || body.IsError ) return false;
+
+		var go = new GameObject( root, true, "Street Bike" );
+		go.Flags |= GameObjectFlags.NotSaved;
+		_street = go.Components.Create<ModelRenderer>();
+		_street.Model = body;
+
+		GameObject Wheel( string name, string model, Vector3 hub )
+		{
+			var w = new GameObject( root, true, name );
+			w.Flags |= GameObjectFlags.NotSaved;
+			w.LocalPosition = hub;
+			w.Components.Create<ModelRenderer>().Model = Model.Load( model );
+			return w;
+		}
+		_wheelFront = Wheel( "Wheel Front", StreetWheelFrontModel, StreetFrontHub );
+		_wheelRear = Wheel( "Wheel Rear", StreetWheelRearModel, StreetRearHub );
+		PaintMotorbike( RiderLook.For( GameObject ).PaintColor );
+		return true;
+	}
+
+	/// <summary>Colour the body panels of Motorbike A or the Street Bike (null = its own colours).</summary>
 	private void PaintMotorbike( Color? paint )
 	{
-		if ( !_moto.IsValid() ) return;
-		var mats = _moto.Materials;
+		ModelRenderer target = _moto.IsValid() ? _moto : _street;
+		var names = _moto.IsValid() ? MotorbikePaintMaterials : StreetPaintMaterials;
+		if ( !target.IsValid() ) return;
+		var mats = target.Materials;
 		for ( int i = 0; i < mats.Count; i++ )
 		{
 			var original = mats.GetOriginal( i );
-			bool body = original is not null && MotorbikePaintMaterials.Any( n => original.Name.Contains( n ) );
+			bool body = original is not null && names.Any( n => original.Name.Contains( n ) );
 			if ( paint is not Color c || !body )
 			{
 				mats.SetOverride( i, null );
@@ -202,6 +259,8 @@ public sealed class BikeAppearance : Component
 	public Vector3? GripLocal( int side )
 	{
 		if ( !_root.IsValid() ) return null;
+		if ( _street.IsValid() )
+			return new Vector3( StreetGrip.x, StreetGrip.y * side, StreetGrip.z );
 		if ( !_moto.IsValid() )
 		{
 			var g = ChopperGrip;
@@ -228,7 +287,7 @@ public sealed class BikeAppearance : Component
 		{
 			// New paint: Motorbike A just changes colour; the chopper is rebuilt in the new colour.
 			_builtPaint = want.Paint;
-			if ( _moto.IsValid() ) PaintMotorbike( want.PaintColor );
+			if ( _moto.IsValid() || _street.IsValid() ) PaintMotorbike( want.PaintColor );
 			else { _root.Destroy(); _root = null; }
 		}
 		if ( !_root.IsValid() )
@@ -238,7 +297,7 @@ public sealed class BikeAppearance : Component
 		}
 
 		// Spin the wheels with road speed.
-		float radius = _moto.IsValid() ? MotorbikeWheelRadius : WheelRadius;
+		float radius = _moto.IsValid() ? MotorbikeWheelRadius : _street.IsValid() ? StreetWheelRadius : WheelRadius;
 		_wheelAngle += Bike.ForwardSpeed / radius * Time.Delta * (180f / MathF.PI);
 		_wheelAngle %= 360f;
 		if ( _wheelFront.IsValid() )
