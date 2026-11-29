@@ -14,6 +14,10 @@ namespace BashBlvd.Bike;
 [Title( "Bike Appearance" ), Category( "Bash Blvd/Bike" ), Icon( "two_wheeler" )]
 public sealed class BikeAppearance : Component
 {
+	// Note: the fit values for each vehicle (seat, lean, grips, wheels, paint parts) are plain code values,
+	// not editor [Property] settings, so they always come from the code. As editor settings they were frozen
+	// at their first values in the player prefab's in-memory copy and code reloads never updated them.
+
 	[RequireComponent] public BikeController Bike { get; set; }
 
 	[Property] public Color PaintColor { get; set; } = new Color( 0.95f, 0.15f, 0.2f );
@@ -23,64 +27,64 @@ public sealed class BikeAppearance : Component
 	private static Model MotorbikeAModel => Cloud.Model( "rust.motorbikea" );
 
 	/// <summary>Motorbike A: how far the rider sits from where they sit on the chopper (forward, left, up).</summary>
-	[Property, Group( "Motorbike A" )] public Vector3 MotorbikeSeat { get; set; } = new( 6f, 0f, -4f );
+	public Vector3 MotorbikeSeat { get; set; } = new( 6f, 0f, -4f );
 	/// <summary>Motorbike A: how far the handlebars turn at full steer, in degrees.</summary>
-	[Property, Group( "Motorbike A" )] public float MotorbikeBarTurn { get; set; } = 18f;
-	[Property, Group( "Motorbike A" )] public float MotorbikeWheelRadius { get; set; } = 14f;
+	public float MotorbikeBarTurn { get; set; } = 18f;
+	public float MotorbikeWheelRadius { get; set; } = 14f;
 	/// <summary>Motorbike A: where the hands hold the bars, left grip (forward, left, up). The right grip mirrors it.</summary>
-	[Property, Group( "Motorbike A" )] public Vector3 MotorbikeGrip { get; set; } = new( 5f, 13f, 50f );
+	public Vector3 MotorbikeGrip { get; set; } = new( 5f, 13f, 50f );
 	/// <summary>Motorbike A: which of its materials take the paint colour (names contain this).</summary>
-	[Property, Group( "Motorbike A" )] public List<string> MotorbikePaintMaterials { get; set; } = new() { "motorbike_2" };
+	public List<string> MotorbikePaintMaterials { get; set; } = new() { "motorbike_2" };
 
 	/// <summary>Chopper: where the hands hold the bars, left grip. The right grip mirrors it.</summary>
-	[Property] public Vector3 ChopperGrip { get; set; } = new( -2f, 10f, 51f );
+	public Vector3 ChopperGrip { get; set; } = new( -2f, 10f, 51f );
 
 	/// <summary>Motorbike A: how far the rider leans forward toward the bars, in degrees.</summary>
-	[Property, Group( "Motorbike A" )] public float MotorbikeLean { get; set; } = 12f;
+	public float MotorbikeLean { get; set; } = 12f;
 
 	// --- Street Bike: the user's own motorcycle (models/bike_standard), body plus two separate wheels ---
 	public const string StreetBodyModel = "models/bike_standard/body.vmdl";
 	public const string StreetWheelFrontModel = "models/bike_standard/wheel_front.vmdl";
 	public const string StreetWheelRearModel = "models/bike_standard/wheel_rear.vmdl";
 	/// <summary>Street Bike: where the rider sits, relative to the chopper seat (forward, left, up).</summary>
-	[Property, Group( "Street Bike" )] public Vector3 StreetSeat { get; set; } = new( 11f, 0f, -9f );
-	[Property, Group( "Street Bike" )] public float StreetLean { get; set; } = 45f;
+	public Vector3 StreetSeat { get; set; } = new( 11f, 0f, -9f );
+	public float StreetLean { get; set; } = 45f;
 	/// <summary>Street Bike: left grip (forward, left, up); the right grip mirrors it.</summary>
-	[Property, Group( "Street Bike" )] public Vector3 StreetGrip { get; set; } = new( 15f, 11f, 35f );
-	[Property, Group( "Street Bike" )] public Vector3 StreetFrontHub { get; set; } = new( 27.76f, 0f, 12.4f );
-	[Property, Group( "Street Bike" )] public Vector3 StreetRearHub { get; set; } = new( -26.18f, 0f, 12.4f );
-	[Property, Group( "Street Bike" )] public float StreetWheelRadius { get; set; } = 13f;
+	public Vector3 StreetGrip { get; set; } = new( 14.3f, 11.3f, 34.2f );   // middle of the rubber grip (measured from the model)
+	public Vector3 StreetFrontHub { get; set; } = new( 27.76f, 0f, 12.4f );
+	public Vector3 StreetRearHub { get; set; } = new( -26.18f, 0f, 12.4f );
+	public float StreetWheelRadius { get; set; } = 13f;
 	/// <summary>Street Bike: which of its materials take the paint colour (names contain this).</summary>
-	[Property, Group( "Street Bike" )] public List<string> StreetPaintMaterials { get; set; } = new() { "_red_" };
+	public List<string> StreetPaintMaterials { get; set; } = new() { "_red_" };
 
 	// --- Go-Kart: the user's two-seat kart (models/vehicles/go_kart): body, four wheels, steering wheel ---
 	private const string KartFolder = "models/vehicles/go_kart/";
 	/// <summary>Go-Kart: where the driver sits, relative to the chopper seat (forward, left, up).</summary>
-	[Property, Group( "Go-Kart" )] public Vector3 KartSeat { get; set; } = new( 5f, 7f, -39f );
+	public Vector3 KartSeat { get; set; } = new( 5f, 7f, -39f );
 	/// <summary>Go-Kart: how far the driver leans forward toward the wheel (the seated pose itself leans back).</summary>
-	[Property, Group( "Go-Kart" )] public float KartLean { get; set; } = 30f;
+	public float KartLean { get; set; } = 30f;
 	/// <summary>Go-Kart: middle of the steering wheel (forward, left, up).</summary>
-	[Property, Group( "Go-Kart" )] public Vector3 KartSteeringCentre { get; set; } = new( 14.3f, 6.92f, 25.13f );
+	public Vector3 KartSteeringCentre { get; set; } = new( 14.3f, 6.92f, 25.13f );
 	/// <summary>Go-Kart: hands hold the wheel this far either side of its middle.</summary>
-	[Property, Group( "Go-Kart" )] public float KartGripSpread { get; set; } = 6f;
+	public float KartGripSpread { get; set; } = 6f;
 	/// <summary>Go-Kart: how far the steering wheel turns at full steer, in degrees.</summary>
-	[Property, Group( "Go-Kart" )] public float KartWheelTurn { get; set; } = 90f;
+	public float KartWheelTurn { get; set; } = 90f;
 	/// <summary>Go-Kart: how far the front wheels turn at full steer, in degrees.</summary>
-	[Property, Group( "Go-Kart" )] public float KartFrontTurn { get; set; } = 22f;
+	public float KartFrontTurn { get; set; } = 22f;
 	/// <summary>Go-Kart: where the feet rest on the pedals, left foot (forward, left, up); the right mirrors it about the seat.</summary>
-	[Property, Group( "Go-Kart" )] public Vector3 KartFoot { get; set; } = new( 23f, 10f, 13f );
-	[Property, Group( "Go-Kart" )] public float KartWheelRadius { get; set; } = 7.6f;
-	[Property, Group( "Go-Kart" )] public List<string> KartPaintMaterials { get; set; } = new() { "red_main", "metal_red", "paint" };
+	public Vector3 KartFoot { get; set; } = new( 23f, 10f, 13f );
+	public float KartWheelRadius { get; set; } = 7.6f;
+	public List<string> KartPaintMaterials { get; set; } = new() { "red_main", "metal_red", "paint" };
 
 	// --- 4-Wheeler: the user's ATV (models/vehicles/atv): body plus four wheels ---
 	private const string AtvFolder = "models/vehicles/atv/";
-	[Property, Group( "4-Wheeler" )] public Vector3 AtvSeat { get; set; } = new( 4f, 0f, -12f );
-	[Property, Group( "4-Wheeler" )] public float AtvLean { get; set; } = 40f;
+	public Vector3 AtvSeat { get; set; } = new( 4f, 0f, -12f );
+	public float AtvLean { get; set; } = 40f;
 	/// <summary>4-Wheeler: left grip on the handlebar (forward, left, up); the right mirrors it.</summary>
-	[Property, Group( "4-Wheeler" )] public Vector3 AtvGrip { get; set; } = new( 7f, 12f, 36.5f );
-	[Property, Group( "4-Wheeler" )] public float AtvWheelRadius { get; set; } = 11.5f;
-	[Property, Group( "4-Wheeler" )] public float AtvFrontTurn { get; set; } = 25f;
-	[Property, Group( "4-Wheeler" )] public List<string> AtvPaintMaterials { get; set; } = new() { "summer_travel_003" };
+	public Vector3 AtvGrip { get; set; } = new( 7f, 12f, 36.5f );
+	public float AtvWheelRadius { get; set; } = 11.5f;
+	public float AtvFrontTurn { get; set; } = 25f;
+	public List<string> AtvPaintMaterials { get; set; } = new() { "summer_travel_003" };
 
 	// Steering column direction (from the wheel toward the driver, up and back).
 	private static readonly Vector3 KartColumn = new Vector3( -0.75f, 0f, 0.66f ).Normal;
@@ -329,6 +333,36 @@ public sealed class BikeAppearance : Component
 
 	/// <summary>The kart's steering wheel turn right now.</summary>
 	private Rotation KartWheelRotation => Rotation.FromAxis( KartColumn, -Bike.SteerAmount * KartWheelTurn );
+
+	/// <summary>
+	/// How a hand holds its grip, relative to the bike's Visual object: the grip point, the bar's direction
+	/// (pointing out toward the bar end, where the pinky goes) and the way the fingers point before they wrap
+	/// round it. side: +1 left, -1 right.
+	/// </summary>
+	public (Vector3 Point, Vector3 BarAxis, Vector3 HandDir)? GripFrame( int side )
+	{
+		if ( GripLocal( side ) is not Vector3 point ) return null;
+		if ( _kart.IsValid() )
+		{
+			// Steering wheel at "quarter to three": the rim runs up and down at the hands; fingers wrap from outside in.
+			var turn = KartWheelRotation;
+			var lateral = new Vector3( 0f, side, 0f );
+			var rim = Vector3.Cross( KartColumn, lateral ).Normal;   // along the rim at this side
+			if ( rim.z < 0f ) rim = -rim;
+			return (point, turn * rim, turn * (KartColumn * -0.5f - lateral * 0.85f).Normal);
+		}
+		// Handlebars: the bar runs out to the side; fingers point forward and down over the top of it.
+		// (The Street Bike's bars sweep back and down a little toward the ends.)
+		var bar = _street.IsValid() ? new Vector3( -0.27f, side, -0.3f ).Normal : new Vector3( 0f, side, 0f );
+		var dir = new Vector3( 1f, 0f, -0.55f ).Normal;
+		if ( _moto.IsValid() && _boneColumn is not null && _boneWheelF is not null )
+		{
+			var axis = (_restColumn.Position - _restWheelF.Position).Normal;
+			var steer = Rotation.FromAxis( axis, Bike.SteerAmount * MotorbikeBarTurn );
+			bar = steer * bar; dir = steer * dir;
+		}
+		return (point, bar, dir);
+	}
 
 	/// <summary>Where a foot rests, relative to the bike's Visual object (null = sit normally). side: +1 left, -1 right.</summary>
 	public Vector3? FootLocal( int side )
