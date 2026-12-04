@@ -1,0 +1,40 @@
+@using Sandbox;
+@using Sandbox.UI;
+@using BashBlvd.Bike;
+@namespace BashBlvd.Race
+@inherits Panel
+
+@* Fills the screen behind the garage menu: hold the mouse button and drag to spin the camera around your rider. *@
+
+<root></root>
+
+@code
+{
+	protected override void OnMouseDown( MousePanelEvent e )
+	{
+		base.OnMouseDown( e );
+		SetMouseCapture( true );
+	}
+
+	protected override void OnMouseUp( MousePanelEvent e )
+	{
+		base.OnMouseUp( e );
+		SetMouseCapture( false );
+	}
+
+	public override void OnMouseWheel( Vector2 value )
+	{
+		// Scrolling over the bike zooms (scrolling over the menu scrolls the menu).
+		Game.ActiveScene?.GetAllComponents<BikeCamera>().FirstOrDefault()?.GarageZoom( value.y );
+	}
+
+	public override void Tick()
+	{
+		base.Tick();
+		if ( !HasMouseCapture ) return;
+		var cam = Game.ActiveScene?.GetAllComponents<BikeCamera>().FirstOrDefault();
+		cam?.GarageOrbit( Mouse.Delta.x * 0.3f, Mouse.Delta.y * 0.2f );
+	}
+
+	protected override int BuildHash() => 0;
+}

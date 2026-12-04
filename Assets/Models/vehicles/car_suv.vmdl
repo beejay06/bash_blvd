@@ -1,0 +1,180 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+	rootNode = 
+	{
+		_class = "RootNode"
+		children = 
+		[
+			{
+				_class = "MaterialGroupList"
+				children = 
+				[
+					{
+						_class = "DefaultMaterialGroup"
+						remaps = 
+						[
+							{
+								from = "KB3D_CEV_CarAtlas.vmat"
+								to = "models/vehicles/materials/KB3D_CEV_CarAtlas.vmat"
+							},
+							{
+								from = "KB3D_CEV_CarAtlas"
+								to = "models/vehicles/materials/KB3D_CEV_CarAtlas.vmat"
+							},
+							{
+								from = "KB3D_CEV_CarsLicensePlates.vmat"
+								to = "models/vehicles/materials/KB3D_CEV_CarsLicensePlates.vmat"
+							},
+							{
+								from = "KB3D_CEV_CarsLicensePlates"
+								to = "models/vehicles/materials/KB3D_CEV_CarsLicensePlates.vmat"
+							},
+							{
+								from = "KB3D_CEV_FeltA.vmat"
+								to = "models/vehicles/materials/KB3D_CEV_FeltA.vmat"
+							},
+							{
+								from = "KB3D_CEV_FeltA"
+								to = "models/vehicles/materials/KB3D_CEV_FeltA.vmat"
+							},
+							{
+								from = "KB3D_CEV_FeltB.vmat"
+								to = "models/vehicles/materials/KB3D_CEV_FeltB.vmat"
+							},
+							{
+								from = "KB3D_CEV_FeltB"
+								to = "models/vehicles/materials/KB3D_CEV_FeltB.vmat"
+							},
+							{
+								from = "KB3D_CEV_GlassMirror.vmat"
+								to = "models/vehicles/materials/KB3D_CEV_GlassMirror.vmat"
+							},
+							{
+								from = "KB3D_CEV_GlassMirror"
+								to = "models/vehicles/materials/KB3D_CEV_GlassMirror.vmat"
+							},
+							{
+								from = "KB3D_CEV_MidSuvExteriorBody.vmat"
+								to = "models/vehicles/materials/KB3D_CEV_MidSuvExteriorBody.vmat"
+							},
+							{
+								from = "KB3D_CEV_MidSuvExteriorBody"
+								to = "models/vehicles/materials/KB3D_CEV_MidSuvExteriorBody.vmat"
+							},
+							{
+								from = "KB3D_CEV_PlasticTileableA.vmat"
+								to = "models/vehicles/materials/KB3D_CEV_PlasticTileableA.vmat"
+							},
+							{
+								from = "KB3D_CEV_PlasticTileableA"
+								to = "models/vehicles/materials/KB3D_CEV_PlasticTileableA.vmat"
+							},
+							{
+								from = "KB3D_CEV_PlasticTrimA.vmat"
+								to = "models/vehicles/materials/KB3D_CEV_PlasticTrimA.vmat"
+							},
+							{
+								from = "KB3D_CEV_PlasticTrimA"
+								to = "models/vehicles/materials/KB3D_CEV_PlasticTrimA.vmat"
+							},
+							{
+								from = "KB3D_CEV_RubberTrim.vmat"
+								to = "models/vehicles/materials/KB3D_CEV_RubberTrim.vmat"
+							},
+							{
+								from = "KB3D_CEV_RubberTrim"
+								to = "models/vehicles/materials/KB3D_CEV_RubberTrim.vmat"
+							},
+							{
+								from = "KB3D_CEV_SeatsDriverATrim.vmat"
+								to = "models/vehicles/materials/KB3D_CEV_SeatsDriverATrim.vmat"
+							},
+							{
+								from = "KB3D_CEV_SeatsDriverATrim"
+								to = "models/vehicles/materials/KB3D_CEV_SeatsDriverATrim.vmat"
+							},
+							{
+								from = "KB3D_CEV_TapesTrimA.vmat"
+								to = "models/vehicles/materials/KB3D_CEV_TapesTrimA.vmat"
+							},
+							{
+								from = "KB3D_CEV_TapesTrimA"
+								to = "models/vehicles/materials/KB3D_CEV_TapesTrimA.vmat"
+							},
+							{
+								from = "KB3D_CEV_TiresSedans.vmat"
+								to = "models/vehicles/materials/KB3D_CEV_TiresSedans.vmat"
+							},
+							{
+								from = "KB3D_CEV_TiresSedans"
+								to = "models/vehicles/materials/KB3D_CEV_TiresSedans.vmat"
+							},
+							{
+								from = "KB3D_CEV_TranslElemMidSUV.vmat"
+								to = "models/vehicles/materials/KB3D_CEV_TranslElemMidSUV.vmat"
+							},
+							{
+								from = "KB3D_CEV_TranslElemMidSUV"
+								to = "models/vehicles/materials/KB3D_CEV_TranslElemMidSUV.vmat"
+							},
+							{
+								from = "KB3D_CEV_UndercarriageTrim.vmat"
+								to = "models/vehicles/materials/KB3D_CEV_UndercarriageTrim.vmat"
+							},
+							{
+								from = "KB3D_CEV_UndercarriageTrim"
+								to = "models/vehicles/materials/KB3D_CEV_UndercarriageTrim.vmat"
+							},
+							{
+								from = "KB3D_CEV_WheelRimsA.vmat"
+								to = "models/vehicles/materials/KB3D_CEV_WheelRimsA.vmat"
+							},
+							{
+								from = "KB3D_CEV_WheelRimsA"
+								to = "models/vehicles/materials/KB3D_CEV_WheelRimsA.vmat"
+							},
+							{
+								from = "KB3D_CEV_WindowFritsTrim.vmat"
+								to = "models/vehicles/materials/KB3D_CEV_WindowFritsTrim.vmat"
+							},
+							{
+								from = "KB3D_CEV_WindowFritsTrim"
+								to = "models/vehicles/materials/KB3D_CEV_WindowFritsTrim.vmat"
+							},
+						]
+						use_global_default = false
+						global_default_material = "materials/default.vmat"
+					},
+				]
+			},
+			{
+				_class = "RenderMeshList"
+				children = 
+				[
+					{
+						_class = "RenderMeshFile"
+						filename = "models/mine/car 2/kb3d_mid suv.obj"
+						import_translation = [ 0.0, 0.0, 0.0 ]
+						import_rotation = [ 0, 0, 0 ]
+						import_scale = 39.37
+						align_origin_x_type = "None"
+						align_origin_y_type = "None"
+						align_origin_z_type = "None"
+						parent_bone = ""
+						import_filter = 
+						{
+							exclude_by_default = false
+							exception_list = [  ]
+						}
+					},
+				]
+			},
+		]
+		model_archetype = ""
+		primary_associated_entity = ""
+		anim_graph_name = ""
+		animation_graph_name = resource:""
+		skeleton_name = resource:""
+		base_model_name = ""
+	}
+}

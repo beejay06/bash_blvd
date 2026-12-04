@@ -1,0 +1,9 @@
+"Layer0"
+{
+	"shader"		"shaders/complex.shader"
+	"g_vColorTint"		"[1.000000 1.000000 1.000000 0.000000]"
+	"TextureColor"		"models/mine/go_kart_2_seat/go_cart_t125_tyre_bump.png"
+	"g_flModelTintAmount"		"1.000000"
+	"g_flMetalness"		"0.000000"
+	"g_bFogEnabled"		"1"
+}

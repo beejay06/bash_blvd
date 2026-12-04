@@ -1,0 +1,12 @@
+"Layer0"
+{
+	"shader"		"shaders/complex.shader"
+	"F_TRANSLUCENT"		"1"
+	"g_flOpacityScale"		"0.120000"
+	"TextureTranslucency"		"materials/default/default_trans.tga"
+	"g_vColorTint"		"[0.078431 0.078431 0.078431 0.000000]"
+	"TextureColor"		"materials/default/default_color.tga"
+	"g_flModelTintAmount"		"1.000000"
+	"g_flMetalness"		"0.000000"
+	"g_bFogEnabled"		"1"
+}

@@ -1,0 +1,1545 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc30:version{8c2d7a91-9c42-4bf0-883a-5a3b1762d4f1} -->
+{
+	rootNode = 
+	{
+		_class = "RootNode"
+		children = 
+		[
+			{
+				_class = "MaterialGroupList"
+				children = 
+				[
+					{
+						_class = "DefaultMaterialGroup"
+						remaps = 
+						[
+							{
+								from = "Go_cart_T125_red_main.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_red_main.vmat"
+							},
+							{
+								from = "Go_cart_T125_red_main"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_red_main.vmat"
+							},
+							{
+								from = "Go_cart_T125r_black.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125r_black.vmat"
+							},
+							{
+								from = "Go_cart_T125r_black"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125r_black.vmat"
+							},
+							{
+								from = "Go_cart_T125r_chrome.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125r_chrome.vmat"
+							},
+							{
+								from = "Go_cart_T125r_chrome"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125r_chrome.vmat"
+							},
+							{
+								from = "Go_cart_T125_glass_red.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_glass_red.vmat"
+							},
+							{
+								from = "Go_cart_T125_glass_red"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_glass_red.vmat"
+							},
+							{
+								from = "Go_cart_T125_cataphots.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_cataphots.vmat"
+							},
+							{
+								from = "Go_cart_T125_cataphots"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_cataphots.vmat"
+							},
+							{
+								from = "taillights.vmat"
+								to = "models/vehicles/go_kart/materials/taillights.vmat"
+							},
+							{
+								from = "taillights"
+								to = "models/vehicles/go_kart/materials/taillights.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic_white.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic_white.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic_white"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic_white.vmat"
+							},
+							{
+								from = "Go_cart_T125_aluminiy.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_aluminiy.vmat"
+							},
+							{
+								from = "Go_cart_T125_aluminiy"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_aluminiy.vmat"
+							},
+							{
+								from = "Go_cart_T125_copper.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_copper.vmat"
+							},
+							{
+								from = "Go_cart_T125_copper"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_copper.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal.vmat"
+							},
+							{
+								from = "Go_cart_T125_rubber.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_rubber.vmat"
+							},
+							{
+								from = "Go_cart_T125_rubber"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_rubber.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome.vmat"
+							},
+							{
+								from = "brake_system.vmat"
+								to = "models/vehicles/go_kart/materials/brake_system.vmat"
+							},
+							{
+								from = "brake_system"
+								to = "models/vehicles/go_kart/materials/brake_system.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic_red.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic_red.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic_red"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic_red.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome0.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome0.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome0"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome0.vmat"
+							},
+							{
+								from = "Go_cart_T125_rubber0.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_rubber0.vmat"
+							},
+							{
+								from = "Go_cart_T125_rubber0"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_rubber0.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_tubes.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_tubes.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_tubes"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_tubes.vmat"
+							},
+							{
+								from = "Go_cart_T125_material.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_material.vmat"
+							},
+							{
+								from = "Go_cart_T125_material"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_material.vmat"
+							},
+							{
+								from = "chairs.vmat"
+								to = "models/vehicles/go_kart/materials/chairs.vmat"
+							},
+							{
+								from = "chairs"
+								to = "models/vehicles/go_kart/materials/chairs.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal0.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal0.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal0"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal0.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic0.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic0.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic0"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic0.vmat"
+							},
+							{
+								from = "Go_cart_T125_copper0.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_copper0.vmat"
+							},
+							{
+								from = "Go_cart_T125_copper0"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_copper0.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome1.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome1.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome1"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome1.vmat"
+							},
+							{
+								from = "Go_cart_T125_aluminiy0.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_aluminiy0.vmat"
+							},
+							{
+								from = "Go_cart_T125_aluminiy0"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_aluminiy0.vmat"
+							},
+							{
+								from = "Go_cart_T125_rubber1.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_rubber1.vmat"
+							},
+							{
+								from = "Go_cart_T125_rubber1"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_rubber1.vmat"
+							},
+							{
+								from = "transmission.vmat"
+								to = "models/vehicles/go_kart/materials/transmission.vmat"
+							},
+							{
+								from = "transmission"
+								to = "models/vehicles/go_kart/materials/transmission.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal1.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal1.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal1"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal1.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome2.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome2.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome2"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome2.vmat"
+							},
+							{
+								from = "Go_cart_T125_buttons.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_buttons.vmat"
+							},
+							{
+								from = "Go_cart_T125_buttons"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_buttons.vmat"
+							},
+							{
+								from = "Go_cart_T125_rubber2.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_rubber2.vmat"
+							},
+							{
+								from = "Go_cart_T125_rubber2"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_rubber2.vmat"
+							},
+							{
+								from = "Go_cart_T125_aluminiy1.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_aluminiy1.vmat"
+							},
+							{
+								from = "Go_cart_T125_aluminiy1"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_aluminiy1.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic1.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic1.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic1"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic1.vmat"
+							},
+							{
+								from = "front_panel.vmat"
+								to = "models/vehicles/go_kart/materials/front_panel.vmat"
+							},
+							{
+								from = "front_panel"
+								to = "models/vehicles/go_kart/materials/front_panel.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic2.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic2.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic2"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic2.vmat"
+							},
+							{
+								from = "Go_cart_T125_reflector.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_reflector.vmat"
+							},
+							{
+								from = "Go_cart_T125_reflector"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_reflector.vmat"
+							},
+							{
+								from = "Go_cart_T125_glass.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_glass.vmat"
+							},
+							{
+								from = "Go_cart_T125_glass"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_glass.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome3.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome3.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome3"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome3.vmat"
+							},
+							{
+								from = "Go_cart_T125_glass0.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_glass0.vmat"
+							},
+							{
+								from = "Go_cart_T125_glass0"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_glass0.vmat"
+							},
+							{
+								from = "headlights.vmat"
+								to = "models/vehicles/go_kart/materials/headlights.vmat"
+							},
+							{
+								from = "headlights"
+								to = "models/vehicles/go_kart/materials/headlights.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal2.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal2.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal2"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal2.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome4.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome4.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome4"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome4.vmat"
+							},
+							{
+								from = "treadles.vmat"
+								to = "models/vehicles/go_kart/materials/treadles.vmat"
+							},
+							{
+								from = "treadles"
+								to = "models/vehicles/go_kart/materials/treadles.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic3.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic3.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic3"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic3.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic4.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic4.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic4"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic4.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal3.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal3.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal3"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal3.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome5.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome5.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome5"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome5.vmat"
+							},
+							{
+								from = "rudder.vmat"
+								to = "models/vehicles/go_kart/materials/rudder.vmat"
+							},
+							{
+								from = "rudder"
+								to = "models/vehicles/go_kart/materials/rudder.vmat"
+							},
+							{
+								from = "Go_cart_T125_paint.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_paint.vmat"
+							},
+							{
+								from = "Go_cart_T125_paint"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_paint.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome6.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome6.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome6"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome6.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_black.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_black.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_black"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_black.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic5.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic5.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic5"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic5.vmat"
+							},
+							{
+								from = "Go_cart_T125_aluminiy2.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_aluminiy2.vmat"
+							},
+							{
+								from = "Go_cart_T125_aluminiy2"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_aluminiy2.vmat"
+							},
+							{
+								from = "Go_cart_T125_copper1.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_copper1.vmat"
+							},
+							{
+								from = "Go_cart_T125_copper1"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_copper1.vmat"
+							},
+							{
+								from = "Go_cart_T125_rubber3.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_rubber3.vmat"
+							},
+							{
+								from = "Go_cart_T125_rubber3"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_rubber3.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic_white0.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic_white0.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic_white0"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic_white0.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic6.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic6.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic6"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic6.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic_green.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic_green.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic_green"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic_green.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic_blue.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic_blue.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic_blue"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic_blue.vmat"
+							},
+							{
+								from = "engine.vmat"
+								to = "models/vehicles/go_kart/materials/engine.vmat"
+							},
+							{
+								from = "engine"
+								to = "models/vehicles/go_kart/materials/engine.vmat"
+							},
+							{
+								from = "Go_cart_T125_disk.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_disk.vmat"
+							},
+							{
+								from = "Go_cart_T125_disk"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_disk.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic7.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic7.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic7"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic7.vmat"
+							},
+							{
+								from = "Go_cart_T125_aluminiy3.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_aluminiy3.vmat"
+							},
+							{
+								from = "Go_cart_T125_aluminiy3"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_aluminiy3.vmat"
+							},
+							{
+								from = "Go_cart_T125_protector.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_protector.vmat"
+							},
+							{
+								from = "Go_cart_T125_protector"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_protector.vmat"
+							},
+							{
+								from = "Go_cart_T125_tyre.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_tyre.vmat"
+							},
+							{
+								from = "Go_cart_T125_tyre"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_tyre.vmat"
+							},
+							{
+								from = "wheels.vmat"
+								to = "models/vehicles/go_kart/materials/wheels.vmat"
+							},
+							{
+								from = "wheels"
+								to = "models/vehicles/go_kart/materials/wheels.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_tubes0.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_tubes0.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_tubes0"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_tubes0.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome7.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome7.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome7"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome7.vmat"
+							},
+							{
+								from = "Go_cart_T125_copper2.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_copper2.vmat"
+							},
+							{
+								from = "Go_cart_T125_copper2"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_copper2.vmat"
+							},
+							{
+								from = "Go_cart_T125_rubber4.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_rubber4.vmat"
+							},
+							{
+								from = "Go_cart_T125_rubber4"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_rubber4.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_black0.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_black0.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_black0"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_black0.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic8.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic8.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic8"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic8.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_red.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_red.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_red"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_red.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_tubes1.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_tubes1.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_tubes1"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_tubes1.vmat"
+							},
+							{
+								from = "Go_cart_T125_aluminiy4.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_aluminiy4.vmat"
+							},
+							{
+								from = "Go_cart_T125_aluminiy4"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_aluminiy4.vmat"
+							},
+							{
+								from = "lavaliere.vmat"
+								to = "models/vehicles/go_kart/materials/lavaliere.vmat"
+							},
+							{
+								from = "lavaliere"
+								to = "models/vehicles/go_kart/materials/lavaliere.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_tubes2.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_tubes2.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_tubes2"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_tubes2.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome8.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome8.vmat"
+							},
+							{
+								from = "Go_cart_T125_chrome8"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_chrome8.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic9.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic9.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic9"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic9.vmat"
+							},
+							{
+								from = "Go_cart_T125_paint0.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_paint0.vmat"
+							},
+							{
+								from = "Go_cart_T125_paint0"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_paint0.vmat"
+							},
+							{
+								from = "Go_cart_T125_rubber5.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_rubber5.vmat"
+							},
+							{
+								from = "Go_cart_T125_rubber5"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_rubber5.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_red0.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_red0.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_red0"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_red0.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_black1.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_black1.vmat"
+							},
+							{
+								from = "Go_cart_T125_metal_black1"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_metal_black1.vmat"
+							},
+							{
+								from = "Go_cart_T125_copper3.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_copper3.vmat"
+							},
+							{
+								from = "Go_cart_T125_copper3"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_copper3.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic_white1.vmat"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic_white1.vmat"
+							},
+							{
+								from = "Go_cart_T125_plastic_white1"
+								to = "models/vehicles/go_kart/materials/Go_cart_T125_plastic_white1.vmat"
+							},
+							{
+								from = "body.vmat"
+								to = "models/vehicles/go_kart/materials/body.vmat"
+							},
+							{
+								from = "body"
+								to = "models/vehicles/go_kart/materials/body.vmat"
+							},
+						]
+						use_global_default = false
+						global_default_material = "materials/default.vmat"
+					},
+				]
+			},
+			{
+				_class = "RenderMeshList"
+				children = 
+				[
+					{
+						_class = "RenderMeshFile"
+						filename = "models/vehicles/go_kart/wheel_rl.obj"
+						import_translation = [ 0.0, 0.0, 0.0 ]
+						import_rotation = [ 0, 0, 0 ]
+						import_scale = 1
+						align_origin_x_type = "None"
+						align_origin_y_type = "None"
+						align_origin_z_type = "None"
+						parent_bone = ""
+						import_filter = 
+						{
+							exclude_by_default = true
+							exception_list = 
+							[
+								"wheel_rl",
+								"wheel_rl1",
+								"wheel_rl2",
+								"wheel_rl3",
+								"wheel_rl4",
+								"wheel_rl5",
+								"wheel_rl6",
+								"wheel_rl7",
+								"wheel_rl8",
+								"wheel_rl9",
+								"wheel_rl10",
+								"wheel_rl11",
+								"wheel_rl12",
+								"wheel_rl13",
+								"wheel_rl14",
+								"wheel_rl15",
+								"wheel_rl16",
+								"wheel_rl17",
+								"wheel_rl18",
+								"wheel_rl19",
+								"wheel_rl20",
+								"wheel_rl21",
+								"wheel_rl22",
+								"wheel_rl23",
+								"wheel_rl24",
+								"wheel_rl25",
+								"wheel_rl26",
+								"wheel_rl27",
+								"wheel_rl28",
+								"wheel_rl29",
+								"wheel_rl30",
+								"wheel_rl31",
+								"wheel_rl32",
+								"wheel_rl33",
+								"wheel_rl34",
+								"wheel_rl35",
+								"wheel_rl36",
+								"wheel_rl37",
+								"wheel_rl38",
+								"wheel_rl39",
+								"wheel_rl40",
+								"wheel_rl41",
+								"wheel_rl42",
+								"wheel_rl43",
+								"wheel_rl44",
+								"wheel_rl45",
+								"wheel_rl46",
+								"wheel_rl47",
+								"wheel_rl48",
+								"wheel_rl49",
+								"wheel_rl50",
+								"wheel_rl51",
+								"wheel_rl52",
+								"wheel_rl53",
+								"wheel_rl54",
+								"wheel_rl55",
+								"wheel_rl56",
+								"wheel_rl57",
+								"wheel_rl58",
+								"wheel_rl59",
+								"wheel_rl60",
+								"wheel_rl61",
+								"wheel_rl62",
+								"wheel_rl63",
+								"wheel_rl64",
+								"wheel_rl65",
+								"wheel_rl66",
+								"wheel_rl67",
+								"wheel_rl68",
+								"wheel_rl69",
+								"wheel_rl70",
+								"wheel_rl71",
+								"wheel_rl72",
+								"wheel_rl73",
+								"wheel_rl74",
+								"wheel_rl75",
+								"wheel_rl76",
+								"wheel_rl77",
+								"wheel_rl78",
+								"wheel_rl79",
+								"wheel_rl80",
+								"wheel_rl81",
+								"wheel_rl82",
+								"wheel_rl83",
+								"wheel_rl84",
+								"wheel_rl85",
+								"wheel_rl86",
+								"wheel_rl87",
+								"wheel_rl88",
+								"wheel_rl89",
+								"wheel_rl90",
+								"wheel_rl91",
+								"wheel_rl92",
+								"wheel_rl93",
+								"wheel_rl94",
+								"wheel_rl95",
+								"wheel_rl96",
+								"wheel_rl97",
+								"wheel_rl98",
+								"wheel_rl99",
+								"wheel_rl100",
+								"wheel_rl101",
+								"wheel_rl102",
+								"wheel_rl103",
+								"wheel_rl104",
+								"wheel_rl105",
+								"wheel_rl106",
+								"wheel_rl107",
+								"wheel_rl108",
+								"wheel_rl109",
+								"wheel_rl110",
+								"wheel_rl111",
+								"wheel_rl112",
+								"wheel_rl113",
+								"wheel_rl114",
+								"wheel_rl115",
+								"wheel_rl116",
+								"wheel_rl117",
+								"wheel_rl118",
+								"wheel_rl119",
+								"wheel_rl120",
+								"wheel_rl121",
+								"wheel_rl122",
+								"wheel_rl123",
+								"wheel_rl124",
+								"wheel_rl125",
+								"wheel_rl126",
+								"wheel_rl127",
+								"wheel_rl128",
+								"wheel_rl129",
+								"wheel_rl130",
+								"wheel_rl131",
+								"wheel_rl132",
+								"wheel_rl133",
+								"wheel_rl134",
+								"wheel_rl135",
+								"wheel_rl136",
+								"wheel_rl137",
+								"wheel_rl138",
+								"wheel_rl139",
+								"wheel_rl140",
+								"wheel_rl141",
+								"wheel_rl142",
+								"wheel_rl143",
+								"wheel_rl144",
+								"wheel_rl145",
+								"wheel_rl146",
+								"wheel_rl147",
+								"wheel_rl148",
+								"wheel_rl149",
+								"wheel_rl150",
+								"wheel_rl151",
+								"wheel_rl152",
+								"wheel_rl153",
+								"wheel_rl154",
+								"wheel_rl155",
+								"wheel_rl156",
+								"wheel_rl157",
+								"wheel_rl158",
+								"wheel_rl159",
+								"wheel_rl160",
+								"wheel_rl161",
+								"wheel_rl162",
+								"wheel_rl163",
+								"wheel_rl164",
+								"wheel_rl165",
+								"wheel_rl166",
+								"wheel_rl167",
+								"wheel_rl168",
+								"wheel_rl169",
+								"wheel_rl170",
+								"wheel_rl171",
+								"wheel_rl172",
+								"wheel_rl173",
+								"wheel_rl174",
+								"wheel_rl175",
+								"wheel_rl176",
+								"wheel_rl177",
+								"wheel_rl178",
+								"wheel_rl179",
+								"wheel_rl180",
+								"wheel_rl181",
+								"wheel_rl182",
+								"wheel_rl183",
+								"wheel_rl184",
+								"wheel_rl185",
+								"wheel_rl186",
+								"wheel_rl187",
+								"wheel_rl188",
+								"wheel_rl189",
+								"wheel_rl190",
+								"wheel_rl191",
+								"wheel_rl192",
+								"wheel_rl193",
+								"wheel_rl194",
+								"wheel_rl195",
+								"wheel_rl196",
+								"wheel_rl197",
+								"wheel_rl198",
+								"wheel_rl199",
+								"wheel_rl200",
+								"wheel_rl201",
+								"wheel_rl202",
+								"wheel_rl203",
+								"wheel_rl204",
+								"wheel_rl205",
+								"wheel_rl206",
+								"wheel_rl207",
+								"wheel_rl208",
+								"wheel_rl209",
+								"wheel_rl210",
+								"wheel_rl211",
+								"wheel_rl212",
+								"wheel_rl213",
+								"wheel_rl214",
+								"wheel_rl215",
+								"wheel_rl216",
+								"wheel_rl217",
+								"wheel_rl218",
+								"wheel_rl219",
+								"wheel_rl220",
+								"wheel_rl221",
+								"wheel_rl222",
+								"wheel_rl223",
+								"wheel_rl224",
+								"wheel_rl225",
+								"wheel_rl226",
+								"wheel_rl227",
+								"wheel_rl228",
+								"wheel_rl229",
+								"wheel_rl230",
+								"wheel_rl231",
+								"wheel_rl232",
+								"wheel_rl233",
+								"wheel_rl234",
+								"wheel_rl235",
+								"wheel_rl236",
+								"wheel_rl237",
+								"wheel_rl238",
+								"wheel_rl239",
+								"wheel_rl240",
+								"wheel_rl241",
+								"wheel_rl242",
+								"wheel_rl243",
+								"wheel_rl244",
+								"wheel_rl245",
+								"wheel_rl246",
+								"wheel_rl247",
+								"wheel_rl248",
+								"wheel_rl249",
+								"wheel_rl250",
+								"wheel_rl251",
+								"wheel_rl252",
+								"wheel_rl253",
+								"wheel_rl254",
+								"wheel_rl255",
+								"wheel_rl256",
+								"wheel_rl257",
+								"wheel_rl258",
+								"wheel_rl259",
+								"wheel_rl260",
+								"wheel_rl261",
+								"wheel_rl262",
+								"wheel_rl263",
+								"wheel_rl264",
+								"wheel_rl265",
+								"wheel_rl266",
+								"wheel_rl267",
+								"wheel_rl268",
+								"wheel_rl269",
+								"wheel_rl270",
+								"wheel_rl271",
+								"wheel_rl272",
+								"wheel_rl273",
+								"wheel_rl274",
+								"wheel_rl275",
+								"wheel_rl276",
+								"wheel_rl277",
+								"wheel_rl278",
+								"wheel_rl279",
+								"wheel_rl280",
+								"wheel_rl281",
+								"wheel_rl282",
+								"wheel_rl283",
+								"wheel_rl284",
+								"wheel_rl285",
+								"wheel_rl286",
+								"wheel_rl287",
+								"wheel_rl288",
+								"wheel_rl289",
+								"wheel_rl290",
+								"wheel_rl291",
+								"wheel_rl292",
+								"wheel_rl293",
+								"wheel_rl294",
+								"wheel_rl295",
+								"wheel_rl296",
+								"wheel_rl297",
+								"wheel_rl298",
+								"wheel_rl299",
+								"wheel_rl300",
+								"wheel_rl301",
+								"wheel_rl302",
+								"wheel_rl303",
+								"wheel_rl304",
+								"wheel_rl305",
+								"wheel_rl306",
+								"wheel_rl307",
+								"wheel_rl308",
+								"wheel_rl309",
+								"wheel_rl310",
+								"wheel_rl311",
+								"wheel_rl312",
+								"wheel_rl313",
+								"wheel_rl314",
+								"wheel_rl315",
+								"wheel_rl316",
+								"wheel_rl317",
+								"wheel_rl318",
+								"wheel_rl319",
+								"wheel_rl320",
+								"wheel_rl321",
+								"wheel_rl322",
+								"wheel_rl323",
+								"wheel_rl324",
+								"wheel_rl325",
+								"wheel_rl326",
+								"wheel_rl327",
+								"wheel_rl328",
+								"wheel_rl329",
+								"wheel_rl330",
+								"wheel_rl331",
+								"wheel_rl332",
+								"wheel_rl333",
+								"wheel_rl334",
+								"wheel_rl335",
+								"wheel_rl336",
+								"wheel_rl337",
+								"wheel_rl338",
+								"wheel_rl339",
+								"wheel_rl340",
+								"wheel_rl341",
+								"wheel_rl342",
+								"wheel_rl343",
+								"wheel_rl344",
+								"wheel_rl345",
+								"wheel_rl346",
+								"wheel_rl347",
+								"wheel_rl348",
+								"wheel_rl349",
+								"wheel_rl350",
+								"wheel_rl351",
+								"wheel_rl352",
+								"wheel_rl353",
+								"wheel_rl354",
+								"wheel_rl355",
+								"wheel_rl356",
+								"wheel_rl357",
+								"wheel_rl358",
+								"wheel_rl359",
+								"wheel_rl360",
+								"wheel_rl361",
+								"wheel_rl362",
+								"wheel_rl363",
+								"wheel_rl364",
+								"wheel_rl365",
+								"wheel_rl366",
+								"wheel_rl367",
+								"wheel_rl368",
+								"wheel_rl369",
+								"wheel_rl370",
+								"wheel_rl371",
+								"wheel_rl372",
+								"wheel_rl373",
+								"wheel_rl374",
+								"wheel_rl375",
+								"wheel_rl376",
+								"wheel_rl377",
+								"wheel_rl378",
+								"wheel_rl379",
+								"wheel_rl380",
+								"wheel_rl381",
+								"wheel_rl382",
+								"wheel_rl383",
+								"wheel_rl384",
+								"wheel_rl385",
+								"wheel_rl386",
+								"wheel_rl387",
+								"wheel_rl388",
+								"wheel_rl389",
+								"wheel_rl390",
+								"wheel_rl391",
+								"wheel_rl392",
+								"wheel_rl393",
+								"wheel_rl394",
+								"wheel_rl395",
+								"wheel_rl396",
+								"wheel_rl397",
+								"wheel_rl398",
+								"wheel_rl399",
+								"wheel_rl400",
+								"wheel_rl401",
+								"wheel_rl402",
+								"wheel_rl403",
+								"wheel_rl404",
+								"wheel_rl405",
+								"wheel_rl406",
+								"wheel_rl407",
+								"wheel_rl408",
+								"wheel_rl409",
+								"wheel_rl410",
+								"wheel_rl411",
+								"wheel_rl412",
+								"wheel_rl413",
+								"wheel_rl414",
+								"wheel_rl415",
+								"wheel_rl416",
+								"wheel_rl417",
+								"wheel_rl418",
+								"wheel_rl419",
+								"wheel_rl420",
+								"wheel_rl421",
+								"wheel_rl422",
+								"wheel_rl423",
+								"wheel_rl424",
+								"wheel_rl425",
+								"wheel_rl426",
+								"wheel_rl427",
+								"wheel_rl428",
+								"wheel_rl429",
+								"wheel_rl430",
+								"wheel_rl431",
+								"wheel_rl432",
+								"wheel_rl433",
+								"wheel_rl434",
+								"wheel_rl435",
+								"wheel_rl436",
+								"wheel_rl437",
+								"wheel_rl438",
+								"wheel_rl439",
+								"wheel_rl440",
+								"wheel_rl441",
+								"wheel_rl442",
+								"wheel_rl443",
+								"wheel_rl444",
+								"wheel_rl445",
+								"wheel_rl446",
+								"wheel_rl447",
+								"wheel_rl448",
+								"wheel_rl449",
+								"wheel_rl450",
+								"wheel_rl451",
+								"wheel_rl452",
+								"wheel_rl453",
+								"wheel_rl454",
+								"wheel_rl455",
+								"wheel_rl456",
+								"wheel_rl457",
+								"wheel_rl458",
+								"wheel_rl459",
+								"wheel_rl460",
+								"wheel_rl461",
+								"wheel_rl462",
+								"wheel_rl463",
+								"wheel_rl464",
+								"wheel_rl465",
+								"wheel_rl466",
+								"wheel_rl467",
+								"wheel_rl468",
+								"wheel_rl469",
+								"wheel_rl470",
+								"wheel_rl471",
+								"wheel_rl472",
+								"wheel_rl473",
+								"wheel_rl474",
+								"wheel_rl475",
+								"wheel_rl476",
+								"wheel_rl477",
+								"wheel_rl478",
+								"wheel_rl479",
+								"wheel_rl480",
+								"wheel_rl481",
+								"wheel_rl482",
+								"wheel_rl483",
+								"wheel_rl484",
+								"wheel_rl485",
+								"wheel_rl486",
+								"wheel_rl487",
+								"wheel_rl488",
+								"wheel_rl489",
+								"wheel_rl490",
+								"wheel_rl491",
+								"wheel_rl492",
+								"wheel_rl493",
+								"wheel_rl494",
+								"wheel_rl495",
+								"wheel_rl496",
+								"wheel_rl497",
+								"wheel_rl498",
+								"wheel_rl499",
+								"wheel_rl500",
+								"wheel_rl501",
+								"wheel_rl502",
+								"wheel_rl503",
+								"wheel_rl504",
+								"wheel_rl505",
+								"wheel_rl506",
+								"wheel_rl507",
+								"wheel_rl508",
+								"wheel_rl509",
+								"wheel_rl510",
+								"wheel_rl511",
+								"wheel_rl512",
+								"wheel_rl513",
+								"wheel_rl514",
+								"wheel_rl515",
+								"wheel_rl516",
+								"wheel_rl517",
+								"wheel_rl518",
+								"wheel_rl519",
+								"wheel_rl520",
+								"wheel_rl521",
+								"wheel_rl522",
+								"wheel_rl523",
+								"wheel_rl524",
+								"wheel_rl525",
+								"wheel_rl526",
+								"wheel_rl527",
+								"wheel_rl528",
+								"wheel_rl529",
+								"wheel_rl530",
+								"wheel_rl531",
+								"wheel_rl532",
+								"wheel_rl533",
+								"wheel_rl534",
+								"wheel_rl535",
+								"wheel_rl536",
+								"wheel_rl537",
+								"wheel_rl538",
+								"wheel_rl539",
+								"wheel_rl540",
+								"wheel_rl541",
+								"wheel_rl542",
+								"wheel_rl543",
+								"wheel_rl544",
+								"wheel_rl545",
+								"wheel_rl546",
+								"wheel_rl547",
+								"wheel_rl548",
+								"wheel_rl549",
+								"wheel_rl550",
+								"wheel_rl551",
+								"wheel_rl552",
+								"wheel_rl553",
+								"wheel_rl554",
+								"wheel_rl555",
+								"wheel_rl556",
+								"wheel_rl557",
+								"wheel_rl558",
+								"wheel_rl559",
+								"wheel_rl560",
+								"wheel_rl561",
+								"wheel_rl562",
+								"wheel_rl563",
+								"wheel_rl564",
+								"wheel_rl565",
+								"wheel_rl566",
+								"wheel_rl567",
+								"wheel_rl568",
+								"wheel_rl569",
+								"wheel_rl570",
+								"wheel_rl571",
+								"wheel_rl572",
+								"wheel_rl573",
+								"wheel_rl574",
+								"wheel_rl575",
+								"wheel_rl576",
+								"wheel_rl577",
+								"wheel_rl578",
+								"wheel_rl579",
+								"wheel_rl580",
+								"wheel_rl581",
+								"wheel_rl582",
+								"wheel_rl583",
+								"wheel_rl584",
+								"wheel_rl585",
+								"wheel_rl586",
+								"wheel_rl587",
+								"wheel_rl588",
+								"wheel_rl589",
+								"wheel_rl590",
+								"wheel_rl591",
+								"wheel_rl592",
+								"wheel_rl593",
+								"wheel_rl594",
+								"wheel_rl595",
+								"wheel_rl596",
+								"wheel_rl597",
+								"wheel_rl598",
+								"wheel_rl599",
+								"wheel_rl600",
+								"wheel_rl601",
+								"wheel_rl602",
+								"wheel_rl603",
+								"wheel_rl604",
+								"wheel_rl605",
+								"wheel_rl606",
+								"wheel_rl607",
+								"wheel_rl608",
+								"wheel_rl609",
+								"wheel_rl610",
+								"wheel_rl611",
+								"wheel_rl612",
+								"wheel_rl613",
+								"wheel_rl614",
+								"wheel_rl615",
+								"wheel_rl616",
+								"wheel_rl617",
+								"wheel_rl618",
+								"wheel_rl619",
+								"wheel_rl620",
+								"wheel_rl621",
+								"wheel_rl622",
+								"wheel_rl623",
+								"wheel_rl624",
+								"wheel_rl625",
+								"wheel_rl626",
+								"wheel_rl627",
+								"wheel_rl628",
+								"wheel_rl629",
+								"wheel_rl630",
+								"wheel_rl631",
+								"wheel_rl632",
+								"wheel_rl633",
+								"wheel_rl634",
+								"wheel_rl635",
+								"wheel_rl636",
+								"wheel_rl637",
+								"wheel_rl638",
+								"wheel_rl639",
+								"wheel_rl640",
+								"wheel_rl641",
+								"wheel_rl642",
+								"wheel_rl643",
+								"wheel_rl644",
+								"wheel_rl645",
+								"wheel_rl646",
+								"wheel_rl647",
+								"wheel_rl648",
+								"wheel_rl649",
+								"wheel_rl650",
+								"wheel_rl651",
+								"wheel_rl652",
+								"wheel_rl653",
+								"wheel_rl654",
+								"wheel_rl655",
+								"wheel_rl656",
+								"wheel_rl657",
+								"wheel_rl658",
+								"wheel_rl659",
+								"wheel_rl660",
+								"wheel_rl661",
+								"wheel_rl662",
+								"wheel_rl663",
+								"wheel_rl664",
+								"wheel_rl665",
+								"wheel_rl666",
+								"wheel_rl667",
+								"wheel_rl668",
+								"wheel_rl669",
+								"wheel_rl670",
+								"wheel_rl671",
+								"wheel_rl672",
+								"wheel_rl673",
+								"wheel_rl674",
+								"wheel_rl675",
+								"wheel_rl676",
+								"wheel_rl677",
+								"wheel_rl678",
+								"wheel_rl679",
+								"wheel_rl680",
+								"wheel_rl681",
+								"wheel_rl682",
+								"wheel_rl683",
+								"wheel_rl684",
+								"wheel_rl685",
+								"wheel_rl686",
+								"wheel_rl687",
+								"wheel_rl688",
+								"wheel_rl689",
+								"wheel_rl690",
+								"wheel_rl691",
+								"wheel_rl692",
+								"wheel_rl693",
+								"wheel_rl694",
+								"wheel_rl695",
+								"wheel_rl696",
+								"wheel_rl697",
+								"wheel_rl698",
+								"wheel_rl699",
+								"wheel_rl700",
+								"wheel_rl701",
+								"wheel_rl702",
+								"wheel_rl703",
+								"wheel_rl704",
+								"wheel_rl705",
+								"wheel_rl706",
+								"wheel_rl707",
+								"wheel_rl708",
+								"wheel_rl709",
+								"wheel_rl710",
+								"wheel_rl711",
+								"wheel_rl712",
+								"wheel_rl713",
+								"wheel_rl714",
+								"wheel_rl715",
+								"wheel_rl716",
+								"wheel_rl717",
+								"wheel_rl718",
+								"wheel_rl719",
+								"wheel_rl720",
+								"wheel_rl721",
+								"wheel_rl722",
+								"wheel_rl723",
+								"wheel_rl724",
+								"wheel_rl725",
+								"wheel_rl726",
+								"wheel_rl727",
+								"wheel_rl728",
+								"wheel_rl729",
+								"wheel_rl730",
+								"wheel_rl731",
+								"wheel_rl732",
+								"wheel_rl733",
+								"wheel_rl734",
+								"wheel_rl735",
+								"wheel_rl736",
+								"wheel_rl737",
+								"wheel_rl738",
+								"wheel_rl739",
+								"wheel_rl740",
+								"wheel_rl741",
+								"wheel_rl742",
+								"wheel_rl743",
+								"wheel_rl744",
+								"wheel_rl745",
+								"wheel_rl746",
+								"wheel_rl747",
+								"wheel_rl748",
+								"wheel_rl749",
+								"wheel_rl750",
+								"wheel_rl751",
+								"wheel_rl752",
+								"wheel_rl753",
+								"wheel_rl754",
+								"wheel_rl755",
+								"wheel_rl756",
+								"wheel_rl757",
+								"wheel_rl758",
+								"wheel_rl759",
+								"wheel_rl760",
+								"wheel_rl761",
+								"wheel_rl762",
+								"wheel_rl763",
+								"wheel_rl764",
+								"wheel_rl765",
+								"wheel_rl766",
+								"wheel_rl767",
+								"wheel_rl768",
+								"wheel_rl769",
+								"wheel_rl770",
+								"wheel_rl771",
+								"wheel_rl772",
+								"wheel_rl773",
+								"wheel_rl774",
+								"wheel_rl775",
+								"wheel_rl776",
+								"wheel_rl777",
+								"wheel_rl778",
+								"wheel_rl779",
+								"wheel_rl780",
+								"wheel_rl781",
+								"wheel_rl782",
+								"wheel_rl783",
+								"wheel_rl784",
+								"wheel_rl785",
+								"wheel_rl786",
+								"wheel_rl787",
+								"wheel_rl788",
+								"wheel_rl789",
+								"wheel_rl790",
+								"wheel_rl791",
+								"wheel_rl792",
+								"wheel_rl793",
+								"wheel_rl794",
+								"wheel_rl795",
+								"wheel_rl796",
+								"wheel_rl797",
+								"wheel_rl798",
+								"wheel_rl799",
+								"wheel_rl800",
+								"wheel_rl801",
+								"wheel_rl802",
+							]
+						}
+					},
+				]
+			},
+		]
+		model_archetype = ""
+		primary_associated_entity = ""
+		anim_graph_name = ""
+		animation_graph_name = resource:""
+		skeleton_name = resource:""
+		base_model_name = ""
+	}
+}

@@ -25,3 +25,10 @@ Exports/
 # editor-generated scene data
 *.scene_d
 *.prefab_d
+
+# Big source art kept on the host PC only (too large for GitHub; licensed files not shared in the repo).
+# The .vmdl / .vmat files that use them are committed; the meshes and textures live here locally.
+Assets/Models/Mine/
+Assets/models/bike_standard/*.obj
+Assets/models/helmets/*.obj
+Assets/models/vehicles/*/*.obj

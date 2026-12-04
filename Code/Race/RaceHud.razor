@@ -5,7 +5,12 @@
 @inherits PanelComponent
 
 <root>
-	@if ( Race is not null )
+	@if ( Race is not null && Race.State == RaceState.Garage )
+	{
+		<GarageOrbit />
+		<GarageMenu Race=@Race Loadout=@MyLoadout />
+	}
+	else if ( Race is not null )
 	{
 		<div class="top">
 			<div class="time">@RaceManager.FormatTime( Race.RaceTime )</div>
@@ -145,6 +150,7 @@
 
 	private BikeController Bike => Race?.PlayerBike;
 	private RiderScore Score => Bike?.Components.Get<RiderScore>();
+	private RiderLoadout MyLoadout => Bike?.Components.Get<RiderLoadout>();
 
 	private string _message;
 	private bool _messageGood;

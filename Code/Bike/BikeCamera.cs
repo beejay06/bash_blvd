@@ -1,3 +1,5 @@
+using BashBlvd.Race;
+
 namespace BashBlvd.Bike;
 
 /// <summary>
@@ -37,6 +39,29 @@ public sealed class BikeCamera : Component
 	/// <summary>How far you can tilt the camera down (negative) and up, in degrees.</summary>
 	[Property, Group( "Orbit" )] public Vector2 OrbitPitchRange { get; set; } = new( -20f, 80f );
 
+	/// <summary>Garage screen: where the camera sits to show off your rider (forward, left, up from the bike).</summary>
+	[Property, Group( "Garage" )] public Vector3 GarageCameraOffset { get; set; } = new( 150f, 125f, 60f );
+	/// <summary>Garage screen: pushes your rider over to the right of the screen, clear of the menu.</summary>
+	[Property, Group( "Garage" )] public float GarageFrameShift { get; set; } = 55f;
+	[Property, Group( "Garage" )] public float GarageFov { get; set; } = 55f;
+
+	/// <summary>Garage screen: closest and furthest the camera can zoom (distance from the rider).</summary>
+	[Property, Group( "Garage" )] public Vector2 GarageZoomRange { get; set; } = new( 90f, 320f );
+
+	private RaceManager _race;
+	private bool _wasGarage;
+	private float _garageYaw, _garagePitch, _garageZoom = 1f;
+
+	/// <summary>Zoom the garage camera in (positive) or out (negative), one mouse-wheel notch at a time.</summary>
+	public void GarageZoom( float notches ) => _garageZoom -= notches * 0.08f;
+
+	/// <summary>Spin the garage camera around the rider (degrees).</summary>
+	public void GarageOrbit( float yaw, float pitch )
+	{
+		_garageYaw = MathX.DeltaDegrees( 0f, _garageYaw - yaw );
+		_garagePitch = (_garagePitch + pitch).Clamp( -15f, 60f );
+	}
+
 	private float _orbitYaw, _orbitPitch;
 	private TimeSince _sinceOrbitInput = 999f;
 	private bool _wasLookingBack;
@@ -69,6 +94,26 @@ public sealed class BikeCamera : Component
 			_yaw = Target.Yaw;
 			_bikeZ = Target.WorldPosition.z;
 			_offset = -Rotation.FromYaw( _yaw ).Forward * Distance + Vector3.Up * Height;
+			WorldPosition = Target.WorldPosition + _offset;
+		}
+
+		// Garage screen: a showroom view of your rider and bike.
+		_race ??= Scene.Get<RaceManager>();
+		if ( _race.IsValid() && _race.State == RaceState.Garage )
+		{
+			ShowroomView();
+			_wasGarage = true;
+			return;
+		}
+		if ( _wasGarage )
+		{
+			// Leaving the garage: jump back behind the bike.
+			_wasGarage = false;
+			_yaw = Target.Yaw;
+			_bikeZ = Target.WorldPosition.z;
+			_offset = -Rotation.FromYaw( _yaw ).Forward * Distance + Vector3.Up * Height;
+			_orbitYaw = _orbitPitch = 0f;
+			_shakeOffset = Vector3.Zero;
 			WorldPosition = Target.WorldPosition + _offset;
 		}
 
@@ -182,5 +227,33 @@ public sealed class BikeCamera : Component
 			float fov = MathX.Lerp( BaseFov, FastFov, Target.SpeedFraction );
 			_camera.FieldOfView = MathX.Lerp( _camera.FieldOfView, fov, 1f - MathF.Exp( -4f * dt ) );
 		}
+	}
+
+	private void ShowroomView()
+	{
+		// Right stick spins round the rider; the mouse wheel zooms.
+		if ( Input.UsingController )
+		{
+			float dt = Time.Delta;
+			GarageOrbit( Input.GetAnalog( InputAnalog.RightStickX ) * 150f * dt, -Input.GetAnalog( InputAnalog.RightStickY ) * 80f * dt );
+		}
+		float baseDist = GarageCameraOffset.WithZ( 0 ).Length;
+		_garageZoom = _garageZoom.Clamp( GarageZoomRange.x / baseDist, GarageZoomRange.y / baseDist );
+
+		var bike = Rotation.FromYaw( Target.Yaw );
+		var focus = Target.WorldPosition + Vector3.Up * 42f;
+		var o = GarageCameraOffset;
+		float baseYaw = MathF.Atan2( o.y, o.x ).RadianToDegree();
+		float dist = baseDist * _garageZoom;
+		float pitch = (MathF.Atan2( o.z - 42f, baseDist ).RadianToDegree() + _garagePitch).Clamp( -15f, 75f );
+		var around = Rotation.FromYaw( Target.Yaw + baseYaw + _garageYaw );
+		var flat = around.Forward * dist * MathF.Cos( pitch.DegreeToRadian() );
+		WorldPosition = focus + flat + Vector3.Up * dist * MathF.Sin( pitch.DegreeToRadian() );
+
+		var look = Rotation.LookAt( (focus - WorldPosition).Normal, Vector3.Up );
+		// Aim a little to the left of the rider so they sit on the right, beside the menu.
+		WorldRotation = Rotation.LookAt( (focus + look.Left * GarageFrameShift * _garageZoom - WorldPosition).Normal, Vector3.Up );
+		_shakeOffset = Vector3.Zero;
+		if ( _camera.IsValid() ) _camera.FieldOfView = GarageFov;
 	}
 }

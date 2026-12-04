@@ -10,7 +10,7 @@ public enum TrafficRoute
 
 /// <summary>
 /// A car on the road. Hitting one wipes you out. Moved by the host; everyone else's game just sees it.
-/// The look is built from simple shapes when the game starts (placeholder until there's a real car model).
+/// The look is one of the user's car models (coupe or SUV), picked from the car's id.
 /// </summary>
 [Title( "Traffic Car" ), Category( "Bash Blvd/Race" ), Icon( "directions_car" )]
 public sealed class TrafficCar : Component
@@ -21,6 +21,12 @@ public sealed class TrafficCar : Component
 	[Property] public float Speed { get; set; } = 1300f;
 
 	[Property] public Color Paint { get; set; } = new( 0.2f, 0.4f, 0.9f );
+
+	/// <summary>The user's car models. Each car picks one from its id, so it's the same on every player's game.</summary>
+	public static readonly string[] CarModels = { "models/vehicles/car_coupe.vmdl", "models/vehicles/car_suv.vmdl" };
+
+	/// <summary>How long a traffic car is, in inches (the models are scaled to this).</summary>
+	[Property] public float CarLength { get; set; } = 190f;
 
 	/// <summary>Along the road: sideways lane position (+ is left of the centre line).</summary>
 	[Property, Group( "Along Road" )] public float Lane { get; set; } = -170f;
@@ -120,36 +126,18 @@ public sealed class TrafficCar : Component
 		var root = new GameObject( GameObject, true, "Car Model" );
 		root.Flags |= GameObjectFlags.NotSaved;
 
-		var box = Model.Load( "models/dev/box.vmdl" );
-		var wheel = Model.Load( "models/citizen_props/wheel01.vmdl" );
-		var mat = Material.Load( "materials/default.vmat" );
-		var glass = new Color( 0.15f, 0.2f, 0.25f );
-		var dark = new Color( 0.08f, 0.08f, 0.09f );
-		var lamp = new Color( 1f, 0.95f, 0.75f );
-		var tail = new Color( 0.9f, 0.1f, 0.1f );
-
-		void Part( string name, Model model, float modelSize, Vector3 pos, Vector3 size, Color tint, bool keepMaterial = false )
+		// One of the real car models, sized to a normal car and sitting on the road.
+		var path = CarModels[(int)((uint)GameObject.Id.GetHashCode() % (uint)CarModels.Length)];
+		var car = Model.Load( path );
+		if ( car is not null && !car.IsError && car.Bounds.Size.x > 1f )
 		{
-			var go = new GameObject( root, true, name );
-			go.LocalPosition = pos;
-			go.LocalScale = size / modelSize;
-			var r = go.Components.Create<ModelRenderer>();
-			r.Model = model;
-			if ( !keepMaterial ) r.MaterialOverride = mat;
-			r.Tint = tint;
+			float scale = CarLength / car.Bounds.Size.x;
+			root.LocalScale = scale;
+			root.LocalPosition = new Vector3( -car.Bounds.Center.x * scale, -car.Bounds.Center.y * scale, -car.Bounds.Mins.z * scale );
+			root.Components.Create<ModelRenderer>().Model = car;
+			return;
 		}
 
-		Part( "Body", box, 50f, new Vector3( 0, 0, 30 ), new Vector3( 190, 80, 34 ), Paint );
-		Part( "Cabin", box, 50f, new Vector3( -12, 0, 60 ), new Vector3( 100, 72, 30 ), glass );
-		Part( "Roof", box, 50f, new Vector3( -12, 0, 76 ), new Vector3( 92, 70, 4 ), Paint );
-		Part( "Bumper F", box, 50f, new Vector3( 96, 0, 20 ), new Vector3( 6, 82, 12 ), dark );
-		Part( "Bumper R", box, 50f, new Vector3( -96, 0, 20 ), new Vector3( 6, 82, 12 ), dark );
-		Part( "Lamp L", box, 50f, new Vector3( 96, 28, 34 ), new Vector3( 4, 16, 8 ), lamp );
-		Part( "Lamp R", box, 50f, new Vector3( 96, -28, 34 ), new Vector3( 4, 16, 8 ), lamp );
-		Part( "Tail L", box, 50f, new Vector3( -96, 28, 34 ), new Vector3( 4, 16, 8 ), tail );
-		Part( "Tail R", box, 50f, new Vector3( -96, -28, 34 ), new Vector3( 4, 16, 8 ), tail );
-		foreach ( var x in new[] { 60f, -60f } )
-			foreach ( var y in new[] { 40f, -40f } )
-				Part( "Wheel", wheel, 42.3f, new Vector3( x, y, 15 ), new Vector3( 30, 16, 30 ), Color.White, keepMaterial: true );
+		// No placeholder: traffic is only ever the user's own car models.
 	}
 }

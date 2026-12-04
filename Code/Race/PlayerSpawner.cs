@@ -6,7 +6,7 @@ namespace BashBlvd.Race;
 /// <summary>
 /// Multiplayer: starts an online session when the game starts (friends-only, so Steam friends can join)
 /// and gives every player who joins - including the host - their own bike, with their Steam name,
-/// a paint colour and an outfit. Runs on the host.
+/// a paint colour, and starting picks for the garage screen (person, outfit, vehicle). Runs on the host.
 /// </summary>
 [Title( "Player Spawner" ), Category( "Bash Blvd/Race" ), Icon( "group_add" )]
 public sealed class PlayerSpawner : Component, Component.INetworkListener
@@ -32,7 +32,7 @@ public sealed class PlayerSpawner : Component, Component.INetworkListener
 		new Color( 1f, 1f, 1f ),
 	};
 
-	/// <summary>Outfits handed out in join order (clothing file names that ship with s&box).</summary>
+	/// <summary>Starting outfits handed out in join order (clothing file names that ship with s&box).</summary>
 	private static readonly string[][] Outfits =
 	{
 		new[] { "racer_helmet", "black_leather_jacket", "jeans_black", "black_boots", "fingerless_gloves" },
@@ -85,18 +85,18 @@ public sealed class PlayerSpawner : Component, Component.INetworkListener
 			id.BikeColor = paint;
 		}
 		if ( bike.Components.Get<BikeAppearance>( true ) is { } look ) look.PaintColor = paint;
-		if ( bike.Components.Get<RiderAppearance>( true ) is { } rider )
-		{
-			var byName = ResourceLibrary.GetAll<Clothing>()
-				.GroupBy( c => System.IO.Path.GetFileNameWithoutExtension( c.ResourcePath ) )
-				.ToDictionary( g => g.Key, g => g.First() );
-			rider.Outfit = Outfits[index % Outfits.Length].Where( byName.ContainsKey ).Select( n => byName[n] ).ToList();
-		}
+		// Starting picks for the garage screen (the player changes them before the race).
+		var loadout = bike.Components.Get<RiderLoadout>( true ) ?? bike.Components.Create<RiderLoadout>( false );
+		loadout.Face = index % RiderLook.FaceCount( false );
+		loadout.Skin = index * 3 % RiderLook.SkinCount( false );
+		loadout.Outfit = RiderLook.Join( Outfits[index % Outfits.Length] );
+		loadout.Vehicle = VehicleKind.MotorbikeA;
+		loadout.Enabled = true;
 
 		bike.Enabled = true;
 		bike.NetworkSpawn( channel );
 
-		// Joined during the countdown: line everyone up again so the new rider gets a fair start.
-		if ( race.IsValid() && race.State == RaceState.Countdown ) race.RequestRestart();
+		// Joined during the countdown: back to the garage so the new rider can pick and gets a fair start.
+		if ( race.IsValid() && race.State is RaceState.Countdown ) race.RequestRestart();
 	}
 }
